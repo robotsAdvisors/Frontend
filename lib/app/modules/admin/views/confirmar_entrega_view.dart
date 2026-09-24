@@ -669,8 +669,6 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
                   backgroundColor: _purple,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
                   elevation: 0,
                 ),
                 icon: _isConfirming
@@ -717,8 +715,6 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
                   backgroundColor: _green,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
                   elevation: 0,
                 ),
                 icon: _isConfirming
@@ -838,8 +834,6 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
             foregroundColor: Colors.white,
             padding:
                 const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12)),
             elevation: 0,
           ),
           icon: const Icon(Icons.add_circle_outline, size: 16),

@@ -375,8 +375,6 @@ class _IncidenciasViewState extends State<IncidenciasView> {
                 backgroundColor: hasRedemptionCode ? _purple : Colors.grey.shade200,
                 foregroundColor: hasRedemptionCode ? Colors.white : Colors.grey,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
                 elevation: 0,
               ),
               icon: _isSubmitting

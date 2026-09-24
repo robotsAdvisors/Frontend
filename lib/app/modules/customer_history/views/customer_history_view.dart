@@ -432,8 +432,6 @@ class CustomerHistoryView extends GetView<CustomerHistoryController> {
                       fontSize: 15)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _purple,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
                 elevation: 0,
               ),
             )

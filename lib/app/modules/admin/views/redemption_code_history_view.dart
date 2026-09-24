@@ -857,7 +857,6 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Reportar Incidencia'),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
           const Text('Describe el problema con este canje:',
@@ -1240,7 +1239,6 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Row(children: [
           const Icon(Icons.receipt_long_outlined, color: _purple, size: 20),
           const SizedBox(width: 8),

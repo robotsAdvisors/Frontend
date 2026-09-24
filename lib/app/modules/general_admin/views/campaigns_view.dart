@@ -373,7 +373,6 @@ class CampaignsView extends GetView<GeneralAdminController> {
 
   void _confirmDelete(CampaignModel c) {
     Get.dialog(AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       title: const Text('Eliminar campaña'),
       content: Text('¿Seguro que quieres eliminar "${c.name}"?'),
       actions: [

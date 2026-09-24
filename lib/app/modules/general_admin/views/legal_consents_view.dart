@@ -565,7 +565,6 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Detalle de consentimiento'),
         content: SizedBox(
           width: 400,
@@ -620,7 +619,6 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Solicitud RGPD'),
         content: SizedBox(
           width: 400,
@@ -676,7 +674,6 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Nuevo Documento Legal'),
         content: SizedBox(
           width: 420,

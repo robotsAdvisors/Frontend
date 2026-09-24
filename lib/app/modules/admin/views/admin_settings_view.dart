@@ -848,7 +848,6 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDlg) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: const Row(children: [
             Icon(Icons.location_on, color: _purple, size: 20),
             SizedBox(width: 8),
@@ -1123,7 +1122,6 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, set) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: const Text('Invitar Usuario'),
           content: Column(mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -1184,7 +1182,6 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
       showDialog<void>(
         context: context,
         builder: (ctx) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: const Text('Eliminar usuario'),
           content: Text('¿Eliminar a ${user.displayName} de la tienda?'),
           actions: [

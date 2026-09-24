@@ -418,7 +418,6 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(policy.name,
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: _dark)),
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -475,7 +474,6 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
       context: context,
       builder: (_) => StatefulBuilder(builder: (ctx, setState) {
         return AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Text(policy == null ? 'Nueva Política' : 'Editar Política',
               style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: _dark)),
           content: SizedBox(

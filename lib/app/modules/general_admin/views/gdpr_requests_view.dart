@@ -559,7 +559,6 @@ class GdprRequestsView extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Row(children: [
           Icon(Icons.description_outlined, color: _purple, size: 20),
           SizedBox(width: 8),

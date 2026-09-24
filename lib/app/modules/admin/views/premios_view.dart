@@ -1407,8 +1407,6 @@ class _PremiosViewState extends State<PremiosView> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16)),
         title: const Text('Eliminar premio'),
         content: Text(
             '¿Eliminar "${p.name}"? Esta acción no se puede deshacer.'),
@@ -1441,8 +1439,6 @@ class _PremiosViewState extends State<PremiosView> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16)),
         title: const Text('Cerrar sesión'),
         content: const Text('¿Seguro que quieres cerrar sesión?'),
         actions: [

@@ -1080,7 +1080,6 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
     showDialog(
       context: context,
       builder: (_) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Regenerar PIN',
             style: TextStyle(fontWeight: FontWeight.w700)),
         content: const Text(
@@ -1118,8 +1117,6 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16)),
           title: const Text('Invitar Usuario',
               style: TextStyle(fontWeight: FontWeight.w700)),
           content: Column(
@@ -1205,8 +1202,6 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
       showDialog(
         context: context,
         builder: (_) => AlertDialog(
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16)),
           title: const Text('Eliminar usuario'),
           content:
               Text('¿Eliminar a ${user.displayName} de la tienda?'),
@@ -1245,8 +1240,6 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16)),
           title: Text('Cambiar rol de ${user.displayName}',
               style: const TextStyle(fontWeight: FontWeight.w700,
                   fontSize: 15)),

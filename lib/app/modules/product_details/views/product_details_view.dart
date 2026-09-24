@@ -351,8 +351,6 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
             ),
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF7C3AED),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14.r)),
               elevation: 0,
             ),
           ).animate().fade().slideY(
@@ -565,8 +563,6 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFF7C3AED),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14.r)),
                     elevation: 0,
                   ),
                 ),

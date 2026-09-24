@@ -734,7 +734,6 @@ class _ReviewsViewState extends State<ReviewsView> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text('Responder a ${r.authorName}'),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
           Text('"${r.text}"',
@@ -777,7 +776,6 @@ class _ReviewsViewState extends State<ReviewsView> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Reportar Incidencia'),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
           const Text('Indica el motivo del reporte:',

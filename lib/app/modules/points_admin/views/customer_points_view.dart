@@ -312,7 +312,6 @@ class _AdjustDialogState extends State<_AdjustDialog> {
     final retira = amount < 0;
     final confirmed = await Get.dialog<bool>(
       AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Confirmar ajuste'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -375,7 +374,6 @@ class _AdjustDialogState extends State<_AdjustDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       title: const Text('Ajustar puntos'),
       content: SizedBox(
         width: 420,

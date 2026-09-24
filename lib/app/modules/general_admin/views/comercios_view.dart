@@ -9,23 +9,26 @@ import '../../../routes/app_pages.dart';
 import '../controllers/general_admin_controller.dart';
 import 'backoffice_sidebar.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 class ComerciosView extends GetView<GeneralAdminController> {
   const ComerciosView({super.key});
 
-  static const Color _purple      = Violeta.c600;
+  static const Color _purple = Violeta.c600;
   static const Color _purpleLight = Violeta.c100;
-  static const Color _bg          = Color(0xFFF6F7FB);
-  static const Color _border      = Color(0xFFE8EAF0);
+
+  /// Los metodos de esta pantalla no reciben `context`, asi que el tema se
+  /// coge por aqui. Es lo que permite que los colores y la letra salgan del
+  /// sistema sin tener que reescribir la pantalla entera.
+  ThemeData get _t => Get.theme;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: _bg,
       body: Row(children: [
-        BackofficeSidebar(current: 'tiendas'),
+        const BackofficeSidebar(current: 'tiendas'),
         _storeList(),
-        const VerticalDivider(width: 1, thickness: 1, color: Color(0xFFE5E7EB)),
+        VerticalDivider(width: 1, thickness: 1, color: _t.dividerColor),
         Expanded(child: _storeDetail()),
       ]),
     );
@@ -46,22 +49,20 @@ class ComerciosView extends GetView<GeneralAdminController> {
   Widget _storeList() {
     return Container(
       width: 320,
-      color: Colors.white,
+      color: _t.cardColor,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         // Header
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 16, 12),
           child: Row(children: [
-            const Expanded(child: Text('Tiendas',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800,
-                    color: Color(0xFF111827)))),
+            Expanded(child: Text('Tiendas', style: _t.textTheme.headlineSmall)),
             Obx(() => Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(color: _purpleLight,
                   borderRadius: BorderRadius.circular(20)),
               child: Text('${controller.stores.length}',
-                  style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700,
-                      color: _purple)),
+                  style: _t.textTheme.labelMedium?.copyWith(
+                      fontSize: 11, fontWeight: FontWeight.w700, color: _purple)),
             )),
             const SizedBox(width: 8),
             InkWell(
@@ -82,19 +83,17 @@ class ComerciosView extends GetView<GeneralAdminController> {
           child: SizedBox(height: 36,
             child: TextField(
               onChanged: (v) => controller.searchStores(v.trim()),
+              style: _t.textTheme.bodyMedium,
               decoration: InputDecoration(
                 hintText: 'Buscar tienda...',
-                hintStyle: TextStyle(fontSize: 12, color: Colors.grey.shade400),
-                prefixIcon: Icon(Icons.search, size: 16, color: Colors.grey.shade400),
-                filled: true, fillColor: const Color(0xFFF5F5F5), isDense: true,
-                contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    borderSide: BorderSide.none)),
+                prefixIcon: Icon(Icons.search, size: 17, color: _t.hintColor),
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              ),
             ),
           ),
         ),
-        const Divider(height: 1, color: Color(0xFFE5E7EB)),
+        Divider(height: 1, color: _t.dividerColor),
         // List
         Expanded(
           child: Obx(() {
@@ -106,15 +105,17 @@ class ComerciosView extends GetView<GeneralAdminController> {
                     s.ownerEmail.toLowerCase().contains(q) ||
                     s.email.toLowerCase().contains(q)).toList();
             if (list.isEmpty) {
-              return const Center(
-                child: Text('Sin comercios registrados.',
-                    style: TextStyle(color: Colors.grey, fontSize: 13)));
+              return const VacioPanel(
+                mensaje: 'Sin tiendas',
+                detalle: 'Cuando se registre una tienda aparecerá aquí.',
+                icono: Icons.store_outlined,
+              );
             }
             return ListView.separated(
               padding: const EdgeInsets.symmetric(vertical: 8),
               itemCount: list.length,
               separatorBuilder: (_, __) =>
-                  const Divider(height: 1, color: Color(0xFFF3F4F6)),
+                  Divider(height: 1, color: _t.dividerColor),
               itemBuilder: (_, i) => _storeCard(list[i]),
             );
           }),
@@ -148,12 +149,14 @@ class ComerciosView extends GetView<GeneralAdminController> {
             Expanded(child: Column(
               crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(store.name,
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
-                      color: selected ? _purple : const Color(0xFF111827)),
+                  style: _t.textTheme.labelLarge?.copyWith(
+                    fontSize: 13,
+                    color: selected ? _purple : _t.textTheme.titleLarge?.color,
+                  ),
                   overflow: TextOverflow.ellipsis),
               const SizedBox(height: 2),
               Text(store.ownerEmail.isNotEmpty ? store.ownerEmail : store.email,
-                  style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                  style: _t.textTheme.bodySmall?.copyWith(fontSize: 11),
                   overflow: TextOverflow.ellipsis),
             ])),
             const SizedBox(width: 8),
@@ -165,25 +168,23 @@ class ComerciosView extends GetView<GeneralAdminController> {
   }
 
   Widget _storeInitial(String name) {
-    return Center(child: Text(
-      name.isNotEmpty ? name[0].toUpperCase() : '?',
-      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: _purple)));
+    return Center(
+      child: Text(
+        name.isNotEmpty ? name[0].toUpperCase() : '?',
+        style: _t.textTheme.headlineSmall?.copyWith(color: _purple),
+      ),
+    );
   }
 
   Widget _kycBadge(String status) {
-    Color bg; Color fg; String label;
-    switch (status.toLowerCase()) {
-      case 'approved':  bg = const Color(0xFFD1FAE5); fg = const Color(0xFF065F46); label = 'Activo'; break;
-      case 'pending':   bg = const Color(0xFFFEF3C7); fg = const Color(0xFF92400E); label = 'Pendiente'; break;
-      case 'rejected':  bg = const Color(0xFFFEE2E2); fg = const Color(0xFF991B1B); label = 'Rechazado'; break;
-      case 'suspended': bg = const Color(0xFFFEE2E2); fg = const Color(0xFF991B1B); label = 'Suspendido'; break;
-      default:          bg = const Color(0xFFF3F4F6); fg = Colors.grey; label = 'Sin KYC';
-    }
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(20)),
-      child: Text(label, style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: fg)),
-    );
+    final (texto, tono) = switch (status.toLowerCase()) {
+      'approved' => ('Activo', TonoEstado.exito),
+      'pending' => ('Pendiente', TonoEstado.aviso),
+      'rejected' => ('Rechazado', TonoEstado.error),
+      'suspended' => ('Suspendido', TonoEstado.error),
+      _ => ('Sin KYC', TonoEstado.neutro),
+    };
+    return EtiquetaEstado(texto: texto, tono: tono);
   }
 
   // ─── STORE DETAIL ─────────────────────────────────────────────────────────────
@@ -191,17 +192,17 @@ class ComerciosView extends GetView<GeneralAdminController> {
   Widget _storeDetail() {
     return Obx(() {
       if (controller.isLoadingStore.value) {
-        return const Center(child: CircularProgressIndicator(color: _purple));
+        return const Center(child: CircularProgressIndicator());
       }
       final store = controller.selectedStore.value;
       if (store == null) {
-        return Center(child: Column(
-          mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.store_outlined, size: 48, color: Colors.grey.shade300),
-          const SizedBox(height: 12),
-          const Text('Selecciona un comercio para ver sus usuarios',
-              style: TextStyle(fontSize: 14, color: Colors.grey)),
-        ]));
+        return const Center(
+          child: VacioPanel(
+            mensaje: 'Ninguna tienda seleccionada',
+            detalle: 'Elige una de la lista para ver sus datos y sus usuarios.',
+            icono: Icons.store_outlined,
+          ),
+        );
       }
       return SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -221,8 +222,8 @@ class ComerciosView extends GetView<GeneralAdminController> {
       Container(
         width: 56, height: 56,
         decoration: BoxDecoration(color: _purpleLight,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: _border)),
+            borderRadius: BorderRadius.circular(Curva.md),
+            border: Border.all(color: _t.dividerColor)),
         child: store.logoUrl.isNotEmpty
             ? ClipRRect(borderRadius: BorderRadius.circular(14),
                 child: Image.network(store.logoUrl, fit: BoxFit.cover,
@@ -232,26 +233,21 @@ class ComerciosView extends GetView<GeneralAdminController> {
       const SizedBox(width: 16),
       Expanded(child: Column(
         crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(store.name,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800,
-                color: Color(0xFF111827))),
-        const SizedBox(height: 4),
-        Text(store.address.isNotEmpty ? store.address : 'Sin dirección registrada',
-            style: const TextStyle(fontSize: 13, color: Colors.grey)),
+        Text(store.name, style: _t.textTheme.displaySmall),
+        const SizedBox(height: 2),
+        Text(
+            store.address.isNotEmpty
+                ? store.address
+                : 'Sin dirección registrada',
+            style: _t.textTheme.bodySmall),
       ])),
       _kycBadge(store.kycStatus),
       const SizedBox(width: 12),
       OutlinedButton.icon(
         onPressed: () => Get.toNamed(Routes.STORE_CONFIG,
             arguments: {'storeId': store.id}),
-        icon: const Icon(Icons.settings_outlined, size: 14),
-        label: const Text('Configurar', style: TextStyle(fontSize: 12)),
-        style: OutlinedButton.styleFrom(
-          foregroundColor: _purple,
-          side: const BorderSide(color: _purple),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        ),
+        icon: const Icon(Icons.settings_outlined),
+        label: const Text('Configurar'),
       ),
     ]);
   }
@@ -270,11 +266,7 @@ class ComerciosView extends GetView<GeneralAdminController> {
   }
 
   Widget _infoCard(IconData icon, String label, String value) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: _border)),
+    return TarjetaPanel(
       child: Row(children: [
         Container(
           padding: const EdgeInsets.all(8),
@@ -285,11 +277,10 @@ class ComerciosView extends GetView<GeneralAdminController> {
         const SizedBox(width: 12),
         Expanded(child: Column(
           crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(label, style: const TextStyle(fontSize: 10, color: Colors.grey,
-              fontWeight: FontWeight.w600, letterSpacing: 0.4)),
+          Text(label.toUpperCase(), style: _t.textTheme.labelSmall),
           const SizedBox(height: 2),
-          Text(value, style: const TextStyle(fontSize: 13,
-              fontWeight: FontWeight.w600, color: Color(0xFF111827)),
+          Text(value,
+              style: _t.textTheme.labelLarge?.copyWith(fontSize: 13),
               overflow: TextOverflow.ellipsis),
         ])),
       ]),
@@ -300,34 +291,30 @@ class ComerciosView extends GetView<GeneralAdminController> {
 
   Widget _usersTable(StoreModel store) {
     return Container(
-      decoration: BoxDecoration(color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: _border)),
+      decoration: BoxDecoration(
+        color: _t.cardColor,
+        borderRadius: BorderRadius.circular(Curva.md),
+        border: Border.all(color: _t.dividerColor),
+        boxShadow: Sombra.sm,
+      ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 16, 16),
+          padding: const EdgeInsets.fromLTRB(20, 14, 14, 14),
           child: Row(children: [
-            const Text('Usuarios del comercio',
-                style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+            Text('Usuarios del comercio', style: _t.textTheme.titleLarge),
             const Spacer(),
             OutlinedButton.icon(
               onPressed: () => _showInviteDialog(store.id),
-              icon: const Icon(Icons.person_add_outlined, size: 14),
-              label: const Text('Invitar', style: TextStyle(fontSize: 12)),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: _purple,
-                side: const BorderSide(color: _purple),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              ),
+              icon: const Icon(Icons.person_add_outlined),
+              label: const Text('Invitar'),
             ),
           ]),
         ),
-        const Divider(height: 1, color: Color(0xFFE5E7EB)),
+        Divider(height: 1, color: _t.dividerColor),
         // Table header
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-          color: const Color(0xFFF9FAFB),
+          color: _t.colorScheme.surfaceContainerLow,
           child: const Row(children: [
             Expanded(flex: 3, child: _HeaderCell('USUARIO')),
             Expanded(flex: 2, child: _HeaderCell('EMAIL')),
@@ -336,15 +323,15 @@ class ComerciosView extends GetView<GeneralAdminController> {
             SizedBox(width: 130,  child: _HeaderCell('ÚLTIMO ACCESO')),
           ]),
         ),
-        const Divider(height: 1, color: Color(0xFFE5E7EB)),
+        Divider(height: 1, color: _t.dividerColor),
         // Rows
         Obx(() {
           final users = controller.selectedStoreUsers;
           if (users.isEmpty) {
-            return const Padding(
-              padding: EdgeInsets.all(32),
-              child: Center(child: Text('Sin usuarios registrados en este comercio.',
-                  style: TextStyle(color: Colors.grey, fontSize: 13))),
+            return const VacioPanel(
+              mensaje: 'Sin usuarios',
+              detalle: 'Invita a alguien para que pueda gestionar esta tienda.',
+              icono: Icons.group_outlined,
             );
           }
           return Column(children: users.map((u) => _userRow(u, store.id)).toList());
@@ -361,13 +348,13 @@ class ComerciosView extends GetView<GeneralAdminController> {
       lastActive = '${d.day} ${months[d.month]} ${d.year}';
     }
 
-    Color roleBg; Color roleFg;
-    switch (user.role.toUpperCase()) {
-      case 'OWNER':  roleBg = _purpleLight; roleFg = _purple; break;
-      case 'ADMIN':  roleBg = const Color(0xFFDCFCE7); roleFg = const Color(0xFF166534); break;
-      case 'VIEWER': roleBg = const Color(0xFFFEF3C7); roleFg = const Color(0xFF92400E); break;
-      default:       roleBg = const Color(0xFFF3F4F6); roleFg = Colors.grey;
-    }
+    // El papel no es un estado: no hay un rol "bueno" y otro "malo", asi que
+    // va en neutro. Antes el ADMIN salia verde y el VIEWER ambar, que en una
+    // tabla donde el verde y el ambar significan aprobado y pendiente se leia
+    // como si el rol dijera algo del estado de la cuenta.
+    final tonoDelPapel = user.role.toUpperCase() == 'OWNER'
+        ? TonoEstado.info
+        : TonoEstado.neutro;
 
     return Column(children: [
       Padding(
@@ -375,44 +362,55 @@ class ComerciosView extends GetView<GeneralAdminController> {
         child: Row(children: [
           // Name + avatar
           Expanded(flex: 3, child: Row(children: [
-            CircleAvatar(radius: 16, backgroundColor: _purpleLight,
+            CircleAvatar(
+                radius: 16,
+                backgroundColor: _purpleLight,
                 child: Text(
-                  user.displayName.isNotEmpty ? user.displayName[0].toUpperCase() : '?',
-                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700,
-                      color: _purple))),
+                  user.displayName.isNotEmpty
+                      ? user.displayName[0].toUpperCase()
+                      : '?',
+                  style: _t.textTheme.labelMedium
+                      ?.copyWith(fontSize: 12, color: _purple))),
             const SizedBox(width: 10),
             Expanded(child: Text(user.displayName,
-                style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                style: _t.textTheme.labelLarge?.copyWith(fontSize: 13),
                 overflow: TextOverflow.ellipsis)),
           ])),
           // Email
           Expanded(flex: 2, child: Text(user.email,
-              style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+              style: _t.textTheme.bodySmall,
               overflow: TextOverflow.ellipsis)),
           // Role
-          SizedBox(width: 100, child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-            decoration: BoxDecoration(color: roleBg, borderRadius: BorderRadius.circular(20)),
-            child: Text(user.roleLabel,
-                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: roleFg)),
-          )),
+          SizedBox(
+            width: 100,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: EtiquetaEstado(
+                  texto: user.roleLabel, tono: tonoDelPapel),
+            ),
+          ),
           // Status
-          SizedBox(width: 90, child: Row(children: [
-            Container(width: 7, height: 7,
-                decoration: BoxDecoration(
-                    color: user.isActive ? const Color(0xFF22C55E) : Colors.grey,
-                    shape: BoxShape.circle)),
-            const SizedBox(width: 6),
-            Text(user.isActive ? 'Activo' : 'Inactivo',
-                style: TextStyle(fontSize: 12,
-                    color: user.isActive ? const Color(0xFF15803D) : Colors.grey)),
-          ])),
-          // Last active
-          SizedBox(width: 130, child: Text(lastActive,
-              style: const TextStyle(fontSize: 12, color: Colors.grey))),
+          SizedBox(
+            width: 90,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: EtiquetaEstado(
+                texto: user.isActive ? 'Activo' : 'Inactivo',
+                tono:
+                    user.isActive ? TonoEstado.exito : TonoEstado.neutro,
+              ),
+            ),
+          ),
+          // Last active. Con cifras de ancho fijo: es una columna de fechas y
+          // asi los dias caen unos sobre otros en vez de bailar.
+          SizedBox(
+              width: 130,
+              child: Text(lastActive,
+                  style: _t.textTheme.bodySmall
+                      ?.copyWith(fontFeatures: Letra.numerosDeTabla))),
         ]),
       ),
-      const Divider(height: 1, color: Color(0xFFF3F4F6)),
+      Divider(height: 1, color: _t.dividerColor),
     ]);
   }
 
@@ -425,27 +423,18 @@ class ComerciosView extends GetView<GeneralAdminController> {
       context: Get.context!,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setState) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: const Text('Invitar usuario'),
           content: SizedBox(width: 380, child: Column(
             mainAxisSize: MainAxisSize.min, children: [
             TextField(
               controller: emailCtrl,
               keyboardType: TextInputType.emailAddress,
-              decoration: InputDecoration(
-                labelText: 'Email',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                isDense: true),
+              decoration: const InputDecoration(labelText: 'Email'),
             ),
             const SizedBox(height: 16),
             DropdownButtonFormField<String>(
               initialValue: role,
-              decoration: InputDecoration(
-                labelText: 'Rol',
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                isDense: true),
+              decoration: const InputDecoration(labelText: 'Rol'),
               items: const [
                 DropdownMenuItem(value: StoreUserModel.roleOwner,  child: Text('Owner')),
                 DropdownMenuItem(value: StoreUserModel.roleAdmin,  child: Text('Admin')),
@@ -459,9 +448,6 @@ class ComerciosView extends GetView<GeneralAdminController> {
             TextButton(onPressed: () => Navigator.of(ctx).pop(),
                 child: const Text('Cancelar')),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: _purple,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
               onPressed: () async {
                 final email = emailCtrl.text.trim();
                 if (email.isEmpty) return;
@@ -483,9 +469,7 @@ class _HeaderCell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(text,
-        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
-            color: Colors.grey, letterSpacing: 0.4));
+    return Text(text, style: Theme.of(context).textTheme.labelSmall);
   }
 }
 
@@ -624,26 +608,16 @@ class _CreateStoreFormState extends State<_CreateStoreForm> {
         Padding(
           padding: const EdgeInsets.only(bottom: 6),
           child: Text(label,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: _ink)),
+              style: Theme.of(context)
+                  .textTheme
+                  .labelLarge
+                  ?.copyWith(fontSize: 13)),
         ),
         TextField(
           controller: c,
           keyboardType: keyboard,
           maxLines: lines,
-          decoration: InputDecoration(
-            hintText: hint,
-            filled: true,
-            fillColor: const Color(0xFFF9FAFB),
-            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: _purple, width: 1.5),
-            ),
-          ),
+          decoration: InputDecoration(hintText: hint),
         ),
       ]),
     );

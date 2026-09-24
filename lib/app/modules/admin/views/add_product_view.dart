@@ -905,7 +905,6 @@ class _AddProductViewState extends State<AddProductView> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Discount Value (%)'),
         content: TextField(
           controller: ctrl,
@@ -949,7 +948,6 @@ class _AddProductViewState extends State<AddProductView> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Image URL'),
         content: TextField(
           controller: ctrl,

@@ -489,7 +489,6 @@ class _EmpleadosViewState extends State<EmpleadosView> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setState) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: const Text('Invitar usuario'),
           content: SizedBox(
             width: 360,
@@ -544,7 +543,6 @@ class _EmpleadosViewState extends State<EmpleadosView> {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Eliminar usuario'),
         content: Text('¿Eliminar a ${user.displayName} de la tienda?'),
         actions: [
@@ -589,7 +587,6 @@ class _EmpleadosViewState extends State<EmpleadosView> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setState) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: Text('Cambiar rol de ${user.displayName}'),
           content: DropdownButtonFormField<String>(
             value: assignable.any((d) => d.role.toUpperCase() == selectedRole)

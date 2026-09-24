@@ -6,6 +6,7 @@ import '../../../data/models/audit_log_model.dart';
 import '../controllers/general_admin_controller.dart';
 import 'backoffice_sidebar.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 class UserDetailView extends GetView<GeneralAdminController> {
   const UserDetailView({super.key});
@@ -13,6 +14,21 @@ class UserDetailView extends GetView<GeneralAdminController> {
   static const Color _purple = Violeta.c600;
   static const Color _purpleLight = Violeta.c100;
   static const Color _bg = Color(0xFFF6F7FB);
+
+  /// Los metodos de esta pantalla no reciben `context`.
+  ThemeData get _t => Get.theme;
+
+  /// La decoracion de tarjeta, una vez.
+  ///
+  /// Estaba copiada dieciocho veces con los mismos tres valores a mano, asi
+  /// que cambiar el aspecto de las tarjetas de esta pantalla eran dieciocho
+  /// ediciones y la garantia de que alguna se quedaria distinta.
+  BoxDecoration get _tarjeta => BoxDecoration(
+        color: _t.cardColor,
+        borderRadius: BorderRadius.circular(Curva.md),
+        border: Border.all(color: _t.dividerColor),
+        boxShadow: _t.brightness == Brightness.light ? Sombra.sm : null,
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -157,18 +173,17 @@ class UserDetailView extends GetView<GeneralAdminController> {
   }
 
   Widget _statusChip(String label, MaterialColor color) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.shade50,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      child: Text(label,
-          style: TextStyle(
-              color: color.shade700,
-              fontSize: 11,
-              fontWeight: FontWeight.w600)),
-    );
+    // Se conserva la firma para no tocar las cuatro llamadas, pero el color de
+    // Material solo sirve ya para saber QUE significa: el tono lo pone el
+    // sistema, que es el mismo en todas las pantallas.
+    final tono = switch (color) {
+      Colors.green || Colors.teal => TonoEstado.exito,
+      Colors.orange || Colors.amber => TonoEstado.aviso,
+      Colors.red => TonoEstado.error,
+      Colors.blue || Colors.indigo => TonoEstado.info,
+      _ => TonoEstado.neutro,
+    };
+    return EtiquetaEstado(texto: label, tono: tono);
   }
 
   // ─── TOP BAR ─────────────────────────────────────────────────────────────────
@@ -177,9 +192,9 @@ class UserDetailView extends GetView<GeneralAdminController> {
     return Container(
       height: 64,
       padding: const EdgeInsets.symmetric(horizontal: 24),
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(bottom: BorderSide(color: Color(0xFFEEEEEE))),
+      decoration: BoxDecoration(
+        color: _t.cardColor,
+        border: Border(bottom: BorderSide(color: _t.dividerColor)),
       ),
       child: Row(
         children: [
@@ -189,15 +204,13 @@ class UserDetailView extends GetView<GeneralAdminController> {
               child: TextField(
                 decoration: InputDecoration(
                   hintText: 'Buscar por email, ID o alias...',
-                  hintStyle: TextStyle(fontSize: 13, color: Colors.grey.shade400),
-                  prefixIcon: Icon(Icons.search, size: 18, color: Colors.grey.shade400),
-                  filled: true,
-                  fillColor: const Color(0xFFF5F5F5),
-                  isDense: true,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 10),
+                  prefixIcon:
+                      Icon(Icons.search, size: 18, color: _t.hintColor),
+                  contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 12, vertical: 10),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(50),
-                    borderSide: BorderSide.none,
+                    borderRadius: BorderRadius.circular(Curva.sm),
+                    borderSide: BorderSide(color: _t.dividerColor),
                   ),
                 ),
                 onSubmitted: (v) {
@@ -309,11 +322,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
   Widget _profileCard(AdminUserModel user) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-      ),
+      decoration: _tarjeta,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -449,11 +458,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
   Widget _fechasCard(AdminUserModel user) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-      ),
+      decoration: _tarjeta,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -490,11 +495,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
   Widget _subscriptionCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-      ),
+      decoration: _tarjeta,
       child: Obx(() {
         final user = controller.selectedUser.value;
         if (user == null) return const SizedBox.shrink();
@@ -586,11 +587,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
   Widget _benefitsCard() {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-      ),
+      decoration: _tarjeta,
       child: Obx(() {
         final user = controller.selectedUser.value;
         if (user == null) return const SizedBox.shrink();
@@ -632,11 +629,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
 
   Widget _transactionsCard(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-      ),
+      decoration: _tarjeta,
       child: Column(
         children: [
           Padding(
@@ -684,7 +677,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
         color: Colors.grey, letterSpacing: 0.4);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      color: const Color(0xFFF9FAFB),
+      color: _t.colorScheme.surfaceContainerLow,
       child: const Row(
         children: [
           SizedBox(width: 120, child: Text('FECHA', style: style)),
@@ -742,7 +735,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
-                    color: statusColor.withOpacity(0.1),
+                    color: statusColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(status.toUpperCase(),
@@ -765,11 +758,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
   Widget _kycControlCard(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-      ),
+      decoration: _tarjeta,
       child: Obx(() {
         final kyc = controller.userKyc;
         if (kyc.isEmpty) return const SizedBox.shrink();
@@ -788,7 +777,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: statusColor.withOpacity(0.1),
+                    color: statusColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
@@ -890,11 +879,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
   Widget _deactivationCard(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-      ),
+      decoration: _tarjeta,
       child: Obx(() {
         final user = controller.selectedUser.value;
         if (user == null) return const SizedBox.shrink();
@@ -975,11 +960,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
   Widget _complianceCard(AdminUserModel user) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-      ),
+      decoration: _tarjeta,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1007,7 +988,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 child: LinearProgressIndicator(
                   value: user.consentPercent / 100.0,
                   minHeight: 6,
-                  backgroundColor: const Color(0xFFE5E7EB),
+                  backgroundColor: _t.dividerColor,
                   valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF059669)),
                 ),
               ),
@@ -1068,11 +1049,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
   Widget _activityStat(String value, String label) {
     return Container(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-      ),
+      decoration: _tarjeta,
       child: Column(
         children: [
           Text(value,
@@ -1092,11 +1069,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
 
   Widget _auditLogTable(BuildContext context, AdminUserModel user) {
     return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
-      ),
+      decoration: _tarjeta,
       child: Column(
         children: [
           Padding(
@@ -1144,7 +1117,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
         color: Colors.grey, letterSpacing: 0.4);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      color: const Color(0xFFF9FAFB),
+      color: _t.colorScheme.surfaceContainerLow,
       child: const Row(
         children: [
           SizedBox(width: 140, child: Text('FECHA Y HORA', style: style)),
@@ -1221,7 +1194,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(action == 'restart' ? 'Reiniciar KYC' : 'Aprobar KYC'),
         content: Text(
             action == 'restart'
@@ -1257,7 +1229,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Rechazar KYC'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1306,7 +1277,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Desactivar Cuenta'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1354,7 +1324,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Restaurar Cuenta'),
         content: const Text('¿Confirmas restaurar la cuenta del usuario?'),
         actions: [
@@ -1385,7 +1354,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: Text(user.isSuspended ? 'Reactivar cuenta' : 'Suspender cuenta'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1441,7 +1409,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDlg) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: const Text('Editar perfil'),
           content: SizedBox(
             width: 420,
@@ -1518,7 +1485,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Marcar como Auditado'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -1571,7 +1537,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('Revelar Documento'),
         content: Column(
           mainAxisSize: MainAxisSize.min,

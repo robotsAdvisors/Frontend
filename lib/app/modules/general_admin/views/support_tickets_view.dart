@@ -862,7 +862,6 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDlgState) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           title: const Row(children: [
             Icon(Icons.swap_horiz, color: _purple, size: 20),
             SizedBox(width: 8), Text('Reasignar Ticket'),

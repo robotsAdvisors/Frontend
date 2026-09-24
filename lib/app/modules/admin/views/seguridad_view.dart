@@ -532,7 +532,6 @@ class _SeguridadViewState extends State<SeguridadView> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setS) => AlertDialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           titlePadding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
           contentPadding: const EdgeInsets.fromLTRB(24, 8, 24, 0),
           title: Column(
@@ -670,7 +669,6 @@ class _SeguridadViewState extends State<SeguridadView> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         title: const Text('¿Regenerar PIN?',
             style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
         content: const Text(
