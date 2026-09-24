@@ -1,155 +1,35 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 import '../../../../config/theme/app_tokens.dart';
 import '../../../components/panel_ui.dart';
+import '../../../data/models/publicacion_model.dart';
+import '../../../routes/app_pages.dart';
+import '../controllers/publicaciones_controller.dart';
 import 'backoffice_sidebar.dart';
 
-/// Publicaciones de aparcamiento.
+/// Publicaciones de aparcamiento (SA-PB-01).
 ///
-/// AVISO: esta pantalla NO esta conectada. Las dos filas que salen estan
-/// escritas a mano aqui abajo; no vienen del backend, los filtros solo filtran
-/// esas dos, y pulsar una fila no lleva a ningun sitio. Se ha rediseñado para
-/// que encaje con el resto del panel, pero por dentro sigue siendo una maqueta.
+/// Todo lo que sale aquí viene de `/api/v1/admin/publications/`. Antes eran dos
+/// filas escritas en este mismo fichero —"Juan Pérez", "María Gómez"— y los
+/// filtros filtraban esas dos.
 ///
-/// Por eso lleva un aviso a la vista. Dejarla con aspecto terminado y datos
-/// inventados es peor que dejarla fea: quien la abra se creera que el panel ya
-/// gestiona publicaciones, y lo que hay son dos nombres de ejemplo.
-class PublicacionesPage extends StatefulWidget {
+/// Los dos estados van en columnas separadas y no fundidos en uno: el funcional
+/// es lo que le pasa a la plaza y el económico lo que le pasa al dinero. Una
+/// plaza puede estar validada y su cobro en disputa, o caducada con el pago ya
+/// capturado.
+class PublicacionesPage extends StatelessWidget {
   const PublicacionesPage({super.key});
 
   @override
-  State<PublicacionesPage> createState() => _PublicacionesPageState();
-}
-
-class _PublicacionesPageState extends State<PublicacionesPage> {
-  String filtroFuncional = 'Todos';
-  String filtroEconomico = 'Todos';
-  String filtroGlobal = 'Todas';
-  String query = '';
-  final TextEditingController searchController = TextEditingController();
-
-  /// Datos de ejemplo. No hay fuente detras.
-  final List<Map<String, String>> publicaciones = [
-    {
-      'modalidad': 'PA-01',
-      'funcional': 'Activa',
-      'economico': 'Pagado',
-      'informador': 'Juan Pérez',
-      'solicitante': 'María Gómez',
-      'fecha': '2026-07-23 14:30',
-      'stripe': 'ch_1ABCDEF'
-    },
-    {
-      'modalidad': 'PA-02',
-      'funcional': 'Inactiva',
-      'economico': 'Pendiente',
-      'informador': 'Carlos Díaz',
-      'solicitante': 'Ana López',
-      'fecha': '2026-07-22 10:15',
-      'stripe': 'ch_1XYZ123'
-    },
-  ];
-
-  @override
-  void dispose() {
-    searchController.dispose();
-    super.dispose();
-  }
-
-  /// El estado, con el tono que le toca.
-  ///
-  /// Antes eran `Chip` de Material con `Colors.green` al 80% de opacidad y
-  /// texto blanco: el verde y el naranja de fabrica, que no estan en la marca,
-  /// y un bloque de color por celda que pesaba mas que la fila entera.
-  Widget _estado(String estado) {
-    final (tono, icono) = switch (estado) {
-      'Activa' || 'Pagado' => (TonoEstado.exito, Icons.check_circle_outline),
-      'Validada' => (TonoEstado.info, Icons.verified_outlined),
-      'Expirada' || 'Pendiente' => (TonoEstado.aviso, Icons.schedule),
-      'Reembolsada' => (TonoEstado.error, Icons.undo),
-      'Inactiva' => (TonoEstado.neutro, Icons.pause_circle_outline),
-      _ => (TonoEstado.neutro, Icons.help_outline),
-    };
-    return EtiquetaEstado(texto: estado, tono: tono, icono: icono);
-  }
-
-  Widget _modalidad(String modalidad) {
-    final icono = switch (modalidad) {
-      'PA-01' => Icons.local_parking,
-      'PA-02' => Icons.directions_car_outlined,
-      'PA-03' => Icons.motorcycle_outlined,
-      _ => Icons.help_outline,
-    };
-    final tema = Theme.of(context);
-
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icono, size: 17, color: tema.colorScheme.primary),
-        SizedBox(width: Hueco.xs),
-        Text(modalidad,
-            style: tema.textTheme.labelLarge?.copyWith(fontSize: 13)),
-      ],
-    );
-  }
-
-  Widget _desplegable({
-    required String valor,
-    required List<String> opciones,
-    required String Function(String) etiqueta,
-    required ValueChanged<String> onChanged,
-  }) {
-    final tema = Theme.of(context);
-
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: Hueco.sm),
-      decoration: BoxDecoration(
-        color: tema.cardColor,
-        borderRadius: BorderRadius.circular(Curva.sm),
-        border: Border.all(color: tema.dividerColor),
-      ),
-      child: DropdownButtonHideUnderline(
-        child: DropdownButton<String>(
-          value: valor,
-          isDense: true,
-          borderRadius: BorderRadius.circular(Curva.sm),
-          style: tema.textTheme.bodyMedium,
-          icon: Icon(Icons.expand_more, size: 18, color: tema.hintColor),
-          items: opciones
-              .map((e) => DropdownMenuItem(value: e, child: Text(etiqueta(e))))
-              .toList(),
-          onChanged: (v) => onChanged(v ?? valor),
-        ),
-      ),
-    );
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final tema = Theme.of(context);
-
-    final filtradas = publicaciones.where((p) {
-      final coincideFuncional =
-          filtroFuncional == 'Todos' || p['funcional'] == filtroFuncional;
-      final coincideEconomico =
-          filtroEconomico == 'Todos' || p['economico'] == filtroEconomico;
-      final coincideGlobal =
-          filtroGlobal == 'Todas' || p['funcional'] == filtroGlobal;
-      final coincideBusqueda = query.isEmpty ||
-          p['informador']!.toLowerCase().contains(query.toLowerCase()) ||
-          p['solicitante']!.toLowerCase().contains(query.toLowerCase()) ||
-          p['stripe']!.toLowerCase().contains(query.toLowerCase());
-      return coincideFuncional &&
-          coincideEconomico &&
-          coincideGlobal &&
-          coincideBusqueda;
-    }).toList();
+    final c = Get.put(PublicacionesController(), permanent: false);
 
     return Scaffold(
       body: Row(
         children: [
-          // Faltaba. Sin ella, quien entraba en Publicaciones se quedaba sin
-          // menu y sin forma de volver que no fuera el boton del navegador.
+          // Faltaba: quien entraba aquí se quedaba sin menú y sin forma de
+          // volver que no fuera el botón del navegador.
           const BackofficeSidebar(current: 'publicaciones'),
           Expanded(
             child: LienzoPanel(
@@ -157,131 +37,20 @@ class _PublicacionesPageState extends State<PublicacionesPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const CabeceraPanel(
+                  CabeceraPanel(
                     titulo: 'Publicaciones de aparcamiento',
                     descripcion:
                         'Plazas publicadas, su estado y el cobro asociado.',
                     icono: Icons.local_parking_outlined,
+                    acciones: [
+                      Obx(() => OutlinedButton.icon(
+                            onPressed: c.cargando.value ? null : c.cargar,
+                            icon: const Icon(Icons.refresh),
+                            label: const Text('Actualizar'),
+                          )),
+                    ],
                   ),
-                  const _AvisoDeMaqueta(),
-                  SizedBox(height: Hueco.md),
-                  Expanded(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: tema.cardColor,
-                        borderRadius: BorderRadius.circular(Curva.md),
-                        border: Border.all(color: tema.dividerColor),
-                        boxShadow: tema.brightness == Brightness.light
-                            ? Sombra.sm
-                            : null,
-                      ),
-                      child: Column(
-                        // Sin esto la barra de filtros se queda con su ancho
-                        // natural y flota en medio de la tarjeta.
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          BarraFiltros(children: [
-                            SizedBox(
-                              width: 360,
-                              child: TextField(
-                                controller: searchController,
-                                style: tema.textTheme.bodyMedium,
-                                decoration: InputDecoration(
-                                  hintText:
-                                      'Buscar por nombre o referencia',
-                                  prefixIcon: Icon(Icons.search,
-                                      size: 18, color: tema.hintColor),
-                                ),
-                                onChanged: (v) => setState(() => query = v),
-                              ),
-                            ),
-                            _desplegable(
-                              valor: filtroGlobal,
-                              opciones: const [
-                                'Todas',
-                                'Activas',
-                                'Pendientes de resultado',
-                                'Disputadas',
-                                'Expiradas'
-                              ],
-                              etiqueta: (e) => e,
-                              onChanged: (v) => setState(() => filtroGlobal = v),
-                            ),
-                            _desplegable(
-                              valor: filtroFuncional,
-                              opciones: const ['Todos', 'Activa', 'Inactiva'],
-                              etiqueta: (e) => 'Funcional: $e',
-                              onChanged: (v) =>
-                                  setState(() => filtroFuncional = v),
-                            ),
-                            _desplegable(
-                              valor: filtroEconomico,
-                              opciones: const ['Todos', 'Pagado', 'Pendiente'],
-                              etiqueta: (e) => 'Económico: $e',
-                              onChanged: (v) =>
-                                  setState(() => filtroEconomico = v),
-                            ),
-                          ]),
-                          Expanded(
-                            child: filtradas.isEmpty
-                                ? const VacioPanel(
-                                    mensaje: 'Ninguna coincidencia',
-                                    detalle:
-                                        'Prueba a quitar algún filtro o a buscar otra cosa.',
-                                    icono: Icons.filter_alt_off_outlined,
-                                  )
-                                : SingleChildScrollView(
-                                    child: SingleChildScrollView(
-                                      scrollDirection: Axis.horizontal,
-                                      child: DataTable(
-                                        // El contorno ya lo pone la tarjeta.
-                                        decoration: const BoxDecoration(),
-                                        columns: const [
-                                          DataColumn(label: Text('Modalidad')),
-                                          DataColumn(label: Text('Funcional')),
-                                          DataColumn(label: Text('Económico')),
-                                          DataColumn(label: Text('Informador')),
-                                          DataColumn(
-                                              label: Text('Solicitante')),
-                                          DataColumn(label: Text('Fecha')),
-                                          DataColumn(label: Text('Stripe')),
-                                        ],
-                                        rows: filtradas.map((p) {
-                                          return DataRow(
-                                            cells: [
-                                              DataCell(
-                                                  _modalidad(p['modalidad']!)),
-                                              DataCell(_estado(p['funcional']!)),
-                                              DataCell(_estado(p['economico']!)),
-                                              DataCell(Text(p['informador']!)),
-                                              DataCell(Text(p['solicitante']!)),
-                                              // Fechas y referencias, con
-                                              // cifras de ancho fijo: son
-                                              // columnas que se leen de arriba
-                                              // abajo, no una a una.
-                                              DataCell(Text(p['fecha']!,
-                                                  style: tema
-                                                      .textTheme.bodyMedium
-                                                      ?.copyWith(
-                                                          fontFeatures: Letra
-                                                              .numerosDeTabla))),
-                                              DataCell(Text(p['stripe']!,
-                                                  style: tema
-                                                      .textTheme.bodySmall
-                                                      ?.copyWith(
-                                                          fontFeatures: Letra
-                                                              .numerosDeTabla))),
-                                            ],
-                                          );
-                                        }).toList(),
-                                      ),
-                                    ),
-                                  ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+                  Expanded(child: _Tabla(c: c)),
                 ],
               ),
             ),
@@ -292,40 +61,432 @@ class _PublicacionesPageState extends State<PublicacionesPage> {
   }
 }
 
-/// El aviso de que lo que se ve no es real.
-class _AvisoDeMaqueta extends StatelessWidget {
-  const _AvisoDeMaqueta();
+class _Tabla extends StatelessWidget {
+  const _Tabla({required this.c});
+
+  final PublicacionesController c;
 
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
-    final claro = tema.brightness == Brightness.light;
-    final color = claro ? Estado.aviso : Estado.avisoOscuro;
 
     return Container(
-      padding: EdgeInsets.all(Hueco.sm),
       decoration: BoxDecoration(
-        color: claro ? Estado.avisoSuave : Estado.avisoSuaveOscuro,
-        borderRadius: BorderRadius.circular(Curva.sm),
-        border: Border.all(
-            color: claro ? Estado.avisoBorde : color.withValues(alpha: 0.3)),
+        color: tema.cardColor,
+        borderRadius: BorderRadius.circular(Curva.md),
+        border: Border.all(color: tema.dividerColor),
+        boxShadow: tema.brightness == Brightness.light ? Sombra.sm : null,
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Icon(Icons.construction_outlined, size: 18, color: color),
-          SizedBox(width: Hueco.xs),
-          Expanded(
-            child: Text(
-              'Pantalla sin conectar: las filas son datos de ejemplo, no '
-              'vienen del servidor.',
-              style: tema.textTheme.bodySmall?.copyWith(
-                color: color,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
+          _Filtros(c: c),
+          Expanded(child: _Cuerpo(c: c)),
+          _Pie(c: c),
         ],
       ),
     );
   }
+}
+
+// ── Filtros ──────────────────────────────────────────────────────────────────
+
+class _Filtros extends StatelessWidget {
+  const _Filtros({required this.c});
+
+  final PublicacionesController c;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+
+    return Obx(() => BarraFiltros(children: [
+          SizedBox(
+            width: 300,
+            child: TextField(
+              style: tema.textTheme.bodyMedium,
+              decoration: InputDecoration(
+                hintText: 'Buscar por persona, calle o referencia',
+                prefixIcon:
+                    Icon(Icons.search, size: 18, color: tema.hintColor),
+              ),
+              onChanged: c.buscar,
+            ),
+          ),
+          _Desplegable(
+            valor: c.modalidad.value,
+            vacio: 'Modalidad: todas',
+            opciones: c.modalidades,
+            onChanged: (v) => c.filtrar(porModalidad: v),
+          ),
+          _Desplegable(
+            valor: c.funcional.value,
+            vacio: 'Funcional: todos',
+            opciones: c.estadosFuncionales,
+            onChanged: (v) => c.filtrar(porFuncional: v),
+          ),
+          _Desplegable(
+            valor: c.economico.value,
+            vacio: 'Económico: todos',
+            opciones: c.estadosEconomicos,
+            onChanged: (v) => c.filtrar(porEconomico: v),
+          ),
+          FilterChip(
+            label: const Text('Solo caducadas'),
+            selected: c.soloCaducadas.value,
+            onSelected: (v) => c.filtrar(caducadas: v),
+            showCheckmark: false,
+            labelStyle: tema.textTheme.labelMedium?.copyWith(
+              color: c.soloCaducadas.value
+                  ? tema.colorScheme.primary
+                  : tema.textTheme.bodyMedium?.color,
+            ),
+            backgroundColor: tema.cardColor,
+            selectedColor: tema.colorScheme.primaryContainer,
+            side: BorderSide(
+              color: c.soloCaducadas.value
+                  ? tema.colorScheme.primary
+                  : tema.dividerColor,
+            ),
+          ),
+          if (c.hayFiltros)
+            TextButton.icon(
+              onPressed: c.limpiarFiltros,
+              icon: const Icon(Icons.close),
+              label: const Text('Quitar filtros'),
+            ),
+        ]));
+  }
+}
+
+class _Desplegable extends StatelessWidget {
+  const _Desplegable({
+    required this.valor,
+    required this.vacio,
+    required this.opciones,
+    required this.onChanged,
+  });
+
+  final String valor;
+  final String vacio;
+  final List<OpcionFiltro> opciones;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: Hueco.sm),
+      decoration: BoxDecoration(
+        color: tema.cardColor,
+        borderRadius: BorderRadius.circular(Curva.sm),
+        border: Border.all(
+          color: valor.isEmpty ? tema.dividerColor : tema.colorScheme.primary,
+        ),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String>(
+          value: valor,
+          isDense: true,
+          borderRadius: BorderRadius.circular(Curva.sm),
+          style: tema.textTheme.bodyMedium,
+          icon: Icon(Icons.expand_more, size: 18, color: tema.hintColor),
+          items: [
+            DropdownMenuItem(value: '', child: Text(vacio)),
+            for (final o in opciones)
+              DropdownMenuItem(value: o.valor, child: Text(o.texto)),
+          ],
+          onChanged: (v) => onChanged(v ?? ''),
+        ),
+      ),
+    );
+  }
+}
+
+// ── Cuerpo ───────────────────────────────────────────────────────────────────
+
+class _Cuerpo extends StatelessWidget {
+  const _Cuerpo({required this.c});
+
+  final PublicacionesController c;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+
+    return Obx(() {
+      if (c.cargando.value && c.publicaciones.isEmpty) {
+        return const Center(child: CircularProgressIndicator());
+      }
+
+      // Un fallo del servidor NO es una tabla vacía. Uno dice "no hay nada" y
+      // el otro "no lo sabemos", y confundirlos hace que alguien dé por hecho
+      // que no hay publicaciones cuando lo que hay es una conexión caída.
+      if (c.error.isNotEmpty) {
+        return VacioPanel(
+          mensaje: 'No se pudieron cargar las publicaciones',
+          detalle: c.error.value,
+          icono: Icons.cloud_off_outlined,
+          accion: FilledButton.icon(
+            onPressed: c.cargar,
+            icon: const Icon(Icons.refresh),
+            label: const Text('Reintentar'),
+          ),
+        );
+      }
+
+      if (c.publicaciones.isEmpty) {
+        return VacioPanel(
+          mensaje: c.hayFiltros
+              ? 'Ninguna coincidencia'
+              : 'Todavía no hay publicaciones',
+          detalle: c.hayFiltros
+              ? 'Prueba a quitar algún filtro o a buscar otra cosa.'
+              : 'Aquí aparecerán las plazas en cuanto alguien publique una.',
+          icono: c.hayFiltros
+              ? Icons.filter_alt_off_outlined
+              : Icons.local_parking_outlined,
+          accion: c.hayFiltros
+              ? OutlinedButton(
+                  onPressed: c.limpiarFiltros,
+                  child: const Text('Quitar filtros'),
+                )
+              : null,
+        );
+      }
+
+      return Scrollbar(
+        child: SingleChildScrollView(
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: DataTable(
+              decoration: const BoxDecoration(),
+              showCheckboxColumn: false,
+              columns: const [
+                DataColumn(label: Text('Modalidad')),
+                DataColumn(label: Text('Dirección')),
+                DataColumn(label: Text('Funcional')),
+                DataColumn(label: Text('Económico')),
+                DataColumn(label: Text('Informador')),
+                DataColumn(label: Text('Solicitante')),
+                DataColumn(label: Text('Publicada')),
+                DataColumn(label: Text('Referencia')),
+              ],
+              rows: [
+                for (final p in c.publicaciones)
+                  DataRow(
+                    onSelectChanged: (_) => Get.toNamed(
+                      Routes.PUBLICACION_DETAIL,
+                      arguments: {'id': p.id},
+                    ),
+                    cells: [
+                      DataCell(_Modalidad(modalidad: p.modalidad)),
+                      DataCell(ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 220),
+                        child: Text(
+                          p.direccion.isEmpty ? '—' : p.direccion,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      )),
+                      DataCell(_EstadoFuncional(p: p)),
+                      DataCell(_EstadoEconomico(p: p)),
+                      DataCell(_Persona(persona: p.informador)),
+                      DataCell(_Persona(persona: p.solicitante)),
+                      DataCell(Text(
+                        _fecha(p.creada),
+                        style: tema.textTheme.bodyMedium
+                            ?.copyWith(fontFeatures: Letra.numerosDeTabla),
+                      )),
+                      DataCell(Text(
+                        p.referenciaPago.isEmpty ? '—' : p.referenciaPago,
+                        style: tema.textTheme.bodySmall
+                            ?.copyWith(fontFeatures: Letra.numerosDeTabla),
+                      )),
+                    ],
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+    });
+  }
+}
+
+/// Las tres modalidades, con su nombre entero además de la sigla.
+///
+/// "PA-01" a secas no le dice nada a nadie que no se haya leído la
+/// especificación.
+class _Modalidad extends StatelessWidget {
+  const _Modalidad({required this.modalidad});
+
+  final String modalidad;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final (icono, texto) = switch (modalidad) {
+      'PA_01' => (Icons.local_parking, 'PA-01 · Sitio libre'),
+      'PA_02' => (Icons.directions_car_outlined, 'PA-02 · Dejo mi sitio'),
+      'PA_03' => (Icons.hourglass_bottom_outlined, 'PA-03 · Con espera'),
+      _ => (Icons.help_outline, modalidad.isEmpty ? '—' : modalidad),
+    };
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icono, size: 17, color: tema.colorScheme.primary),
+        SizedBox(width: Hueco.xs),
+        Text(texto, style: tema.textTheme.bodyMedium),
+      ],
+    );
+  }
+}
+
+class _EstadoFuncional extends StatelessWidget {
+  const _EstadoFuncional({required this.p});
+
+  final PublicacionModel p;
+
+  @override
+  Widget build(BuildContext context) {
+    final tono = switch (p.funcional) {
+      'VALIDATED' => TonoEstado.exito,
+      'PENDING' => TonoEstado.info,
+      'UNDER_REVIEW' || 'SUSPICIOUS' || 'OBSERVATION' => TonoEstado.aviso,
+      'REJECTED' => TonoEstado.error,
+      _ => TonoEstado.neutro,
+    };
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        EtiquetaEstado(texto: p.funcionalTexto, tono: tono),
+        // Caducada va aparte y no en lugar del estado: una plaza puede estar
+        // validada Y caducada, y tapar una cosa con la otra pierde la mitad.
+        if (p.caducada) ...[
+          SizedBox(width: Hueco.xxs),
+          const EtiquetaEstado(
+            texto: 'Caducada',
+            tono: TonoEstado.neutro,
+            icono: Icons.schedule,
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _EstadoEconomico extends StatelessWidget {
+  const _EstadoEconomico({required this.p});
+
+  final PublicacionModel p;
+
+  @override
+  Widget build(BuildContext context) {
+    // Una plaza gratuita no tiene eje económico. Se dice, en vez de dejar la
+    // celda en blanco: un hueco se lee como un dato que falta.
+    if (p.esGratuita) {
+      return Text('Sin cobro', style: Theme.of(context).textTheme.bodySmall);
+    }
+
+    final tono = switch (p.economico) {
+      'CONFIRMED' => TonoEstado.exito,
+      'REQUESTED' || 'PENDING' => TonoEstado.info,
+      'IN_REVIEW' || 'FRUSTRATED' => TonoEstado.aviso,
+      'CANCELLED' || 'EXPIRED' || 'REFUNDED' => TonoEstado.error,
+      _ => TonoEstado.neutro,
+    };
+    return EtiquetaEstado(texto: p.economicoTexto, tono: tono);
+  }
+}
+
+class _Persona extends StatelessWidget {
+  const _Persona({required this.persona});
+
+  final PersonaModel? persona;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    if (persona == null) {
+      return Text('—', style: tema.textTheme.bodySmall);
+    }
+
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 180),
+      child: Tooltip(
+        message: persona!.email,
+        child: Text(
+          persona!.comoSeLlama,
+          overflow: TextOverflow.ellipsis,
+          style: tema.textTheme.bodyMedium,
+        ),
+      ),
+    );
+  }
+}
+
+// ── Pie con la paginación ────────────────────────────────────────────────────
+
+class _Pie extends StatelessWidget {
+  const _Pie({required this.c});
+
+  final PublicacionesController c;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+
+    return Obx(() {
+      if (c.publicaciones.isEmpty) return const SizedBox.shrink();
+
+      return Container(
+        padding: EdgeInsets.symmetric(
+            horizontal: Hueco.md, vertical: Hueco.xs),
+        decoration: BoxDecoration(
+          color: tema.colorScheme.surfaceContainerLow,
+          borderRadius:
+              BorderRadius.vertical(bottom: Radius.circular(Curva.md)),
+          border: Border(top: BorderSide(color: tema.dividerColor)),
+        ),
+        child: Row(
+          children: [
+            Text(
+              '${c.total.value} publicaciones',
+              style: tema.textTheme.bodySmall
+                  ?.copyWith(fontFeatures: Letra.numerosDeTabla),
+            ),
+            const Spacer(),
+            IconButton(
+              tooltip: 'Página anterior',
+              onPressed: c.pagina.value > 1
+                  ? () => c.irAPagina(c.pagina.value - 1)
+                  : null,
+              icon: const Icon(Icons.chevron_left),
+            ),
+            Text(
+              '${c.pagina.value} de ${c.paginas}',
+              style: tema.textTheme.labelMedium
+                  ?.copyWith(fontFeatures: Letra.numerosDeTabla),
+            ),
+            IconButton(
+              tooltip: 'Página siguiente',
+              onPressed: c.pagina.value < c.paginas
+                  ? () => c.irAPagina(c.pagina.value + 1)
+                  : null,
+              icon: const Icon(Icons.chevron_right),
+            ),
+          ],
+        ),
+      );
+    });
+  }
+}
+
+String _fecha(DateTime? d) {
+  if (d == null) return '—';
+  String dos(int n) => n.toString().padLeft(2, '0');
+  return '${dos(d.day)}/${dos(d.month)}/${d.year} ${dos(d.hour)}:${dos(d.minute)}';
 }

@@ -164,7 +164,9 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.PUBLICACION_DETAIL,
-      page: () => const PublicacionDetailPage(id: 'demo'),
+      // El id llega por `Get.arguments`. Antes iba fijo como 'demo', asi que
+      // el detalle enseñaba siempre la misma publicacion inventada.
+      page: () => const PublicacionDetailPage(),
       binding: GeneralAdminBinding(),
       transition: Transition.rightToLeft,
       transitionDuration: const Duration(milliseconds: 250),

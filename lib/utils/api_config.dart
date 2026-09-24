@@ -89,6 +89,11 @@ class ApiConfig {
   static const String adminDashboardStats = '/marketplace/admin/dashboard/stats/';
   static const String adminAlerts         = '/marketplace/admin/alerts/';
   static const String adminAuditLog       = '/marketplace/admin/audit-log/';
+
+  // SA-PB-01/02 — publicaciones de aparcamiento del Super Admin.
+  // Sustituyen a las dos filas que la pantalla llevaba escritas a mano.
+  static const String adminPublicaciones  = '/admin/publications/';
+  static String adminPublicacion(String id) => '/admin/publications/$id/';
   static const String adminSystemHealth   = '/marketplace/admin/system-health/';
   static const String adminDomainStats    = '/marketplace/admin/domain-stats/';
 
