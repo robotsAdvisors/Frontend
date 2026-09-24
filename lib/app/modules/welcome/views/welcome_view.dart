@@ -44,7 +44,7 @@ class WelcomeView extends GetView<WelcomeController> {
                             ),
                         28.verticalSpace,
                         Text(
-                          'Bienvenido a Letdem',
+                          'Bienvenido a LetDem',
                           style: theme.textTheme.headlineSmall?.copyWith(
                             fontWeight: FontWeight.w700,
                             fontSize: 24.sp,
@@ -57,7 +57,8 @@ class WelcomeView extends GetView<WelcomeController> {
                             ),
                         12.verticalSpace,
                         Text(
-                          'Tu marketplace de productos frescos con beneficios, redemptionCodes y experiencia personalizada.',
+                          'Gestiona tiendas, usuarios, pagos y cumplimiento '
+                          'desde un solo panel.',
                           style: theme.textTheme.bodyMedium?.copyWith(
                             fontSize: 15.sp,
                             height: 1.5,

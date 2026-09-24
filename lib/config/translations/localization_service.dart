@@ -31,8 +31,10 @@ class LocalizationService extends Translations {
   // supported languages fonts family (must be in assets & pubspec yaml) or you can use google fonts
   static Map<String,TextStyle> supportedLanguagesFontsFamilies = {
     // todo add your English font families (add to assets/fonts, pubspec and name it here) default is poppins for english and cairo for arabic
-    'en' : const TextStyle(fontFamily: 'Poppins'),
-    'es' : const TextStyle(fontFamily: 'Poppins'),
+    // El arabe se queda en Cairo: Jakarta no tiene alfabeto arabe y forzarla
+    // dejaria la interfaz en cuadraditos.
+    'en': const TextStyle(fontFamily: 'PlusJakartaSans'),
+    'es': const TextStyle(fontFamily: 'PlusJakartaSans'),
     'ar': const TextStyle(fontFamily: 'Cairo'),
   };
 

@@ -1,153 +1,400 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../config/theme/app_tokens.dart';
 import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/general_admin_controller.dart';
 
-/// Sidebar única y consistente para TODO el backoffice del superadmin.
+/// La barra lateral del backoffice del superadmin.
 /// Uso: `const BackofficeSidebar(current: 'tiendas')`.
+///
+/// Es lo unico que se ve en TODAS las pantallas, asi que es donde mas se nota
+/// lo que este mal. Lo que tenia:
+///
+/// - Catorce enlaces seguidos, sin agrupar. Un muro de catorce cosas no se lee,
+///   se rastrea; en cuatro bloques de tres o cuatro se encuentra de un vistazo.
+///   Es el cambio que mas se nota aqui y no ha costado ni un color.
+/// - Sus propios colores a mano (`_purple`, `_ink`, `_border`), asi que en modo
+///   oscuro quedaba una columna blanca pegada a un panel oscuro.
+/// - Ninguna reaccion al pasar el raton, en un panel que se usa con raton.
+/// - "Logout" en ingles con todo lo demas en castellano.
 class BackofficeSidebar extends StatelessWidget {
   const BackofficeSidebar({super.key, required this.current});
 
-  /// Clave del ítem activo: dashboard | tiendas | usuarios | campanias |
-  /// moderacion | publicaciones | kybc | legal | gdpr | politicas | pagos | tickets | clientes | configuracion_puntos.
+  /// Clave del item activo: dashboard | tiendas | usuarios | campanias |
+  /// moderacion | publicaciones | kybc | legal | gdpr | politicas | pagos |
+  /// tickets | clientes | configuracion_puntos.
   final String current;
 
-  static const Color _purple = Color(0xFF7C3AED);
-  static const Color _purpleLight = Color(0xFFEDE9FE);
-  static const Color _ink = Color(0xFF1E1B4B);
-  static const Color _border = Color(0xFFE5E7EB);
+  static const double ancho = 236;
 
-  static const List<_Nav> _items = [
-    _Nav('dashboard', Icons.dashboard_outlined, 'Dashboard', Routes.GENERAL_ADMIN),
-    _Nav('tiendas', Icons.store_outlined, 'Tiendas', Routes.COMERCIOS),
-    _Nav('usuarios', Icons.people_outline, 'Usuarios', Routes.ADMIN_USER_DETAIL),
-    _Nav('campanias', Icons.campaign_outlined, 'Campañas', Routes.CAMPAIGNS),
-    _Nav('moderacion', Icons.flag_outlined, 'Moderación', Routes.ANTIFRAUDE),
-    _Nav('publicaciones', Icons.local_parking, 'Publicaciones', Routes.PUBLICACIONES),
-    _Nav('kybc', Icons.verified_user_outlined, 'KYBC', Routes.KYBC),
-    _Nav('legal', Icons.gavel_outlined, 'Legal', Routes.LEGAL_CONSENTS),
-    _Nav('gdpr', Icons.privacy_tip_outlined, 'GDPR', Routes.GDPR_REQUESTS),
-    _Nav('politicas', Icons.policy_outlined, 'Políticas', Routes.SENSITIVE_POLICIES),
-    _Nav('pagos', Icons.payments_outlined, 'Pagos', Routes.STRIPE_DISPUTES),
-    _Nav('tickets', Icons.support_agent_outlined, 'Tickets', Routes.SUPPORT_TICKETS),
-    _Nav('clientes', Icons.account_balance_wallet_outlined, 'Clientes · Puntos', Routes.CUSTOMERS_POINTS),
-    _Nav('configuracion_puntos', Icons.settings_outlined, 'Configuración de puntos', Routes.CONFIGURACION_PUNTOS),
+  /// El menu, por bloques.
+  ///
+  /// El orden no es alfabetico ni el de antes: va de lo que se mira a diario a
+  /// lo que se mira de vez en cuando.
+  static const List<_Bloque> _bloques = [
+    _Bloque('Gestión', [
+      _Nav('dashboard', Icons.dashboard_outlined, 'Panel',
+          Routes.GENERAL_ADMIN),
+      _Nav('tiendas', Icons.store_outlined, 'Tiendas', Routes.COMERCIOS),
+      _Nav('usuarios', Icons.people_outline, 'Usuarios',
+          Routes.ADMIN_USER_DETAIL),
+      _Nav('publicaciones', Icons.local_parking_outlined, 'Publicaciones',
+          Routes.PUBLICACIONES),
+      _Nav('campanias', Icons.campaign_outlined, 'Campañas', Routes.CAMPAIGNS),
+    ]),
+    _Bloque('Cumplimiento', [
+      _Nav('moderacion', Icons.flag_outlined, 'Moderación', Routes.ANTIFRAUDE),
+      _Nav('kybc', Icons.verified_user_outlined, 'KYBC', Routes.KYBC),
+      _Nav('legal', Icons.gavel_outlined, 'Legal', Routes.LEGAL_CONSENTS),
+      _Nav('gdpr', Icons.privacy_tip_outlined, 'GDPR', Routes.GDPR_REQUESTS),
+      _Nav('politicas', Icons.policy_outlined, 'Políticas',
+          Routes.SENSITIVE_POLICIES),
+    ]),
+    _Bloque('Dinero', [
+      _Nav('pagos', Icons.payments_outlined, 'Pagos y disputas',
+          Routes.STRIPE_DISPUTES),
+      _Nav('clientes', Icons.account_balance_wallet_outlined,
+          'Puntos de clientes', Routes.CUSTOMERS_POINTS),
+      _Nav('configuracion_puntos', Icons.tune_outlined, 'Reglas de puntos',
+          Routes.CONFIGURACION_PUNTOS),
+    ]),
+    _Bloque('Soporte', [
+      _Nav('tickets', Icons.support_agent_outlined, 'Tickets',
+          Routes.SUPPORT_TICKETS),
+    ]),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+
     return Container(
-      width: 220,
-      color: Colors.white,
+      width: ancho,
+      decoration: BoxDecoration(
+        color: tema.cardColor,
+        border: Border(right: BorderSide(color: tema.dividerColor)),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
-            padding: EdgeInsets.fromLTRB(20, 24, 20, 4),
-            child: Row(children: [
-              Icon(Icons.rocket_launch_outlined, size: 18, color: _purple),
-              SizedBox(width: 8),
-              Text('Backoffice',
-                  style: TextStyle(
-                      fontSize: 15, fontWeight: FontWeight.w800, color: _ink)),
-            ]),
-          ),
-          const Padding(
-            padding: EdgeInsets.only(left: 46, bottom: 12),
-            child: Text('Gestión Global',
-                style: TextStyle(fontSize: 11, color: Colors.grey)),
-          ),
-          _userRow(),
-          const Divider(height: 1, color: _border),
-          const SizedBox(height: 8),
+          const _Marca(),
+          Divider(height: 1, color: tema.dividerColor),
+          const _FichaUsuario(),
+          Divider(height: 1, color: tema.dividerColor),
           Expanded(
             child: ListView(
-              padding: EdgeInsets.zero,
-              children: _items.map(_navItem).toList(),
+              padding: EdgeInsets.symmetric(vertical: Hueco.sm),
+              children: [
+                for (final bloque in _bloques) ...[
+                  _Rotulo(bloque.titulo),
+                  for (final item in bloque.items)
+                    _ItemMenu(item: item, activo: item.key == current),
+                  SizedBox(height: Hueco.sm),
+                ],
+              ],
             ),
           ),
-          const Divider(height: 1, color: _border),
-          ListTile(
-            dense: true,
-            leading: const Icon(Icons.logout, size: 16, color: Colors.grey),
-            title: const Text('Logout',
-                style: TextStyle(fontSize: 13, color: Colors.grey)),
-            onTap: () async {
-              await AuthService.signOut();
-              Get.offAllNamed(Routes.LOGIN);
-            },
-          ),
-          const SizedBox(height: 8),
+          Divider(height: 1, color: tema.dividerColor),
+          const _Salir(),
         ],
       ),
     );
   }
+}
 
-  Widget _userRow() {
-    Widget row(String name, String initials) => Padding(
-          padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-          child: Row(children: [
-            CircleAvatar(
-                radius: 16,
-                backgroundColor: _purpleLight,
-                child: Text(initials,
-                    style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: _purple))),
-            const SizedBox(width: 10),
-            Expanded(
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                  Text(name,
-                      style: const TextStyle(
-                          fontSize: 12, fontWeight: FontWeight.w700),
-                      overflow: TextOverflow.ellipsis),
-                  const Text('Admin',
-                      style: TextStyle(fontSize: 10, color: Colors.grey)),
-                ])),
-          ]),
-        );
+// ── La marca ─────────────────────────────────────────────────────────────────
 
-    if (!Get.isRegistered<GeneralAdminController>()) {
-      return row('Super Admin', 'SA');
-    }
-    final c = Get.find<GeneralAdminController>();
-    return Obx(() => row(
-          c.currentUserName.value.isEmpty ? 'Super Admin' : c.currentUserName.value,
-          c.currentUserInitials.value.isEmpty ? 'SA' : c.currentUserInitials.value,
-        ));
-  }
+class _Marca extends StatelessWidget {
+  const _Marca();
 
-  Widget _navItem(_Nav it) {
-    final selected = it.key == current;
-    return GestureDetector(
-      onTap: selected ? null : () => Get.toNamed(it.route),
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 1),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-        decoration: BoxDecoration(
-            color: selected ? _purpleLight : Colors.transparent,
-            borderRadius: BorderRadius.circular(10)),
-        child: Row(children: [
-          Icon(it.icon, size: 17, color: selected ? _purple : Colors.grey.shade500),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(it.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-                    color: selected ? _purple : Colors.grey.shade700)),
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+
+    return Padding(
+      padding: EdgeInsets.all(Hueco.md),
+      child: Row(
+        children: [
+          Container(
+            width: 32.w,
+            height: 32.w,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              // El unico violeta lleno de toda la barra. Si el logotipo, el
+              // item activo y los avisos fueran igual de violentos de color, no
+              // destacaria ninguno.
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Violeta.c500, Violeta.c700],
+              ),
+              borderRadius: BorderRadius.circular(Curva.xs),
+            ),
+            child: Icon(Icons.local_parking_rounded,
+                size: 19.sp, color: Colors.white),
           ),
-        ]),
+          SizedBox(width: Hueco.xs),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('LetDem',
+                    style: tema.textTheme.titleLarge?.copyWith(height: 1.1)),
+                Text('Backoffice', style: tema.textTheme.bodySmall),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
+}
+
+// ── Quien ha entrado ─────────────────────────────────────────────────────────
+
+class _FichaUsuario extends StatelessWidget {
+  const _FichaUsuario();
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+
+    Widget fila(String nombre, String iniciales) => Padding(
+          padding: EdgeInsets.all(Hueco.sm),
+          child: Row(
+            children: [
+              Container(
+                width: 34.w,
+                height: 34.w,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: tema.colorScheme.primaryContainer,
+                  shape: BoxShape.circle,
+                ),
+                child: Text(
+                  iniciales,
+                  style: tema.textTheme.labelMedium?.copyWith(
+                    color: tema.colorScheme.onPrimaryContainer,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              SizedBox(width: Hueco.xs),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      nombre,
+                      style: tema.textTheme.labelLarge
+                          ?.copyWith(fontSize: 13.sp, height: 1.2),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    Text(
+                      'Superadministrador',
+                      style:
+                          tema.textTheme.bodySmall?.copyWith(fontSize: 11.sp),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+
+    if (!Get.isRegistered<GeneralAdminController>()) {
+      return fila('Super Admin', 'SA');
+    }
+    final c = Get.find<GeneralAdminController>();
+    return Obx(() => fila(
+          c.currentUserName.value.isEmpty
+              ? 'Super Admin'
+              : c.currentUserName.value,
+          c.currentUserInitials.value.isEmpty
+              ? 'SA'
+              : c.currentUserInitials.value,
+        ));
+  }
+}
+
+// ── El rotulo de cada bloque ─────────────────────────────────────────────────
+
+class _Rotulo extends StatelessWidget {
+  const _Rotulo(this.texto);
+
+  final String texto;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(Hueco.md, Hueco.xs, Hueco.md, Hueco.xxs),
+      child: Text(
+        texto.toUpperCase(),
+        style: Theme.of(context).textTheme.labelSmall,
+      ),
+    );
+  }
+}
+
+// ── Un enlace del menu ───────────────────────────────────────────────────────
+
+/// Con estado al pasar el raton y una barrita a la izquierda cuando esta
+/// activo.
+///
+/// La barrita hace mas de lo que parece: el fondo violeta suave por si solo se
+/// pierde en una pantalla que ya tenga violeta, y una marca pegada al borde
+/// esta siempre en el mismo sitio.
+class _ItemMenu extends StatefulWidget {
+  const _ItemMenu({required this.item, required this.activo});
+
+  final _Nav item;
+  final bool activo;
+
+  @override
+  State<_ItemMenu> createState() => _ItemMenuState();
+}
+
+class _ItemMenuState extends State<_ItemMenu> {
+  bool _encima = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final activo = widget.activo;
+    final acento = tema.colorScheme.primary;
+
+    final colorTexto = activo
+        ? acento
+        : (_encima
+            ? tema.textTheme.titleLarge?.color
+            : tema.textTheme.bodyMedium?.color);
+
+    return MouseRegion(
+      cursor: activo ? SystemMouseCursors.basic : SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _encima = true),
+      onExit: (_) => setState(() => _encima = false),
+      child: GestureDetector(
+        onTap: activo ? null : () => Get.toNamed(widget.item.route),
+        child: AnimatedContainer(
+          duration: Duracion.rapida,
+          margin: EdgeInsets.symmetric(horizontal: Hueco.xs, vertical: 1.h),
+          padding: EdgeInsets.symmetric(horizontal: Hueco.xs, vertical: 9.h),
+          decoration: BoxDecoration(
+            color: activo
+                ? tema.colorScheme.primaryContainer
+                : (_encima
+                    ? tema.colorScheme.surfaceContainerLow
+                    : Colors.transparent),
+            borderRadius: BorderRadius.circular(Curva.xs),
+          ),
+          child: Row(
+            children: [
+              // La barrita del activo. Ocupa sitio siempre, activo o no, para
+              // que el texto no salte al cambiar de pantalla.
+              AnimatedContainer(
+                duration: Duracion.rapida,
+                width: 3.w,
+                height: 16.h,
+                decoration: BoxDecoration(
+                  color: activo ? acento : Colors.transparent,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+              SizedBox(width: Hueco.xs),
+              Icon(
+                widget.item.icon,
+                size: 18.sp,
+                color: activo ? acento : tema.iconTheme.color,
+              ),
+              SizedBox(width: Hueco.xs),
+              Expanded(
+                child: Text(
+                  widget.item.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: tema.textTheme.bodyMedium?.copyWith(
+                    fontSize: 13.sp,
+                    fontWeight: activo ? FontWeight.w700 : FontWeight.w500,
+                    color: colorTexto,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ── Salir ────────────────────────────────────────────────────────────────────
+
+class _Salir extends StatefulWidget {
+  const _Salir();
+
+  @override
+  State<_Salir> createState() => _SalirState();
+}
+
+class _SalirState extends State<_Salir> {
+  bool _encima = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final claro = tema.brightness == Brightness.light;
+    final rojo = claro ? Estado.error : Estado.errorOscuro;
+
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _encima = true),
+      onExit: (_) => setState(() => _encima = false),
+      child: GestureDetector(
+        onTap: () async {
+          await AuthService.signOut();
+          Get.offAllNamed(Routes.LOGIN);
+        },
+        child: AnimatedContainer(
+          duration: Duracion.rapida,
+          margin: EdgeInsets.all(Hueco.xs),
+          padding: EdgeInsets.symmetric(horizontal: Hueco.sm, vertical: 10.h),
+          decoration: BoxDecoration(
+            color: _encima
+                ? (claro ? Estado.errorSuave : Estado.errorSuaveOscuro)
+                : Colors.transparent,
+            borderRadius: BorderRadius.circular(Curva.xs),
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.logout_rounded,
+                  size: 17.sp, color: _encima ? rojo : tema.iconTheme.color),
+              SizedBox(width: Hueco.xs),
+              Text(
+                'Cerrar sesión',
+                style: tema.textTheme.bodyMedium?.copyWith(
+                  fontSize: 13.sp,
+                  fontWeight: FontWeight.w600,
+                  color: _encima ? rojo : tema.textTheme.bodyMedium?.color,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Bloque {
+  final String titulo;
+  final List<_Nav> items;
+  const _Bloque(this.titulo, this.items);
 }
 
 class _Nav {
