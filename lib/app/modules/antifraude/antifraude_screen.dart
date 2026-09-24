@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../data/models/antifraud_report_model.dart';
 import '../../routes/app_pages.dart';
 import 'controllers/antifraude_controller.dart';
+import '../../../config/theme/app_tokens.dart';
 
 /// Etiqueta legible de un estado de moderación.
 String antifraudStatusLabel(String status) {
@@ -24,7 +25,7 @@ String antifraudStatusLabel(String status) {
 class AntifraudeScreen extends GetView<AntifraudeController> {
   const AntifraudeScreen({super.key});
 
-  static const Color _purple = Color(0xFF7C3AED);
+  static const Color _purple = Violeta.c600;
 
   @override
   Widget build(BuildContext context) {

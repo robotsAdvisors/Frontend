@@ -4,12 +4,13 @@ import 'package:get/get.dart';
 import '../../../data/models/points_admin_models.dart';
 import '../../general_admin/views/backoffice_sidebar.dart';
 import '../controllers/customer_points_controller.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 /// Ficha de puntos de un cliente: pestañas Saldo y Movimientos + Ajustar.
 class CustomerPointsView extends GetView<CustomerPointsController> {
   const CustomerPointsView({super.key});
 
-  static const Color _purple = Color(0xFF7C3AED);
+  static const Color _purple = Violeta.c600;
 
   @override
   Widget build(BuildContext context) {

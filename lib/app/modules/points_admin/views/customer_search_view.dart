@@ -4,13 +4,14 @@ import 'package:get/get.dart';
 import '../../../routes/app_pages.dart';
 import '../../general_admin/views/backoffice_sidebar.dart';
 import '../controllers/customer_search_controller.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 /// Buscador de clientes de la app → ficha de puntos. Punto de entrada del
 /// Módulo A (el superadmin busca por email).
 class CustomerSearchView extends GetView<CustomerSearchController> {
   const CustomerSearchView({super.key});
 
-  static const Color _purple = Color(0xFF7C3AED);
+  static const Color _purple = Violeta.c600;
 
   @override
   Widget build(BuildContext context) {

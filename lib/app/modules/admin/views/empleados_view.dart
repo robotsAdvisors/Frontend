@@ -6,6 +6,7 @@ import '../../../data/models/store_user_model.dart';
 import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class EmpleadosView extends StatefulWidget {
   const EmpleadosView({super.key});
@@ -15,12 +16,12 @@ class EmpleadosView extends StatefulWidget {
 }
 
 class _EmpleadosViewState extends State<EmpleadosView> {
-  static const Color _purple      = Color(0xFF7C3AED);
-  static const Color _purpleLight = Color(0xFFEDE9FE);
-  static const Color _bg          = Color(0xFFF8F7FF);
-  static const Color _dark        = Color(0xFF1E1B4B);
-  static const Color _border      = Color(0xFFEEEEEE);
-  static const Color _green       = Color(0xFF10B981);
+  static const Color _purple      = Violeta.c600;
+  static const Color _purpleLight = Violeta.c100;
+  static const Color _bg          = Color(0xFFF6F7FB);
+  static const Color _dark        = Gris.c900;
+  static const Color _border      = Color(0xFFE8EAF0);
+  static const Color _green       = Estado.exito;
 
   late final AdminController _ctrl;
   StoreUserModel? _selectedUser;

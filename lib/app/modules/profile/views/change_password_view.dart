@@ -6,6 +6,7 @@ import 'package:letdem/app/components/custom_snackbar.dart';
 import '../../../data/repositories/auth_repository.dart';
 import '../../../data/services/http/api_client.dart';
 import '../../../routes/app_pages.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class ChangePasswordView extends StatefulWidget {
   const ChangePasswordView({Key? key}) : super(key: key);
@@ -15,8 +16,8 @@ class ChangePasswordView extends StatefulWidget {
 }
 
 class _ChangePasswordViewState extends State<ChangePasswordView> {
-  static const Color _purple = Color(0xFF7C3AED);
-  static const Color _bg = Color(0xFFF2F2F7);
+  static const Color _purple = Violeta.c600;
+  static const Color _bg = Color(0xFFF6F7FB);
 
   final _currentCtrl = TextEditingController();
   final _newCtrl = TextEditingController();

@@ -5,6 +5,7 @@ import '../../../data/models/redemption_code_model.dart';
 import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class AdminView extends StatefulWidget {
   const AdminView({Key? key}) : super(key: key);
@@ -14,9 +15,9 @@ class AdminView extends StatefulWidget {
 }
 
 class _AdminViewState extends State<AdminView> {
-  static const Color _purple = Color(0xFF7C3AED);
-  static const Color _purpleLight = Color(0xFFEDE9FE);
-  static const Color _bg = Color(0xFFF5F3FF);
+  static const Color _purple = Violeta.c600;
+  static const Color _purpleLight = Violeta.c100;
+  static const Color _bg = Color(0xFFF6F7FB);
 
   late final AdminController _ctrl;
   final _searchCtrl = TextEditingController();

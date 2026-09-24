@@ -9,6 +9,7 @@ import 'package:image_picker/image_picker.dart';
 import '../../../data/models/campaign_model.dart';
 import '../controllers/general_admin_controller.dart';
 import 'backoffice_sidebar.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 /// Campañas promocionales del superadmin, cableada al backend
 /// (`/admin/campaigns/`). Mismo layout de backoffice que Tiendas: sidebar +
@@ -16,13 +17,13 @@ import 'backoffice_sidebar.dart';
 class CampaignsView extends GetView<GeneralAdminController> {
   const CampaignsView({super.key});
 
-  static const Color _purple = Color(0xFF7C3AED);
-  static const Color _purpleDark = Color(0xFF5B21B6);
-  static const Color _purpleLight = Color(0xFFEDE9FE);
-  static const Color _bg = Color(0xFFF8F7FF);
-  static const Color _ink = Color(0xFF1E1B4B);
-  static const Color _muted = Color(0xFF6B7280);
-  static const Color _border = Color(0xFFE5E7EB);
+  static const Color _purple = Violeta.c600;
+  static const Color _purpleDark = Violeta.c800;
+  static const Color _purpleLight = Violeta.c100;
+  static const Color _bg = Color(0xFFF6F7FB);
+  static const Color _ink = Gris.c900;
+  static const Color _muted = Gris.c500;
+  static const Color _border = Color(0xFFE8EAF0);
 
   @override
   Widget build(BuildContext context) {
@@ -412,9 +413,9 @@ class _CampaignForm extends StatefulWidget {
 }
 
 class _CampaignFormState extends State<_CampaignForm> {
-  static const Color _purple = Color(0xFF7C3AED);
-  static const Color _ink = Color(0xFF1E1B4B);
-  static const Color _muted = Color(0xFF6B7280);
+  static const Color _purple = Violeta.c600;
+  static const Color _ink = Gris.c900;
+  static const Color _muted = Gris.c500;
 
   late final TextEditingController _name;
   late final TextEditingController _multiplier;

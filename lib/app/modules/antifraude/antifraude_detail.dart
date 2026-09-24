@@ -5,13 +5,14 @@ import '../../data/models/antifraud_report_model.dart';
 import '../../routes/app_pages.dart';
 import 'antifraude_screen.dart' show antifraudStatusLabel;
 import 'controllers/antifraude_controller.dart';
+import '../../../config/theme/app_tokens.dart';
 
 /// Detalle de una contribución sospechosa + decisión del moderador
 /// (validate / reject / observe), cableado al backend.
 class AntifraudeDetail extends GetView<AntifraudeController> {
   const AntifraudeDetail({super.key});
 
-  static const Color _purple = Color(0xFF7C3AED);
+  static const Color _purple = Violeta.c600;
 
   @override
   Widget build(BuildContext context) {

@@ -28,7 +28,9 @@ class BackofficeSidebar extends StatelessWidget {
   /// tickets | clientes | configuracion_puntos.
   final String current;
 
-  static const double ancho = 236;
+  /// 236 dejaba 'Puntos de clientes' cortado. Un menu que corta el nombre
+  /// de la pantalla a la que lleva no sirve de menu.
+  static const double ancho = 256;
 
   /// El menu, por bloques.
   ///

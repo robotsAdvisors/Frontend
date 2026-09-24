@@ -9,6 +9,7 @@ import '../../../data/models/support_ticket_model.dart';
 import '../../../data/models/ticket_category_model.dart';
 import '../controllers/support_controller.dart';
 import 'backoffice_sidebar.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class SupportTicketsView extends StatefulWidget {
   const SupportTicketsView({super.key});
@@ -18,9 +19,9 @@ class SupportTicketsView extends StatefulWidget {
 }
 
 class _SupportTicketsViewState extends State<SupportTicketsView> {
-  static const Color _purple      = Color(0xFF7C3AED);
-  static const Color _purpleLight = Color(0xFFEDE9FE);
-  static const Color _bg          = Color(0xFFF8F7FF);
+  static const Color _purple      = Violeta.c600;
+  static const Color _purpleLight = Violeta.c100;
+  static const Color _bg          = Color(0xFFF6F7FB);
 
   late final SupportController _ctrl;
 

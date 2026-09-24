@@ -9,15 +9,16 @@ import '../../../routes/app_pages.dart';
 import '../../base/controllers/base_controller.dart';
 import '../../home/controllers/home_controller.dart';
 import '../controllers/profile_controller.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class ProfileView extends GetView<ProfileController> {
   const ProfileView({Key? key}) : super(key: key);
 
   // ─── helpers ──────────────────────────────────────────────────────────────
 
-  static const Color _purple = Color(0xFF7C3AED);
-  static const Color _purpleDark = Color(0xFF5B21B6);
-  static const Color _gold = Color(0xFFFFB300);
+  static const Color _purple = Violeta.c600;
+  static const Color _purpleDark = Violeta.c800;
+  static const Color _gold = Estado.aviso;
 
   static String _tierLabel(int pts) {
     if (pts >= 10000) return 'Gold Member';

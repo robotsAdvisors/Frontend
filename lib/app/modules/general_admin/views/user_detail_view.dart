@@ -5,13 +5,14 @@ import '../../../data/models/admin_user_model.dart';
 import '../../../data/models/audit_log_model.dart';
 import '../controllers/general_admin_controller.dart';
 import 'backoffice_sidebar.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class UserDetailView extends GetView<GeneralAdminController> {
   const UserDetailView({super.key});
 
-  static const Color _purple = Color(0xFF7C3AED);
-  static const Color _purpleLight = Color(0xFFEDE9FE);
-  static const Color _bg = Color(0xFFF8F7FF);
+  static const Color _purple = Violeta.c600;
+  static const Color _purpleLight = Violeta.c100;
+  static const Color _bg = Color(0xFFF6F7FB);
 
   @override
   Widget build(BuildContext context) {

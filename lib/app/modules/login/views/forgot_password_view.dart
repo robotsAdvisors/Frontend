@@ -5,6 +5,7 @@ import 'package:letdem/app/components/custom_snackbar.dart';
 
 import '../../../data/repositories/auth_repository.dart';
 import '../../../data/services/http/api_client.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class ForgotPasswordView extends StatefulWidget {
   const ForgotPasswordView({Key? key}) : super(key: key);
@@ -14,7 +15,7 @@ class ForgotPasswordView extends StatefulWidget {
 }
 
 class _ForgotPasswordViewState extends State<ForgotPasswordView> {
-  static const Color _purple = Color(0xFF7C3AED);
+  static const Color _purple = Violeta.c600;
 
   final _emailCtrl = TextEditingController();
   bool _sending = false;

@@ -4,14 +4,15 @@ import 'package:get/get.dart';
 import '../../../data/models/admin_user_model.dart';
 import '../controllers/general_admin_controller.dart';
 import 'backoffice_sidebar.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class KybcView extends GetView<GeneralAdminController> {
   const KybcView({super.key});
 
-  static const Color _purple = Color(0xFF7C3AED);
-  static const Color _purpleLight = Color(0xFFEDE9FE);
-  static const Color _bg = Color(0xFFF8F7FF);
-  static const Color _dark = Color(0xFF1E1B4B);
+  static const Color _purple = Violeta.c600;
+  static const Color _purpleLight = Violeta.c100;
+  static const Color _bg = Color(0xFFF6F7FB);
+  static const Color _dark = Gris.c900;
 
   @override
   Widget build(BuildContext context) {
@@ -1010,7 +1011,7 @@ class _ComplianceActionsWidget extends StatefulWidget {
 
 class _ComplianceActionsWidgetState
     extends State<_ComplianceActionsWidget> {
-  static const Color _dark = Color(0xFF1E1B4B);
+  static const Color _dark = Gris.c900;
 
   String? _selectedAction;
   final _notesCtrl = TextEditingController();

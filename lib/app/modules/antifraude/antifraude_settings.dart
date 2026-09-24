@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import '../../data/models/antifraud_rule_model.dart';
 import 'controllers/antifraude_controller.dart';
+import '../../../config/theme/app_tokens.dart';
 
 /// Etiqueta legible de una señal antifraude.
 String antifraudSignalLabel(String signal) {
@@ -25,7 +26,7 @@ String antifraudSignalLabel(String signal) {
 class AntifraudeSettings extends GetView<AntifraudeController> {
   const AntifraudeSettings({super.key});
 
-  static const Color _purple = Color(0xFF7C3AED);
+  static const Color _purple = Violeta.c600;
 
   @override
   Widget build(BuildContext context) {

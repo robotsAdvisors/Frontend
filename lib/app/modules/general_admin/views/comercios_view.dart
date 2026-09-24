@@ -8,14 +8,15 @@ import '../../../data/models/store_user_model.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/general_admin_controller.dart';
 import 'backoffice_sidebar.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class ComerciosView extends GetView<GeneralAdminController> {
   const ComerciosView({super.key});
 
-  static const Color _purple      = Color(0xFF7C3AED);
-  static const Color _purpleLight = Color(0xFFEDE9FE);
-  static const Color _bg          = Color(0xFFF8F7FF);
-  static const Color _border      = Color(0xFFE5E7EB);
+  static const Color _purple      = Violeta.c600;
+  static const Color _purpleLight = Violeta.c100;
+  static const Color _bg          = Color(0xFFF6F7FB);
+  static const Color _border      = Color(0xFFE8EAF0);
 
   @override
   Widget build(BuildContext context) {
@@ -501,9 +502,9 @@ class _CreateStoreForm extends StatefulWidget {
 }
 
 class _CreateStoreFormState extends State<_CreateStoreForm> {
-  static const Color _purple = Color(0xFF7C3AED);
-  static const Color _ink = Color(0xFF1E1B4B);
-  static const Color _muted = Color(0xFF6B7280);
+  static const Color _purple = Violeta.c600;
+  static const Color _ink = Gris.c900;
+  static const Color _muted = Gris.c500;
 
   final _name = TextEditingController();
   final _description = TextEditingController();

@@ -6,19 +6,20 @@ import 'package:get/get.dart';
 import 'package:letdem/app/components/custom_snackbar.dart';
 import '../../../data/models/withdrawal_model.dart';
 import '../controllers/withdrawals_controller.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class WithdrawalsView extends GetView<WithdrawalsController> {
   const WithdrawalsView({super.key});
 
-  static const Color _purple = Color(0xFF7C3AED);
-  static const Color _purpleLight = Color(0xFFEDE9FE);
-  static const Color _purpleFaint = Color(0xFFF5F3FF);
-  static const Color _bg = Color(0xFFF8F7FF);
-  static const Color _textDark = Color(0xFF1E1B4B);
-  static const Color _textMid = Color(0xFF374151);
-  static const Color _textSoft = Color(0xFF6B7280);
-  static const Color _green = Color(0xFF10B981);
-  static const Color _amber = Color(0xFFF59E0B);
+  static const Color _purple = Violeta.c600;
+  static const Color _purpleLight = Violeta.c100;
+  static const Color _purpleFaint = Violeta.c50;
+  static const Color _bg = Color(0xFFF6F7FB);
+  static const Color _textDark = Gris.c900;
+  static const Color _textMid = Gris.c700;
+  static const Color _textSoft = Gris.c500;
+  static const Color _green = Estado.exito;
+  static const Color _amber = Estado.aviso;
 
   @override
   Widget build(BuildContext context) {
@@ -904,11 +905,11 @@ class _WithdrawAmountSheet extends StatefulWidget {
 }
 
 class _WithdrawAmountSheetState extends State<_WithdrawAmountSheet> {
-  static const Color _purple = Color(0xFF7C3AED);
-  static const Color _purpleLight = Color(0xFFEDE9FE);
-  static const Color _purpleFaint = Color(0xFFF5F3FF);
-  static const Color _textDark = Color(0xFF1E1B4B);
-  static const Color _textSoft = Color(0xFF6B7280);
+  static const Color _purple = Violeta.c600;
+  static const Color _purpleLight = Violeta.c100;
+  static const Color _purpleFaint = Violeta.c50;
+  static const Color _textDark = Gris.c900;
+  static const Color _textSoft = Gris.c500;
 
   final _amountCtrl = TextEditingController();
 
