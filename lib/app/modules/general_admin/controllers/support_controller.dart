@@ -58,6 +58,9 @@ class SupportController extends GetxController {
 
   // ─── Meta (categories + agents) ────────────────────────────────────────────
 
+  /// Los catalogos de estados, categorias y prioridades de los filtros.
+  /// Callan a proposito: la pantalla tiene valores por defecto y quedarse sin
+  /// filtros no puede impedir ver los tickets.
   Future<void> _loadMeta() async {
     isLoadingMeta.value = true;
     try {
@@ -127,6 +130,7 @@ class SupportController extends GetxController {
           .whereType<Map>()
           .map((m) => SupportTicketModel.fromJson(Map<String, dynamic>.from(m)))
           .toList();
+      error.value = '';
       if (page == 1) {
         tickets.assignAll(parsed);
       } else {
@@ -138,12 +142,20 @@ class SupportController extends GetxController {
           ? (e.response!.data['detail'] ?? e.message ?? 'Error de red')
           : (e.message ?? 'Error de red');
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: msg.toString());
-    } catch (_) {
-      // Silently keep previous data
+    } catch (e) {
+      // Antes se guardaba silencio y se dejaban los tickets de antes. Con la
+      // primera pagina eso deja la pantalla vacia y parece que no hay tickets,
+      // cuando lo que hay es un servidor que no contesta y gente esperando
+      // respuesta.
+      if (page == 1) tickets.clear();
+      error.value = e.toString();
     } finally {
       isLoading.value = false;
     }
   }
+
+  /// Por que no se pudieron cargar los tickets, si es el caso.
+  final RxString error = ''.obs;
 
   Future<void> applyFilters() async {
     currentPage.value = 1;

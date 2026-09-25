@@ -5,6 +5,7 @@ import '../../../routes/app_pages.dart';
 import '../../general_admin/views/backoffice_sidebar.dart';
 import '../controllers/customer_search_controller.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 /// Buscador de clientes de la app → ficha de puntos. Punto de entrada del
 /// Módulo A (el superadmin busca por email).
@@ -83,6 +84,20 @@ class CustomerSearchView extends GetView<CustomerSearchController> {
     }
     if (!controller.hasSearched.value) {
       return const SizedBox.shrink();
+    }
+    // "No pudimos buscar" no es "no existe". Quien busca a un cliente para
+    // ajustarle los puntos se iria convencido de que esa persona no esta.
+    if (controller.error.isNotEmpty) {
+      return VacioPanel(
+        mensaje: 'No se pudo buscar',
+        detalle: controller.error.value,
+        icono: Icons.cloud_off_outlined,
+        accion: FilledButton.icon(
+          onPressed: controller.search,
+          icon: const Icon(Icons.refresh),
+          label: const Text('Reintentar'),
+        ),
+      );
     }
     if (controller.results.isEmpty) {
       return _hint('Sin resultados para "${controller.query.value.trim()}".');

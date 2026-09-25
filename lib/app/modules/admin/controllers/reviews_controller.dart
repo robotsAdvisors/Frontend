@@ -113,7 +113,15 @@ class ReviewsController extends GetxController {
           message: 'El equipo admin fue notificado.');
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {} finally {
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    } finally {
       isSubmitting.value = false;
     }
   }
@@ -124,6 +132,14 @@ class ReviewsController extends GetxController {
       await loadReviews(page: currentPage.value);
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 }

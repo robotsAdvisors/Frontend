@@ -148,6 +148,17 @@ class GeneralAdminController extends GetxController {
 
   final _repo = MarketplaceRepository.instance;
 
+  // Por que fallo cada carga, si fallo.
+  //
+  // Sin esto, un fallo de red deja la lista vacia y la pantalla dice "no hay
+  // campañas" o "no hay nadie en la cola de KYC". No es lo mismo que no haya
+  // nada que no haber podido preguntar, y en una cola de verificacion de
+  // identidad la diferencia es que alguien se va a casa creyendo que no
+  // quedaba trabajo.
+  final RxString errorDeCampanas = ''.obs;
+  final RxString errorDeUsuarios = ''.obs;
+  final RxString errorDeKyc = ''.obs;
+
   @override
   void onInit() {
     super.onInit();
@@ -215,6 +226,7 @@ class GeneralAdminController extends GetxController {
   Future<void> loadCampaigns() async {
     if (isLoadingCampaigns.value) return;
     isLoadingCampaigns.value = true;
+    errorDeCampanas.value = '';
     try {
       final list = await _repo.fetchCampaigns();
       campaigns.assignAll(list);
@@ -222,8 +234,9 @@ class GeneralAdminController extends GetxController {
       if (!e.isUnavailable && e.statusCode != 403) {
         CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
       }
-    } catch (_) {
-      // silencio: la pantalla queda vacía
+    } catch (e) {
+      campaigns.clear();
+      errorDeCampanas.value = e.toString();
     } finally {
       isLoadingCampaigns.value = false;
     }
@@ -571,17 +584,36 @@ class GeneralAdminController extends GetxController {
         }
         CustomSnackBar.showCustomSnackBar(
           title: 'Tienda creada',
-          message: 'La tienda se guardo en el backend.',
+          message: 'La tienda se guardó en el servidor.',
         );
+      } else {
+        _deshacerAltaLocal(store);
       }
     } on ApiException catch (e) {
+      _deshacerAltaLocal(store);
       CustomSnackBar.showCustomErrorSnackBar(
-        title: 'No se pudo persistir',
+        title: 'No se pudo crear la tienda',
         message: e.message,
       );
     } catch (_) {
-      // Sin conexion: queda solo local.
+      _deshacerAltaLocal(store);
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'No se pudo crear la tienda',
+        message: 'El servidor no confirmó el alta. Inténtalo otra vez.',
+      );
     }
+  }
+
+  /// Quita de la lista una tienda que no llego a guardarse.
+  ///
+  /// El alta es optimista: la tienda entra en la tabla antes de que el servidor
+  /// conteste, que es lo correcto porque asi la interfaz responde al momento.
+  /// Lo que faltaba era deshacerlo cuando la respuesta no llega: sin esto, el
+  /// administrador veia una tienda que no existe y que desaparecia sola en la
+  /// siguiente recarga.
+  void _deshacerAltaLocal(StoreModel store) {
+    stores.remove(store);
+    _calculateMetrics();
   }
 
   Future<void> addCategory({
@@ -636,10 +668,14 @@ class GeneralAdminController extends GetxController {
   // ── Backoffice user management ────────────────────────────────────────────
 
   Future<void> loadAdminUsers({String? search}) async {
+    errorDeUsuarios.value = '';
     try {
       final users = await _repo.fetchAdminUsers(search: search);
       adminUsers.assignAll(users);
-    } catch (_) {}
+    } catch (e) {
+      adminUsers.clear();
+      errorDeUsuarios.value = e.toString();
+    }
   }
 
   Future<void> selectUser(String userId) async {
@@ -737,6 +773,14 @@ class GeneralAdminController extends GetxController {
           title: 'Cuenta suspendida',
           message: 'La cuenta fue suspendida correctamente.',
         );
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
+        );
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
@@ -760,7 +804,15 @@ class GeneralAdminController extends GetxController {
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   Future<void> editSelectedUser(Map<String, dynamic> payload) async {
@@ -773,6 +825,14 @@ class GeneralAdminController extends GetxController {
         CustomSnackBar.showCustomSnackBar(
           title: 'Perfil actualizado',
           message: 'Los cambios se guardaron correctamente.',
+        );
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
         );
       }
     } on ApiException catch (e) {
@@ -792,10 +852,26 @@ class GeneralAdminController extends GetxController {
           title: 'Auditado',
           message: 'El usuario fue marcado como revisado.',
         );
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
+        );
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   Future<void> restartUserKyc(String userId, {String? reason}) async {
@@ -807,10 +883,26 @@ class GeneralAdminController extends GetxController {
           title: 'KYC Reiniciado',
           message: 'El proceso de KYC fue reiniciado correctamente.',
         );
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
+        );
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   Future<void> approveUserKyc(String userId, {String? reason}) async {
@@ -822,10 +914,26 @@ class GeneralAdminController extends GetxController {
           title: 'KYC Aprobado',
           message: 'El KYC del usuario fue aprobado.',
         );
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
+        );
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   Future<void> rejectUserKyc(String userId, {required String reason}) async {
@@ -837,10 +945,26 @@ class GeneralAdminController extends GetxController {
           title: 'KYC Rechazado',
           message: 'El KYC del usuario fue rechazado.',
         );
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
+        );
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   Future<void> deactivateUser(String userId, {required String reason}) async {
@@ -852,10 +976,26 @@ class GeneralAdminController extends GetxController {
           title: 'Cuenta Desactivada',
           message: 'La cuenta del usuario fue desactivada.',
         );
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
+        );
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   Future<void> restoreUser(String userId, {String? reason}) async {
@@ -867,10 +1007,26 @@ class GeneralAdminController extends GetxController {
           title: 'Cuenta Restaurada',
           message: 'La cuenta del usuario fue restaurada.',
         );
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
+        );
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   void dismissAlert(String id) =>
@@ -1020,6 +1176,14 @@ class GeneralAdminController extends GetxController {
         if (idx != -1) stores[idx] = updated;
         CustomSnackBar.showCustomSnackBar(
           title: 'Guardado', message: 'Configuración actualizada correctamente.');
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
+        );
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
@@ -1053,7 +1217,15 @@ class GeneralAdminController extends GetxController {
           title: 'Usuario eliminado', message: 'El usuario fue removido de la tienda.');
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   Future<void> changeUserRoleInStore(
@@ -1064,7 +1236,15 @@ class GeneralAdminController extends GetxController {
       CustomSnackBar.showCustomSnackBar(title: 'Rol actualizado', message: 'El rol fue cambiado.');
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   Future<void> regenerateSelectedStorePIN(String storeId) async {
@@ -1079,7 +1259,15 @@ class GeneralAdminController extends GetxController {
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   Future<void> toggleStore2FA(String storeId, {required bool enabled}) async {
@@ -1093,7 +1281,15 @@ class GeneralAdminController extends GetxController {
           message: 'El doble factor de autenticación fue ${enabled ? "activado" : "desactivado"}.');
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   Future<String?> uploadSelectedStoreBanner(String storeId, XFile file) async {
@@ -1167,11 +1363,15 @@ class GeneralAdminController extends GetxController {
 
   Future<void> loadKycQueueTab(int tabIndex) async {
     kycQueueTab.value = tabIndex;
+    errorDeKyc.value = '';
     final status = tabIndex == 0 ? 'pending' : 'in_review';
     try {
       final page = await _repo.fetchKycQueue(status: status, page: 1, pageSize: 30);
       kycQueue.assignAll(page.data);
-    } catch (_) {}
+    } catch (e) {
+      kycQueue.clear();
+      errorDeKyc.value = e.toString();
+    }
   }
 
   Future<void> selectKycUser(AdminUserModel user) async {
@@ -1261,6 +1461,14 @@ class GeneralAdminController extends GetxController {
         CustomSnackBar.showCustomSnackBar(
             title: 'Política actualizada',
             message: 'Los cambios se guardaron correctamente.');
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
+        );
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(

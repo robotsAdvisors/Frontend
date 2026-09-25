@@ -14,6 +14,14 @@ class CustomerSearchController extends GetxController {
   final RxString query = ''.obs;
   final RxList<CustomerListItem> results = <CustomerListItem>[].obs;
   final RxBool isLoading = false.obs;
+
+  /// Por que no se pudo buscar.
+  ///
+  /// Sin esto, un fallo vaciaba los resultados y la pantalla decia "ningun
+  /// cliente encontrado". No es lo mismo: uno dice que esa persona no esta
+  /// en la base, y el otro que no hemos podido preguntar. Quien busca a un
+  /// cliente para ajustarle los puntos se iria convencido de que no existe.
+  final RxString error = ''.obs;
   final RxBool hasSearched = false.obs;
   final RxInt count = 0.obs;
 
@@ -44,6 +52,7 @@ class CustomerSearchController extends GetxController {
     if (isLoading.value) return;
     isLoading.value = true;
     hasSearched.value = true;
+    error.value = '';
     try {
       final page = await _repo.searchCustomers(q);
       results.assignAll(page.items);
@@ -51,13 +60,17 @@ class CustomerSearchController extends GetxController {
     } on ApiException catch (e) {
       results.clear();
       count.value = 0;
+      error.value = e.statusCode == 403
+          ? 'No tienes permiso para buscar clientes.'
+          : e.message;
       if (e.statusCode != 403) {
         CustomSnackBar.showCustomErrorSnackBar(
             title: 'Error', message: e.message);
       }
-    } catch (_) {
+    } catch (e) {
       results.clear();
       count.value = 0;
+      error.value = e.toString();
     } finally {
       isLoading.value = false;
     }

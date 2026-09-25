@@ -50,6 +50,8 @@ class ProfileController extends GetxController {
 
   /// Trae el perfil real desde GET /api/v1/accounts/me y lo refleja en la UI.
   /// Si falla (sin conexion / sin token) deja los datos locales.
+  /// Calla a proposito: el perfil ya viene de la sesion, y esto solo lo
+  /// refresca. Si falla se queda lo que habia, que es correcto.
   Future<void> _loadProfileFromBackend() async {
     try {
       final me = await AuthRepository.instance.fetchMe();

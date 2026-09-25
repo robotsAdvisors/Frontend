@@ -20,16 +20,31 @@ class ConfiguracionPuntosController extends GetxController {
     load();
   }
 
+  /// Por que no se pudo cargar la configuracion, si es el caso.
+  ///
+  /// Sin esto, un fallo dejaba la pantalla con los valores por defecto y quien
+  /// la mirase podia creer que ESAS son las reglas vigentes. Es la pantalla
+  /// donde se edita cuantos puntos gana la gente: guardar encima creyendo que
+  /// se cambia una cosa y cambiar otra es de lo peor que puede pasar aqui.
+  final RxString error = ''.obs;
+
   Future<void> load() async {
     if (isLoading.value) return;
     isLoading.value = true;
+    error.value = '';
     try {
       config.value = await _repo.getConfig();
     } on ApiException catch (e) {
+      config.value = null;
+      error.value = e.statusCode == 403
+          ? 'No tienes permiso para ver la configuración de puntos.'
+          : e.message;
       if (e.statusCode != 403) {
         CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
       }
-    } catch (_) {
+    } catch (e) {
+      config.value = null;
+      error.value = e.toString();
     } finally {
       isLoading.value = false;
     }

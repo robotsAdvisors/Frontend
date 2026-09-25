@@ -5,6 +5,7 @@ import '../../../data/models/points_admin_models.dart';
 import '../../general_admin/views/backoffice_sidebar.dart';
 import '../controllers/customer_points_controller.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 /// Ficha de puntos de un cliente: pestañas Saldo y Movimientos + Ajustar.
 class CustomerPointsView extends GetView<CustomerPointsController> {
@@ -95,6 +96,21 @@ class CustomerPointsView extends GetView<CustomerPointsController> {
       if (controller.isLoadingBalance.value && controller.balance.value == null) {
         return const Center(child: CircularProgressIndicator());
       }
+      // Un fallo no es "este cliente no tiene saldo". Es la pantalla desde la
+      // que se AJUSTAN los puntos de alguien: confundir las dos cosas acaba en
+      // compensar un saldo que nunca estuvo mal.
+      if (controller.errorDelSaldo.isNotEmpty) {
+        return VacioPanel(
+          mensaje: 'No se pudo leer el saldo',
+          detalle: controller.errorDelSaldo.value,
+          icono: Icons.cloud_off_outlined,
+          accion: FilledButton.icon(
+            onPressed: controller.loadBalance,
+            icon: const Icon(Icons.refresh),
+            label: const Text('Reintentar'),
+          ),
+        );
+      }
       final b = controller.balance.value;
       if (b == null) {
         return _empty('Sin datos de saldo.');
@@ -162,6 +178,18 @@ class CustomerPointsView extends GetView<CustomerPointsController> {
             if (controller.isLoadingMovements.value &&
                 controller.movements.isEmpty) {
               return const Center(child: CircularProgressIndicator());
+            }
+            if (controller.errorDeMovimientos.isNotEmpty) {
+              return VacioPanel(
+                mensaje: 'No se pudieron cargar los movimientos',
+                detalle: controller.errorDeMovimientos.value,
+                icono: Icons.cloud_off_outlined,
+                accion: FilledButton.icon(
+                  onPressed: controller.loadMovements,
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('Reintentar'),
+                ),
+              );
             }
             if (controller.movements.isEmpty) {
               return _empty('Sin movimientos con estos filtros.');

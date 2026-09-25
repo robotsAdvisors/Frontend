@@ -37,17 +37,28 @@ class GdprController extends GetxController {
     loadFormats();
   }
 
+  /// Por que no se pudieron cargar las solicitudes, si es el caso.
+  ///
+  /// Estas son peticiones con plazo legal: acceso, rectificacion, supresion.
+  /// Una lista vacia se lee como "no hay nada que atender", y si lo que pasa es
+  /// que el servidor no responde, los plazos siguen corriendo igual.
+  final RxString error = ''.obs;
+
   Future<void> loadStats() async {
     isLoadingStats.value = true;
     try {
       stats.value = await _repo.fetchGdprStats();
-    } catch (_) {} finally {
+    } catch (_) {
+      // Las cifras de cabecera son un resumen: si fallan, la lista de abajo
+      // sigue siendo la fuente y ya avisa ella.
+    } finally {
       isLoadingStats.value = false;
     }
   }
 
   Future<void> loadRequests({int page = 1}) async {
     isLoading.value = true;
+    error.value = '';
     try {
       final filter = activeFilter.value == 'all' ? null : activeFilter.value;
       final type   = activeType.value   == 'all' ? null : activeType.value;
@@ -56,7 +67,10 @@ class GdprController extends GetxController {
       requests.assignAll(result.data);
       meta.value = result.meta;
       currentPage.value = page;
-    } catch (_) {} finally {
+    } catch (e) {
+      requests.clear();
+      error.value = e.toString();
+    } finally {
       isLoading.value = false;
     }
   }
@@ -86,7 +100,15 @@ class GdprController extends GetxController {
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   /// Asigna una solicitud a un staff por email.
@@ -107,9 +129,20 @@ class GdprController extends GetxController {
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
+  /// Los formatos en los que se puede exportar. Si fallan, el desplegable
+  /// se queda con lo que haya: no poder elegir formato no puede impedir ver
+  /// las solicitudes, que es a lo que se viene a esta pantalla.
   Future<void> loadFormats() async {
     try {
       final result = await _repo.fetchGdprFormats();

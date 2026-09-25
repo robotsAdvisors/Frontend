@@ -94,6 +94,9 @@ class HomeController extends GetxController {
   /// Carga las estadísticas del cliente (puntos actuales, gasto total…)
   /// desde el envelope `meta.stats` de `GET /marketplace/orders/`.
   /// Falla en silencio si el usuario no está autenticado.
+  /// Las cifras del recuadro de pedidos. Calla a proposito: si no hay
+  /// sesion o no hay red, el recuadro se queda oculto, que es mejor que un
+  /// error en la pantalla de inicio por algo secundario.
   Future<void> loadOrdersStats() async {
     try {
       final page = await MarketplaceRepository.instance

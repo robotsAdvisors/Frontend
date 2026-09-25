@@ -37,6 +37,18 @@ class CustomerPointsController extends GetxController {
     loadAll();
   }
 
+  /// Por que no se pudo leer el saldo, si es el caso.
+  ///
+  /// Aqui importa mas que en ningun otro sitio del panel: esta es la pantalla
+  /// desde la que el Super Admin AJUSTA los puntos de alguien. Si la carga
+  /// falla y el saldo se queda a cero —o peor, con el valor de otro cliente que
+  /// se miro antes— y lo unico que avisa es un mensaje que se desvanece en tres
+  /// segundos, se acaba compensando un saldo que nunca estuvo mal.
+  final RxString errorDelSaldo = ''.obs;
+
+  /// Lo mismo para el historial de movimientos.
+  final RxString errorDeMovimientos = ''.obs;
+
   Future<void> loadAll() async {
     await Future.wait([loadBalance(), loadMovements()]);
   }
@@ -44,14 +56,23 @@ class CustomerPointsController extends GetxController {
   Future<void> loadBalance() async {
     if (userId.isEmpty || isLoadingBalance.value) return;
     isLoadingBalance.value = true;
+    errorDelSaldo.value = '';
     try {
       balance.value = await _repo.fetchBalance(userId);
     } on ApiException catch (e) {
+      // Se borra el saldo anterior: entre no saberlo y enseñar un numero que
+      // puede ser de otro momento o de otro cliente, es mejor no saberlo.
+      balance.value = null;
+      errorDelSaldo.value = e.statusCode == 403
+          ? 'No tienes permiso para ver el saldo de este cliente.'
+          : e.message;
       if (e.statusCode != 403) {
         CustomSnackBar.showCustomErrorSnackBar(
             title: 'Error', message: e.message);
       }
-    } catch (_) {
+    } catch (e) {
+      balance.value = null;
+      errorDelSaldo.value = e.toString();
     } finally {
       isLoadingBalance.value = false;
     }
@@ -60,6 +81,7 @@ class CustomerPointsController extends GetxController {
   Future<void> loadMovements() async {
     if (userId.isEmpty || isLoadingMovements.value) return;
     isLoadingMovements.value = true;
+    errorDeMovimientos.value = '';
     try {
       final page = await _repo.fetchMovements(
         userId,
@@ -68,11 +90,17 @@ class CustomerPointsController extends GetxController {
       );
       movements.assignAll(page.items);
     } on ApiException catch (e) {
+      movements.clear();
+      errorDeMovimientos.value = e.statusCode == 403
+          ? 'No tienes permiso para ver los movimientos.'
+          : e.message;
       if (e.statusCode != 403) {
         CustomSnackBar.showCustomErrorSnackBar(
             title: 'Error', message: e.message);
       }
-    } catch (_) {
+    } catch (e) {
+      movements.clear();
+      errorDeMovimientos.value = e.toString();
     } finally {
       isLoadingMovements.value = false;
     }

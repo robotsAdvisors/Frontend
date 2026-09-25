@@ -5,6 +5,7 @@ import '../../../data/models/gdpr_request_model.dart';
 import '../controllers/gdpr_controller.dart';
 import 'backoffice_sidebar.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 class GdprRequestsView extends StatelessWidget {
   const GdprRequestsView({super.key});
@@ -360,11 +361,26 @@ class GdprRequestsView extends StatelessWidget {
             return const Padding(padding: EdgeInsets.symmetric(vertical: 48),
                 child: Center(child: CircularProgressIndicator()));
           }
+          // Son peticiones con plazo legal. Una lista vacia se lee como
+          // "no hay nada que atender", y si lo que pasa es que el servidor no
+          // responde, los plazos siguen corriendo igual.
+          if (ctrl.error.isNotEmpty) {
+            return VacioPanel(
+              mensaje: 'No se pudieron cargar las solicitudes',
+              detalle: ctrl.error.value,
+              icono: Icons.cloud_off_outlined,
+              accion: FilledButton.icon(
+                onPressed: () => ctrl.loadRequests(),
+                icon: const Icon(Icons.refresh),
+                label: const Text('Reintentar'),
+              ),
+            );
+          }
           if (ctrl.requests.isEmpty) {
-            return const Padding(
-              padding: EdgeInsets.symmetric(vertical: 48),
-              child: Center(child: Text('Sin solicitudes registradas.',
-                  style: TextStyle(color: Gris.c500))),
+            return const VacioPanel(
+              mensaje: 'Sin solicitudes',
+              detalle: 'No hay peticiones de acceso, rectificación o supresión.',
+              icono: Icons.privacy_tip_outlined,
             );
           }
           return Column(children:

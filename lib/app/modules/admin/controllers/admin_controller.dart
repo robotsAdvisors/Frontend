@@ -448,13 +448,29 @@ class AdminController extends GetxController {
           message: 'Los cambios se guardaron correctamente.',
         );
         return updatedModel;
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
+        );
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(
         title: 'Error al actualizar',
         message: e.message,
       );
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
     return null;
   }
 
@@ -988,6 +1004,14 @@ class AdminController extends GetxController {
               'Canje en proceso. Confirma la entrega para completarlo y consumir los puntos.',
         );
         return true;
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
+        );
       }
     } on ApiException catch (e) {
       // El codigo suele estar bien: lo que falla es el PIN, o es de otra
@@ -1044,6 +1068,14 @@ class AdminController extends GetxController {
               : 'El canje se entregó y los puntos se consumieron.',
         );
         return true;
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
+        );
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(
@@ -1191,6 +1223,14 @@ class AdminController extends GetxController {
           message: 'Los cambios se guardaron correctamente.',
         );
         return true;
+      } else {
+        // El repositorio devuelve nulo cuando se traga un fallo. Sin esto,
+        // la accion no hacia nada y tampoco lo decia: el administrador se
+        // quedaba sin saber si habia funcionado.
+        CustomSnackBar.showCustomErrorSnackBar(
+          title: 'No se ha aplicado',
+          message: 'El servidor no confirmó el cambio. Inténtalo otra vez.',
+        );
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(
@@ -1223,7 +1263,15 @@ class AdminController extends GetxController {
         title: 'Error',
         message: e.message,
       );
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
     return false;
   }
 
@@ -1241,7 +1289,15 @@ class AdminController extends GetxController {
         title: 'Error',
         message: e.message,
       );
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   /// Actualiza el rol de un usuario.
@@ -1254,7 +1310,15 @@ class AdminController extends GetxController {
         title: 'Error',
         message: e.message,
       );
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 
   /// Cambia el PIN de la tienda.
@@ -1271,7 +1335,15 @@ class AdminController extends GetxController {
         title: 'Error',
         message: e.message,
       );
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
     return false;
   }
 
@@ -1314,6 +1386,14 @@ class AdminController extends GetxController {
         title: 'Error',
         message: e.message,
       );
-    } catch (_) {}
+    } catch (_) {
+      // La red final. El `on ApiException` de arriba cubre lo que el
+      // backend contesta mal; aqui cae todo lo demas, y callarselo dejaria
+      // al administrador creyendo que la accion se ha hecho.
+      CustomSnackBar.showCustomErrorSnackBar(
+        title: 'Error',
+        message: 'No se ha podido completar la acción. Inténtalo otra vez.',
+      );
+    }
   }
 }

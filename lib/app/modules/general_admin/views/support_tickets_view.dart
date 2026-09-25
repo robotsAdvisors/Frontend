@@ -10,6 +10,7 @@ import '../../../data/models/ticket_category_model.dart';
 import '../controllers/support_controller.dart';
 import 'backoffice_sidebar.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 class SupportTicketsView extends StatefulWidget {
   const SupportTicketsView({super.key});
@@ -245,12 +246,28 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
             if (_ctrl.isLoading.value) {
               return const Center(child: CircularProgressIndicator());
             }
+            // Detras de cada ticket hay alguien esperando respuesta: que un
+            // fallo salga como "no hay tickets" es como se deja a gente sin
+            // contestar creyendo que no habia nada.
+            if (_ctrl.error.isNotEmpty) {
+              return VacioPanel(
+                mensaje: 'No se pudieron cargar los tickets',
+                detalle: _ctrl.error.value,
+                icono: Icons.cloud_off_outlined,
+                accion: FilledButton.icon(
+                  onPressed: () => _ctrl.loadTickets(page: 1),
+                  icon: const Icon(Icons.refresh),
+                  label: const Text('Reintentar'),
+                ),
+              );
+            }
             final items = _ctrl.tickets.toList();
             if (items.isEmpty) {
-              return const Center(child: Padding(
-                padding: EdgeInsets.all(24),
-                child: Text('No hay tickets que coincidan.',
-                    style: TextStyle(color: Gris.c500))));
+              return const VacioPanel(
+                mensaje: 'Sin tickets',
+                detalle: 'No hay ninguno que coincida con estos filtros.',
+                icono: Icons.support_agent_outlined,
+              );
             }
             return ListView.separated(
               itemCount: items.length,
