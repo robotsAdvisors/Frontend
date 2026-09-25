@@ -79,7 +79,6 @@ class AdminController extends GetxController {
 
   // Store settings (thresholds)
   final RxInt lowStockThreshold = 10.obs;
-  final RxInt expiryWarningDays = 30.obs;
 
   // Inventory stats from backend
   final Rx<Map<String, dynamic>> inventoryStats = Rx<Map<String, dynamic>>({});
@@ -287,9 +286,7 @@ class AdminController extends GetxController {
 
       if (remoteSettings.isNotEmpty) {
         final threshold = remoteSettings['low_stock_threshold'];
-        final days = remoteSettings['expiry_warning_days'];
         if (threshold is int) lowStockThreshold.value = threshold;
-        if (days is int) expiryWarningDays.value = days;
       }
       if (remoteInvStats.isNotEmpty) inventoryStats.value = remoteInvStats;
       if (remoteRedemptionCodeStatus.isNotEmpty)
@@ -366,16 +363,6 @@ class AdminController extends GetxController {
   int get lowStockCount => products
       .where((p) => p.quantity > 0 && p.quantity < lowStockThreshold.value)
       .length;
-
-  int get expiringSoonCount {
-    final cutoff = DateTime.now().add(Duration(days: expiryWarningDays.value));
-    return products
-        .where((p) =>
-            p.expiryDate != null &&
-            !p.isExpired &&
-            p.expiryDate!.isBefore(cutoff))
-        .length;
-  }
 
   int get activeCategoriesCount => categories.length;
 

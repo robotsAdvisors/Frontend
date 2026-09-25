@@ -36,7 +36,6 @@ class _AddProductViewState extends State<AddProductView> {
   final _imageUrlCtrl = TextEditingController();
 
   String? _selectedCategory;
-  DateTime? _expirationDate;
   bool _isActive = true;
   bool _isFeatured = false;
   bool _isSaving = false;
@@ -58,7 +57,6 @@ class _AddProductViewState extends State<AddProductView> {
       _pointValueCtrl.text = args.discountPrice.toStringAsFixed(0);
       _discountCtrl.text = args.discountPercent.toStringAsFixed(0);
       _stock = args.quantity > 0 ? args.quantity : (args.stock > 0 ? args.stock : 100);
-      _expirationDate = args.expiryDate;
     }
   }
 
@@ -127,11 +125,6 @@ class _AddProductViewState extends State<AddProductView> {
         // sube aparte con el product_id más abajo).
         if (_selectedImage == null && _imageUrlCtrl.text.trim().isNotEmpty)
           'image_url': _imageUrlCtrl.text.trim(),
-        if (_expirationDate != null)
-          'expiry_date':
-              '${_expirationDate!.year.toString().padLeft(4, '0')}-'
-              '${_expirationDate!.month.toString().padLeft(2, '0')}-'
-              '${_expirationDate!.day.toString().padLeft(2, '0')}',
       };
       final updated = await _ctrl.updateProduct(_editingProduct!.id, payload);
       productId = updated?.id ?? _editingProduct!.id;
@@ -149,7 +142,6 @@ class _AddProductViewState extends State<AddProductView> {
         discountPercent: discount,
         stock: _stock,
         storeId: _ctrl.storeId.value.isNotEmpty ? _ctrl.storeId.value : 'store_1',
-        expiryDate: _expirationDate,
       );
       final created = await _ctrl.addProduct(product);
       productId = created?.id;
@@ -492,52 +484,6 @@ class _AddProductViewState extends State<AddProductView> {
                           ),
                           _stockButton(Icons.add, () => setState(() => _stock++)),
                         ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _label('Expiration Date (Optional)'),
-                    const SizedBox(height: 6),
-                    GestureDetector(
-                      onTap: () async {
-                        final picked = await showDatePicker(
-                          context: context,
-                          initialDate: DateTime.now().add(const Duration(days: 30)),
-                          firstDate: DateTime.now(),
-                          lastDate: DateTime.now().add(const Duration(days: 730)),
-                        );
-                        if (picked != null) setState(() => _expirationDate = picked);
-                      },
-                      child: Container(
-                        height: 48,
-                        padding: const EdgeInsets.symmetric(horizontal: 14),
-                        decoration: BoxDecoration(
-                          border: Border.all(color: const Color(0xFFDDDDDD)),
-                          borderRadius: BorderRadius.circular(10),
-                          color: Colors.white,
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                _expirationDate != null
-                                    ? '${_expirationDate!.month.toString().padLeft(2, '0')}/${_expirationDate!.day.toString().padLeft(2, '0')}/${_expirationDate!.year}'
-                                    : 'mm/dd/yyyy',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: _expirationDate != null ? Gris.c900 : Gris.c400,
-                                ),
-                              ),
-                            ),
-                            Icon(Icons.calendar_today_outlined, size: 16, color: Gris.c400),
-                          ],
-                        ),
                       ),
                     ),
                   ],

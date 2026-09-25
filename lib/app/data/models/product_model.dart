@@ -17,7 +17,6 @@ class ProductModel {
   int pointsRequired;
   String storeId;
   String? storeName;
-  DateTime? expiryDate;
   bool isPublished;    // false → "Pausado" (el backend lo llama `is_active`)
   /// Cómo admite puntos este producto: FULL | PARTIAL | NONE.
   /// El modelo leía un `is_redeemable` que el backend no manda, así que el
@@ -44,7 +43,6 @@ class ProductModel {
     this.reviewCount = 0,
     this.pointsRequired = 0,
     this.storeName,
-    this.expiryDate,
     this.isPublished = true,
     this.redemptionMode = 'PARTIAL',
     this.categoryId,
@@ -52,15 +50,6 @@ class ProductModel {
     this.type = 'descuento',
     this.salesCount = 0,
   });
-
-  bool get isExpired =>
-      expiryDate != null && expiryDate!.isBefore(DateTime.now());
-
-  bool get isExpiringSoon {
-    if (expiryDate == null) return false;
-    final days30 = DateTime.now().add(const Duration(days: 30));
-    return !isExpired && expiryDate!.isBefore(days30);
-  }
 
   double get price => discountPrice;
 
@@ -115,7 +104,6 @@ class ProductModel {
       storeId: (json['store_id'] ?? _idAnidado(json['store']) ?? json['store'] ?? '')
           .toString(),
       storeName: json['store_name']?.toString(),
-      expiryDate: _parseDate(json['expiry_date'] ?? json['expires_at']),
       isPublished: (json['is_active'] ?? json['is_published']) as bool? ?? true,
       redemptionMode:
           (json['redemption_mode'] ?? 'PARTIAL').toString().toUpperCase(),
@@ -145,11 +133,6 @@ class ProductModel {
     return null;
   }
 
-  static DateTime? _parseDate(dynamic v) {
-    if (v == null) return null;
-    return DateTime.tryParse(v.toString());
-  }
-
   Map<String, dynamic> toJson() => {
         'id': id,
         'name': name,
@@ -168,7 +151,6 @@ class ProductModel {
         'redemption_mode': redemptionMode,
         if (categoryId != null) 'category_id': categoryId,
         'type': type,
-        if (expiryDate != null) 'expiry_date': expiryDate!.toIso8601String(),
       };
 
   static double _toDouble(dynamic value) {

@@ -87,38 +87,6 @@ void main() {
       expect(p.statusLabel, 'Activo');
     });
 
-    test('isExpired true para fecha pasada', () {
-      final p = ProductModel.fromJson({
-        'expiry_date':
-            DateTime.now().subtract(const Duration(days: 1)).toIso8601String(),
-      });
-      expect(p.isExpired, true);
-      expect(p.isExpiringSoon, false);
-    });
-
-    test('isExpiringSoon true dentro de 30 días', () {
-      final p = ProductModel.fromJson({
-        'expires_at':
-            DateTime.now().add(const Duration(days: 10)).toIso8601String(),
-      });
-      expect(p.isExpired, false);
-      expect(p.isExpiringSoon, true);
-    });
-
-    test('isExpiringSoon false para fecha lejana', () {
-      final p = ProductModel.fromJson({
-        'expiry_date':
-            DateTime.now().add(const Duration(days: 90)).toIso8601String(),
-      });
-      expect(p.isExpiringSoon, false);
-    });
-
-    test('sin expiryDate no está expirado ni por expirar', () {
-      final p = ProductModel.fromJson({});
-      expect(p.isExpired, false);
-      expect(p.isExpiringSoon, false);
-    });
-
     test('price es alias de discountPrice', () {
       final p = ProductModel.fromJson({'price': 100, 'discount': 10});
       expect(p.price, p.discountPrice);
