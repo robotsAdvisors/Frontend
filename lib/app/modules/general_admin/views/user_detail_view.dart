@@ -283,9 +283,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 backgroundColor: user.isSuspended
                     ? Colors.green
                     : Estado.error,
-                elevation: 0,
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
             )),
         const SizedBox(width: 8),
@@ -297,9 +295,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                   color: Colors.white)),
           style: ElevatedButton.styleFrom(
             backgroundColor: _purple,
-            elevation: 0,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
         ),
       ],
@@ -431,8 +427,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 minimumSize: Size.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
               ),
               child: const Text('Enviar', style: TextStyle(fontSize: 12)),
             ),
@@ -544,7 +538,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
                     style: OutlinedButton.styleFrom(
                       foregroundColor: _purple,
                       side: const BorderSide(color: _purple),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
                     child: const Text('Cambiar Plan',
                         style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
@@ -557,7 +550,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
                     style: OutlinedButton.styleFrom(
                       foregroundColor: Estado.error,
                       side: const BorderSide(color: Estado.error),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
                     child: const Text('Cancelar',
                         style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
@@ -815,7 +807,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
                     foregroundColor: _purple,
                     side: const BorderSide(color: _purple),
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
                   child: const Text('Reiniciar',
                       style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
@@ -826,7 +817,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
                     foregroundColor: Estado.exito,
                     side: const BorderSide(color: Estado.exito),
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
                   child: const Text('Aprobar',
                       style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
@@ -837,7 +827,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
                     foregroundColor: Estado.error,
                     side: const BorderSide(color: Estado.error),
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
                   child: const Text('Rechazar',
                       style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
@@ -915,7 +904,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Estado.exito,
                   foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 child: const Text('Restaurar Cuenta',
                     style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
@@ -932,7 +920,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 style: OutlinedButton.styleFrom(
                   foregroundColor: Estado.error,
                   side: const BorderSide(color: Estado.error),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 child: const Text('Desactivar Cuenta',
                     style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
@@ -1162,8 +1149,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
                         horizontal: 10, vertical: 5),
                     minimumSize: Size.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12)),
                   ),
                   child: const Text('Auditar',
                       style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
@@ -1196,7 +1181,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
             style: ElevatedButton.styleFrom(
               backgroundColor: action == 'restart' ? _purple : Estado.exito,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
               Navigator.of(ctx).pop();
@@ -1245,7 +1229,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
             style: ElevatedButton.styleFrom(
               backgroundColor: Estado.error,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
               Navigator.of(ctx).pop();
@@ -1293,7 +1276,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
             style: ElevatedButton.styleFrom(
               backgroundColor: Estado.error,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
               Navigator.of(ctx).pop();
@@ -1323,7 +1305,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
             style: ElevatedButton.styleFrom(
               backgroundColor: Estado.exito,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
               Navigator.of(ctx).pop();
@@ -1373,8 +1354,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
             style: ElevatedButton.styleFrom(
               backgroundColor: user.isSuspended ? Colors.green : Estado.error,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
               Navigator.of(ctx).pop();
@@ -1433,8 +1412,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: _purple, foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
               ),
               onPressed: () async {
                 Navigator.of(ctx).pop();
@@ -1504,8 +1481,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: _purple, foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
               Navigator.of(ctx).pop();
@@ -1555,8 +1530,6 @@ class UserDetailView extends GetView<GeneralAdminController> {
             style: ElevatedButton.styleFrom(
               backgroundColor: _purple,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
               final reason = reasonCtrl.text.trim();

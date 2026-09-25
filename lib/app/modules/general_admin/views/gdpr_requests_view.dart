@@ -130,8 +130,6 @@ class GdprRequestsView extends StatelessWidget {
           style: OutlinedButton.styleFrom(
             foregroundColor: _purple, side: const BorderSide(color: _purple),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12)),
           ),
         ),
         const SizedBox(width: 8),
@@ -145,10 +143,8 @@ class GdprRequestsView extends StatelessWidget {
               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
                   color: Colors.white)),
           style: ElevatedButton.styleFrom(
-            backgroundColor: Gris.c900, elevation: 0,
+            backgroundColor: Gris.c900,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12)),
           ),
         )),
       ],
@@ -741,9 +737,8 @@ class GdprRequestsView extends StatelessWidget {
           ctrl.assignRequest(r.id, email);
         },
         style: ElevatedButton.styleFrom(
-          backgroundColor: Gris.c900, elevation: 0,
+          backgroundColor: Gris.c900,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
         child: const Text('Asignar',
             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
@@ -774,9 +769,7 @@ class GdprRequestsView extends StatelessWidget {
               color: Colors.white)),
       style: ElevatedButton.styleFrom(
         backgroundColor: onTap != null ? color : Gris.c300,
-        elevation: 0,
         padding: const EdgeInsets.symmetric(vertical: 12),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );
   }

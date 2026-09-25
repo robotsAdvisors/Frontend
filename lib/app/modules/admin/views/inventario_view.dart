@@ -8,6 +8,7 @@ import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 class InventarioView extends StatefulWidget {
   const InventarioView({super.key});
@@ -223,7 +224,6 @@ class _InventarioViewState extends State<InventarioView> {
         style: ElevatedButton.styleFrom(
           backgroundColor: _purple, foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
         icon: const Icon(Icons.add, size: 18),
         label: const Text('Añadir producto',
@@ -435,8 +435,11 @@ class _InventarioViewState extends State<InventarioView> {
           if (products.isEmpty) {
             return const Padding(
               padding: EdgeInsets.all(40),
-              child: Center(child: Text('Sin productos',
-                  style: TextStyle(fontSize: 13, color: Gris.c500))),
+              child: VacioPanel(
+                mensaje: 'Sin productos',
+                detalle: 'Añade premios al catálogo para que los clientes puedan canjearlos.',
+                icono: Icons.inventory_2_outlined,
+              ),
             );
           }
           return Column(

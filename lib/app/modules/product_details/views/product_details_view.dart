@@ -352,7 +352,6 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
             ),
             style: ElevatedButton.styleFrom(
               backgroundColor: Violeta.c600,
-              elevation: 0,
             ),
           ).animate().fade().slideY(
               duration: 400.ms, begin: 0.5, curve: Curves.easeOut),
@@ -564,7 +563,6 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Violeta.c600,
-                    elevation: 0,
                   ),
                 ),
               ),

@@ -107,10 +107,8 @@ class _ReviewsViewState extends State<ReviewsView> {
                     style: TextStyle(fontSize: 13,
                         fontWeight: FontWeight.w600, color: Colors.white)),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _purple, elevation: 0,
-                  padding: const EdgeInsets.symmetric(vertical: 13),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12))),
+                  backgroundColor: _purple,
+                  padding: const EdgeInsets.symmetric(vertical: 13),),
               ),
             ),
           ),
@@ -202,11 +200,7 @@ class _ReviewsViewState extends State<ReviewsView> {
                 hintText: 'Buscar en mis Reseñas...',
                 hintStyle: TextStyle(fontSize: 13, color: Gris.c400),
                 prefixIcon: Icon(Icons.search, size: 18, color: Gris.c400),
-                filled: true, fillColor: Gris.c100, isDense: true,
-                contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(50),
-                    borderSide: BorderSide.none)),
+                contentPadding: const EdgeInsets.symmetric(vertical: 10),),
             ),
           ),
         ),
@@ -623,9 +617,7 @@ class _ReviewsViewState extends State<ReviewsView> {
                   side: const BorderSide(color: _purple),
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                   minimumSize: Size.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)))),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,)),
             if (r.isReplied)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -756,9 +748,7 @@ class _ReviewsViewState extends State<ReviewsView> {
               child: const Text('Cancelar')),
           Obx(() => ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: _purple, foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12))),
+              backgroundColor: _purple, foregroundColor: Colors.white,),
             onPressed: _ctrl.isSubmitting.value ? null : () async {
               final msg = textCtrl.text.trim();
               if (msg.isEmpty) return;
@@ -796,9 +786,7 @@ class _ReviewsViewState extends State<ReviewsView> {
               child: const Text('Cancelar')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Estado.error, foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12))),
+              backgroundColor: Estado.error, foregroundColor: Colors.white,),
             onPressed: () async {
               final reason = reasonCtrl.text.trim();
               if (reason.isEmpty) return;

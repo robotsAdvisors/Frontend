@@ -174,9 +174,6 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                   disabledBackgroundColor:
                       _sent ? Gris.c300 : _purple.withValues(alpha: 0.5),
                   foregroundColor: Colors.white,
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
                 ),
                 child: _sending
                     ? const SizedBox(

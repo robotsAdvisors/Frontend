@@ -146,8 +146,6 @@ class KybcView extends GetView<GeneralAdminController> {
             foregroundColor: Gris.c700,
             padding: const EdgeInsets.symmetric(
                 horizontal: 14, vertical: 10),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12)),
             textStyle: const TextStyle(fontSize: 13),
           ),
         ),
@@ -161,10 +159,7 @@ class KybcView extends GetView<GeneralAdminController> {
             foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(
                 horizontal: 14, vertical: 10),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12)),
             textStyle: const TextStyle(fontSize: 13),
-            elevation: 0,
           ),
         ),
       ],
@@ -1139,11 +1134,8 @@ class _ComplianceActionsWidgetState
                   foregroundColor: Colors.white,
                   disabledBackgroundColor: Estado.errorSuave,
                   padding: const EdgeInsets.symmetric(vertical: 13),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
                   textStyle: const TextStyle(
                       fontSize: 13, fontWeight: FontWeight.w700),
-                  elevation: 0,
                 ),
                 child: loading
                     ? const SizedBox(

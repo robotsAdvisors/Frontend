@@ -433,7 +433,6 @@ class CustomerHistoryView extends GetView<CustomerHistoryController> {
                       fontSize: 15)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _purple,
-                elevation: 0,
               ),
             )
           : OutlinedButton.icon(
@@ -446,8 +445,6 @@ class CustomerHistoryView extends GetView<CustomerHistoryController> {
                       fontSize: 15)),
               style: OutlinedButton.styleFrom(
                 side: const BorderSide(color: _purple, width: 1.5),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
               ),
             ),
     );

@@ -269,8 +269,6 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(
                       horizontal: 18, vertical: 10),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: () =>
                     _ctrl.previewRedemptionCodeCode(_codeCtrl.text.trim()),
@@ -335,8 +333,6 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
               foregroundColor: _purple,
               side: const BorderSide(color: _purple),
               padding: const EdgeInsets.symmetric(vertical: 12),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
             ),
             icon: const Icon(Icons.qr_code_scanner_outlined, size: 18),
             label: const Text('Escanear código',
@@ -357,8 +353,6 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
                   style: TextButton.styleFrom(
                     foregroundColor: Gris.c500,
                     padding: const EdgeInsets.symmetric(vertical: 10),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12)),
                   ),
                   icon: const Icon(Icons.clear, size: 16),
                   label: const Text('Limpiar código',
@@ -669,7 +663,6 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
                   backgroundColor: _purple,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  elevation: 0,
                 ),
                 icon: _isConfirming
                     ? const SizedBox(
@@ -715,7 +708,6 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
                   backgroundColor: _green,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 14),
-                  elevation: 0,
                 ),
                 icon: _isConfirming
                     ? const SizedBox(
@@ -834,7 +826,6 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
             foregroundColor: Colors.white,
             padding:
                 const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-            elevation: 0,
           ),
           icon: const Icon(Icons.add_circle_outline, size: 16),
           label: const Text('Confirmar otro canje',

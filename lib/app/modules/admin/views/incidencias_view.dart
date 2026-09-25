@@ -327,8 +327,6 @@ class _IncidenciasViewState extends State<IncidenciasView> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: _purple, foregroundColor: Colors.white,
                     minimumSize: const Size(44, 44),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12)),
                     padding: const EdgeInsets.symmetric(horizontal: 14),
                   ),
                   onPressed: () => _ctrl.previewRedemptionCodeCode(_codeCtrl.text.trim()),
@@ -420,7 +418,6 @@ class _IncidenciasViewState extends State<IncidenciasView> {
                 backgroundColor: hasRedemptionCode ? _purple : Gris.c200,
                 foregroundColor: hasRedemptionCode ? Colors.white : Gris.c500,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                elevation: 0,
               ),
               icon: _isSubmitting
                   ? const SizedBox(

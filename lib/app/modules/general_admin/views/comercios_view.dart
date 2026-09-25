@@ -584,8 +584,7 @@ class _CreateStoreFormState extends State<_CreateStoreForm> {
               width: double.infinity,
               child: Obx(() => FilledButton(
                     style: FilledButton.styleFrom(
-                        backgroundColor: _purple,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                        backgroundColor: _purple,),
                     onPressed: widget.controller.isCreatingStore.value ? null : _submit,
                     child: widget.controller.isCreatingStore.value
                         ? const SizedBox(height: 22, width: 22,

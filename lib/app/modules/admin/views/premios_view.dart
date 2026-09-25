@@ -397,10 +397,8 @@ class _PremiosViewState extends State<PremiosView> {
                     style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
                         color: Colors.white)),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _purple, elevation: 0,
+                  backgroundColor: _purple,
                   padding: const EdgeInsets.symmetric(vertical: 13),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
                 ),
               ),
             ),
@@ -989,9 +987,6 @@ class _PremiosViewState extends State<PremiosView> {
                           vertical: 14),
                       side: const BorderSide(
                           color: Gris.c200),
-                      shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(12)),
                     ),
                     child: const Text('Cancelar',
                         style: TextStyle(
@@ -1008,12 +1003,8 @@ class _PremiosViewState extends State<PremiosView> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _purple,
                       foregroundColor: Colors.white,
-                      elevation: 0,
                       padding: const EdgeInsets.symmetric(
                           vertical: 14),
-                      shape: RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.circular(12)),
                     ),
                     child: _isSavingPanel
                         ? const SizedBox(
@@ -1418,8 +1409,6 @@ class _PremiosViewState extends State<PremiosView> {
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.red.shade400,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
               Navigator.of(ctx).pop();
@@ -1449,8 +1438,6 @@ class _PremiosViewState extends State<PremiosView> {
             style: ElevatedButton.styleFrom(
               backgroundColor: _purple,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
               Navigator.of(ctx).pop();
@@ -1795,10 +1782,8 @@ class _PremiosViewState extends State<PremiosView> {
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
                       color: Colors.white)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: _purple, elevation: 0,
+                backgroundColor: _purple,
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
               ),
             ),
           ]),

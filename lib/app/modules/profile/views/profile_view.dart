@@ -182,7 +182,6 @@ class ProfileView extends GetView<ProfileController> {
                     foregroundColor: _purple,
                     padding:
                         const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    elevation: 0,
                     textStyle: const TextStyle(
                         fontSize: 12, fontWeight: FontWeight.w600),
                   ),

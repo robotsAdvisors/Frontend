@@ -80,9 +80,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
                   style: TextStyle(fontSize: 12, color: Colors.white)),
               style: ElevatedButton.styleFrom(
                 backgroundColor: _purple,
-                elevation: 0,
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
             ),
           ]),
@@ -434,8 +432,6 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
                   foregroundColor: _dark,
                   side: const BorderSide(color: _border),
                   padding: const EdgeInsets.symmetric(vertical: 6),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
                 ),
                 child: const Text('Ver texto',
                     style: TextStyle(
@@ -451,8 +447,6 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
                     foregroundColor: _purple,
                     side: const BorderSide(color: _purple),
                     padding: const EdgeInsets.symmetric(vertical: 6),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12)),
                   ),
                   child: const Text('Activar',
                       style: TextStyle(
@@ -543,8 +537,6 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: _purple,
                             foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12)),
                           ),
                           child: Text(
                               guardando.value ? 'Guardando...' : 'Guardar'),
@@ -713,9 +705,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
           ElevatedButton(
             style: ElevatedButton.styleFrom(
                 backgroundColor: _purple,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12))),
+                foregroundColor: Colors.white,),
             onPressed: () {
               Navigator.pop(ctx);
               controller.createLegalDocument(

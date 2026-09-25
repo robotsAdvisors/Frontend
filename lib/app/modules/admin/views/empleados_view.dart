@@ -7,6 +7,7 @@ import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 class EmpleadosView extends StatefulWidget {
   const EmpleadosView({super.key});
@@ -202,7 +203,6 @@ class _EmpleadosViewState extends State<EmpleadosView> {
         style: ElevatedButton.styleFrom(
           backgroundColor: _purple, foregroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),
         icon: const Icon(Icons.person_add_outlined, size: 18),
         label: const Text('Invitar usuario',
@@ -252,8 +252,11 @@ class _EmpleadosViewState extends State<EmpleadosView> {
           if (_ctrl.storeUsers.isEmpty) {
             return const Padding(
               padding: EdgeInsets.all(32),
-              child: Center(child: Text('Sin usuarios registrados',
-                  style: TextStyle(fontSize: 13, color: Gris.c500))),
+              child: VacioPanel(
+                mensaje: 'Sin empleados',
+                detalle: 'Aquí aparecerá quién puede operar en el mostrador.',
+                icono: Icons.badge_outlined,
+              ),
             );
           }
           return Column(

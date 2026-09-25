@@ -67,8 +67,6 @@ class CampaignsView extends GetView<GeneralAdminController> {
                   backgroundColor: _purple,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
                 ),
                 onPressed: _openForm,
                 icon: const Icon(Icons.add, size: 18),
@@ -778,8 +776,6 @@ class _CampaignFormState extends State<_CampaignForm> {
           child: FilledButton(
             style: FilledButton.styleFrom(
               backgroundColor: _purple,
-              shape:
-                  RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: saving ? null : _submit,
             child: saving

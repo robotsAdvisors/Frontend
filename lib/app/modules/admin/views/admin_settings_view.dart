@@ -9,6 +9,7 @@ import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 class AdminSettingsView extends StatefulWidget {
   const AdminSettingsView({Key? key}) : super(key: key);
@@ -227,11 +228,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
               hintText: 'Buscar ajuste...',
               hintStyle: TextStyle(fontSize: 13, color: Gris.c400),
               prefixIcon: Icon(Icons.search, size: 18, color: Gris.c400),
-              filled: true, fillColor: Gris.c100, isDense: true,
-              contentPadding: const EdgeInsets.symmetric(vertical: 9),
-              border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(50),
-                  borderSide: BorderSide.none)),
+              contentPadding: const EdgeInsets.symmetric(vertical: 9),),
           ),
         ),
         const SizedBox(width: 16),
@@ -517,10 +514,8 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
                   color: Colors.white)),
           style: ElevatedButton.styleFrom(
-            backgroundColor: _purple, elevation: 0,
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12)))),
+            backgroundColor: _purple,
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),)),
       ]),
       const SizedBox(height: 16),
       Container(
@@ -534,8 +529,11 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
             if (_ctrl.storeUsers.isEmpty) {
               return const Padding(
                 padding: EdgeInsets.symmetric(vertical: 28),
-                child: Center(child: Text('Sin usuarios registrados.',
-                    style: TextStyle(color: Gris.c500))));
+                child: VacioPanel(
+                mensaje: 'Sin usuarios',
+                detalle: 'Invita a alguien para que pueda trabajar en esta tienda.',
+                icono: Icons.group_outlined,
+              ));
             }
             return Column(
                 children: _ctrl.storeUsers
@@ -655,9 +653,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
               onPressed: () => _showChangePinDialog(context),
               style: OutlinedButton.styleFrom(
                 foregroundColor: _purple, side: const BorderSide(color: _purple),
-                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12))),
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),),
               child: const Text('Cambiar\nPIN',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600))),
@@ -758,10 +754,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
               ? null : () => _save(),
           style: ElevatedButton.styleFrom(
             backgroundColor: _purple, foregroundColor: Colors.white,
-            elevation: 0,
-            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12))),
+            padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),),
           child: (_isSaving || _ctrl.isSavingSettings.value)
               ? const SizedBox(width: 18, height: 18,
                   child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
@@ -919,9 +912,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                 child: const Text('Cancelar')),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: _purple, foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12))),
+                backgroundColor: _purple, foregroundColor: Colors.white,),
               onPressed: previewLat == null ? null : () async {
                 Navigator.of(ctx).pop();
                 await _ctrl.saveStoreSettings({
@@ -1164,9 +1155,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                 child: const Text('Cancelar')),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: _purple, foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12))),
+                backgroundColor: _purple, foregroundColor: Colors.white,),
               onPressed: () async {
                 final email = emailCtrl.text.trim();
                 if (email.isEmpty) return;
@@ -1189,9 +1178,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                 child: const Text('Cancelar')),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red, foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12))),
+                backgroundColor: Colors.red, foregroundColor: Colors.white,),
               onPressed: () async {
                 Navigator.of(ctx).pop();
                 await _ctrl.removeUser(user.id);

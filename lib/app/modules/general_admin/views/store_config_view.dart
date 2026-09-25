@@ -585,10 +585,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(
                       horizontal: 16, vertical: 10),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
                   textStyle: const TextStyle(fontSize: 13),
-                  elevation: 0,
                 ),
               ),
             ],
@@ -830,8 +827,6 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                   foregroundColor: _purple,
                   padding: const EdgeInsets.symmetric(
                       horizontal: 14, vertical: 10),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
                   textStyle: const TextStyle(fontSize: 13),
                 ),
                 child: const Text('Regenerar PIN'),
@@ -943,8 +938,6 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
             side: const BorderSide(color: Gris.c200),
             foregroundColor: Gris.c700,
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-            shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12)),
             textStyle: const TextStyle(fontSize: 14),
           ),
           child: const Text('Descartar'),
@@ -960,11 +953,8 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
               disabledBackgroundColor: Violeta.c200,
               padding: const EdgeInsets.symmetric(
                   horizontal: 24, vertical: 12),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
               textStyle: const TextStyle(
                   fontSize: 14, fontWeight: FontWeight.w600),
-              elevation: 0,
             ),
             child: saving
                 ? const SizedBox(
@@ -1098,9 +1088,6 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
             style: ElevatedButton.styleFrom(
               backgroundColor: _purple,
               foregroundColor: Colors.white,
-              elevation: 0,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
             ),
             child: const Text('Regenerar'),
           ),
@@ -1185,9 +1172,6 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: _purple,
                 foregroundColor: Colors.white,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
               ),
               child: const Text('Invitar'),
             ),
@@ -1220,9 +1204,6 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.red.shade600,
                 foregroundColor: Colors.white,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
               ),
               child: const Text('Eliminar'),
             ),
@@ -1278,9 +1259,6 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: _purple,
                 foregroundColor: Colors.white,
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
               ),
               child: const Text('Guardar'),
             ),

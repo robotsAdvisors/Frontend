@@ -247,8 +247,6 @@ class _SeguridadViewState extends State<SeguridadView> {
                       foregroundColor: _purple,
                       side: const BorderSide(color: _purple),
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12)),
                     ),
                     icon: const Icon(Icons.lock_reset_outlined, size: 16),
                     label: const Text('Cambiar PIN',
@@ -633,8 +631,6 @@ class _SeguridadViewState extends State<SeguridadView> {
             ElevatedButton(
               style: ElevatedButton.styleFrom(
                 backgroundColor: _purple, foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
               ),
               onPressed: () async {
                 if (newCtrl.text != confirmCtrl.text) {
@@ -684,8 +680,6 @@ class _SeguridadViewState extends State<SeguridadView> {
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: _red, foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text('Regenerar'),

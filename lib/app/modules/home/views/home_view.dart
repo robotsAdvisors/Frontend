@@ -317,8 +317,6 @@ class HomeView extends GetView<HomeController> {
               style: OutlinedButton.styleFrom(
                 foregroundColor: theme.primaryColor,
                 side: BorderSide(color: theme.primaryColor),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(50.r)),
                 padding:
                     EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
               ),
@@ -556,11 +554,8 @@ class HomeView extends GetView<HomeController> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
                         foregroundColor: Colors.black87,
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8.r)),
                         padding: EdgeInsets.symmetric(
                             horizontal: 14.w, vertical: 8.h),
-                        elevation: 0,
                       ),
                       child: Text('Explorar ahora',
                           style: TextStyle(
@@ -572,8 +567,6 @@ class HomeView extends GetView<HomeController> {
                       style: OutlinedButton.styleFrom(
                         foregroundColor: Colors.white,
                         side: const BorderSide(color: Colors.white),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8.r)),
                         padding: EdgeInsets.symmetric(
                             horizontal: 14.w, vertical: 8.h),
                       ),
@@ -903,8 +896,6 @@ class HomeView extends GetView<HomeController> {
                       style: OutlinedButton.styleFrom(
                         foregroundColor: theme.primaryColor,
                         side: BorderSide(color: theme.primaryColor),
-                        shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(50.r)),
                         padding: EdgeInsets.symmetric(
                             horizontal: 24.w, vertical: 12.h),
                       ),

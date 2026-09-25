@@ -6,6 +6,7 @@ import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 class AdminView extends StatefulWidget {
   const AdminView({Key? key}) : super(key: key);
@@ -158,10 +159,7 @@ class _AdminViewState extends State<AdminView> {
                         color: Colors.white)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Gris.c900,
-                  elevation: 0,
                   padding: const EdgeInsets.symmetric(vertical: 13),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
                 ),
               ),
             ),
@@ -307,9 +305,6 @@ class _AdminViewState extends State<AdminView> {
                       TextStyle(fontSize: 13, color: Gris.c400),
                   prefixIcon: Icon(Icons.search,
                       size: 18, color: Gris.c400),
-                  filled: true,
-                  fillColor: Gris.c100,
-                  isDense: true,
                   contentPadding:
                       const EdgeInsets.symmetric(vertical: 10),
                   border: OutlineInputBorder(
@@ -408,114 +403,59 @@ class _AdminViewState extends State<AdminView> {
 
   // ─── STATS ROW ────────────────────────────────────────────────────────────────
 
+  /// Las cuatro cifras de cabecera.
+  ///
+  /// Eran cuatro tarjetas de colores distintos y saturados —gris plano, verde
+  /// oscuro, rojo oscuro y amarillo palido—, cada una con su texto en blanco o
+  /// en ambar y su etiqueta en pildora. Puestas en fila parecian de cuatro
+  /// aplicaciones distintas, y ademas el bloque de color pesaba mas que el
+  /// numero, que es lo unico que se viene a mirar.
+  ///
+  /// Ahora son las mismas del panel general: tarjeta blanca, el color solo
+  /// como acento del icono, y el numero grande con cifras de ancho fijo para
+  /// que los cuatro queden alineados.
   Widget _statsRow() {
     return Row(
       children: [
         Expanded(
-          child: Obx(() => _statCard(
-                bgColor: Gris.c500,
-                icon: Icons.access_time_outlined,
-                label: 'Pendientes',
-                value: '${_ctrl.pendingCount}',
-                sublabel: 'Canjes sin validar',
+          child: Obx(() => CifraPanel(
+                rotulo: 'Pendientes',
+                valor: '${_ctrl.pendingCount}',
+                icono: Icons.access_time_outlined,
+                pie: 'Canjes sin validar',
+                tono: TonoEstado.aviso,
               )),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: Hueco.sm),
         Expanded(
-          child: Obx(() => _statCard(
-                bgColor: const Color(0xFF14532D),
-                icon: Icons.check_circle_outline,
-                label: 'Completados',
-                value: _fmtNum(_ctrl.completedTodayCount),
-                sublabel: 'Órdenes finalizadas hoy',
+          child: Obx(() => CifraPanel(
+                rotulo: 'Completados',
+                valor: _fmtNum(_ctrl.completedTodayCount),
+                icono: Icons.check_circle_outline,
+                pie: 'Órdenes finalizadas hoy',
+                tono: TonoEstado.exito,
               )),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: Hueco.sm),
         Expanded(
-          child: Obx(() => _statCard(
-                bgColor: const Color(0xFF7F1D1D),
-                icon: Icons.timer_off_outlined,
-                label: 'Expirados',
-                value: '${_ctrl.expiredCount}',
-                sublabel: 'Canjes no retirados',
+          child: Obx(() => CifraPanel(
+                rotulo: 'Expirados',
+                valor: '${_ctrl.expiredCount}',
+                icono: Icons.timer_off_outlined,
+                pie: 'Canjes no retirados',
+                tono: TonoEstado.error,
               )),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: Hueco.sm),
         Expanded(
-          child: Obx(() => _statCard(
-                bgColor: Estado.avisoSuave,
-                icon: Icons.view_list_outlined,
-                label: 'Premios activos',
-                value: '${_ctrl.activePrizesCount}',
-                sublabel: 'Catálogo total activo',
-                darkText: false,
+          child: Obx(() => CifraPanel(
+                rotulo: 'Premios activos',
+                valor: '${_ctrl.activePrizesCount}',
+                icono: Icons.view_list_outlined,
+                pie: 'Catálogo total activo',
               )),
         ),
       ],
-    );
-  }
-
-  Widget _statCard({
-    required Color bgColor,
-    required IconData icon,
-    required String label,
-    required String value,
-    required String sublabel,
-    bool darkText = true,
-  }) {
-    final textColor = darkText ? Colors.white : Estado.aviso;
-    final iconColor = darkText ? Colors.white70 : Estado.aviso;
-    final badgeBg = darkText
-        ? Colors.black.withValues(alpha: 0.2)
-        : Colors.orange.withValues(alpha: 0.15);
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(icon, size: 20, color: iconColor),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: badgeBg,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w600,
-                          color: textColor)),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(value,
-              style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.w800,
-                  color: textColor,
-                  height: 1)),
-          const SizedBox(height: 4),
-          Text(sublabel,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                  fontSize: 11,
-                  color: textColor.withValues(alpha: 0.7))),
-        ],
-      ),
     );
   }
 
@@ -652,11 +592,8 @@ class _AdminViewState extends State<AdminView> {
                         color: Colors.white)),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _purple,
-                  elevation: 0,
                   padding: const EdgeInsets.symmetric(
                       horizontal: 20, vertical: 12),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12)),
                 ),
               ),
             ],
@@ -1114,8 +1051,6 @@ class _AdminViewState extends State<AdminView> {
             style: ElevatedButton.styleFrom(
               backgroundColor: _purple,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () async {
               Navigator.of(ctx).pop();

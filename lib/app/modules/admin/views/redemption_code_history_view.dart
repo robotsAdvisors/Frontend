@@ -9,6 +9,7 @@ import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 class RedemptionCodeHistoryView extends StatefulWidget {
   const RedemptionCodeHistoryView({Key? key}) : super(key: key);
@@ -219,10 +220,8 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                     style: TextStyle(fontSize: 12,
                         fontWeight: FontWeight.w600, color: Colors.white)),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _purple, elevation: 0,
-                  padding: const EdgeInsets.symmetric(vertical: 11),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12))),
+                  backgroundColor: _purple,
+                  padding: const EdgeInsets.symmetric(vertical: 11),),
               ),
             ),
           ),
@@ -468,8 +467,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                     style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: _purple, side: const BorderSide(color: _purple),
-                  padding: const EdgeInsets.symmetric(vertical: 13),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                  padding: const EdgeInsets.symmetric(vertical: 13),),
               ),
             ),
             // El boton "Pagar Codigo" se retiro (2026-09-11). Su endpoint,
@@ -785,10 +783,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                       backgroundColor: _purple, foregroundColor: Colors.white,
                       disabledBackgroundColor:
                           _purple.withValues(alpha: 0.4),
-                      elevation: 0,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12))),
+                      padding: const EdgeInsets.symmetric(vertical: 16),),
                     child: const Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -877,8 +872,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
               child: const Text('Cancelar')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: _purple, foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+              backgroundColor: _purple, foregroundColor: Colors.white,),
             onPressed: () async {
               final reason = reasonCtrl.text.trim();
               if (reason.isEmpty) return;
@@ -944,11 +938,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
             hintText: 'Buscar alias, premio o referencia...',
             hintStyle: TextStyle(fontSize: 12, color: Gris.c400),
             prefixIcon: Icon(Icons.search, size: 16, color: Gris.c400),
-            filled: true, fillColor: Gris.c100, isDense: true,
-            contentPadding: const EdgeInsets.symmetric(vertical: 10),
-            border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(50),
-                borderSide: BorderSide.none)),
+            contentPadding: const EdgeInsets.symmetric(vertical: 10),),
           onChanged: (v) => setState(() { _search = v; _page = 1; }),
         ),
       ),
@@ -972,11 +962,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                       _ctrl.loadRedemptionCodesForDate('');
                     })
                 : null,
-            filled: true, fillColor: Gris.c100, isDense: true,
-            contentPadding: const EdgeInsets.symmetric(vertical: 10),
-            border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(50),
-                borderSide: BorderSide.none)),
+            contentPadding: const EdgeInsets.symmetric(vertical: 10),),
           onChanged: (v) {
             final trimmed = v.trim();
             setState(() { _dateFilter = trimmed; _page = 1; });
@@ -1005,8 +991,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
             style: TextStyle(fontSize: 12, color: Gris.c700)),
         style: OutlinedButton.styleFrom(
           side: const BorderSide(color: Gris.c300),
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),),
       )),
     ]);
   }
@@ -1263,9 +1248,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
           if (!v.isRedeemed && !v.isExpired)
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: _purple,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12))),
+                  foregroundColor: Colors.white,),
               onPressed: () async {
                 Navigator.of(ctx).pop();
                 final ok = await _ctrl.validateRedemptionCodeCode(
@@ -1462,8 +1445,11 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
           if (items.isEmpty)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
-              child: Center(child: Text('Sin datos aún',
-                  style: TextStyle(color: Gris.c500))))
+              child: VacioPanel(
+                mensaje: 'Sin datos todavía',
+                detalle: 'Aquí se verá el historial de canjes cuando empiece a haberlos.',
+                icono: Icons.history,
+              ))
           else
             ...items.map((item) {
               final name    = (item['name'] as String?) ?? '—';

@@ -94,9 +94,8 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                   style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700,
                       color: Colors.white)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: _purple, elevation: 0,
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                backgroundColor: _purple,
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),),
             ),
           ]),
         ),
@@ -111,11 +110,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                 hintText: 'Buscar tickets, usuario...',
                 hintStyle: TextStyle(fontSize: 12, color: Gris.c400),
                 prefixIcon: Icon(Icons.search, size: 16, color: Gris.c400),
-                filled: true, fillColor: Gris.c100, isDense: true,
-                contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    borderSide: BorderSide.none)),
+                contentPadding: const EdgeInsets.symmetric(vertical: 8),),
             ),
           ),
         ),
@@ -636,10 +631,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                     color: Colors.white)),
             style: ElevatedButton.styleFrom(
               backgroundColor: isClosed ? Gris.c300 : _purple,
-              elevation: 0,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12))),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),),
           )),
         ]),
       ]),
@@ -685,9 +677,6 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
     InputDecoration deco(String hint) => InputDecoration(
           hintText: hint,
           hintStyle: TextStyle(fontSize: 13, color: Gris.c400),
-          filled: true,
-          fillColor: Gris.c50,
-          isDense: true,
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           enabledBorder: OutlineInputBorder(
@@ -826,9 +815,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                                 backgroundColor: _purple,
                                 foregroundColor: Colors.white,
                                 padding: const EdgeInsets.symmetric(
-                                    horizontal: 20, vertical: 12),
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12))),
+                                    horizontal: 20, vertical: 12),),
                             onPressed: _ctrl.isCreating.value
                                 ? null
                                 : () async {
@@ -917,9 +904,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                 child: const Text('Cancelar')),
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: _purple,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12))),
+                  foregroundColor: Colors.white,),
               onPressed: selected == null ? null : () {
                 Navigator.of(ctx).pop();
                 _ctrl.reassignTicket(selected!.id, selected!.toString());

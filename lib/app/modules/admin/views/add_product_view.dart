@@ -223,7 +223,6 @@ class _AddProductViewState extends State<AddProductView> {
             onPressed: () => Get.back(),
             style: OutlinedButton.styleFrom(
               side: const BorderSide(color: Color(0xFFDDDDDD)),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             ),
             child: const Text('Cancel', style: TextStyle(color: Gris.c500, fontSize: 13)),
@@ -234,8 +233,6 @@ class _AddProductViewState extends State<AddProductView> {
             style: ElevatedButton.styleFrom(
               backgroundColor: _purple,
               foregroundColor: Colors.white,
-              elevation: 0,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             ),
             child: _isSaving
@@ -674,8 +671,6 @@ class _AddProductViewState extends State<AddProductView> {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: _purple,
                     side: const BorderSide(color: _purple),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12)),
                     padding:
                         const EdgeInsets.symmetric(vertical: 10),
                   ),
@@ -691,8 +686,6 @@ class _AddProductViewState extends State<AddProductView> {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: Gris.c600,
                     side: BorderSide(color: Gris.c300),
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12)),
                     padding:
                         const EdgeInsets.symmetric(vertical: 10),
                   ),
@@ -915,8 +908,7 @@ class _AddProductViewState extends State<AddProductView> {
         actions: [
           TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancel')),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: _purple, foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+            style: ElevatedButton.styleFrom(backgroundColor: _purple, foregroundColor: Colors.white,),
             onPressed: () {
               final v = double.tryParse(ctrl.text.trim()) ?? 0;
               setState(() => _discountCtrl.text = v.clamp(0, 100).toStringAsFixed(0));
@@ -957,8 +949,7 @@ class _AddProductViewState extends State<AddProductView> {
         actions: [
           TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancel')),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: _purple, foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+            style: ElevatedButton.styleFrom(backgroundColor: _purple, foregroundColor: Colors.white,),
             onPressed: () {
               setState(() {
                 _imageUrlCtrl.text = ctrl.text.trim();

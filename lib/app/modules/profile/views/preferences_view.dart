@@ -376,9 +376,6 @@ class _PreferencesViewState extends State<PreferencesView> {
               backgroundColor: _purple,
               disabledBackgroundColor: _purple.withValues(alpha: 0.4),
               foregroundColor: Colors.white,
-              elevation: 0,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
             ),
             child: _saving
                 ? const SizedBox(

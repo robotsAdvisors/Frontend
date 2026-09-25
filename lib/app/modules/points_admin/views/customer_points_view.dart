@@ -77,8 +77,6 @@ class CustomerPointsView extends GetView<CustomerPointsController> {
             style: FilledButton.styleFrom(
               backgroundColor: _purple,
               padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
             ),
             icon: const Icon(Icons.tune, size: 18),
             label: const Text('Ajustar puntos',
@@ -378,8 +376,6 @@ class _AdjustDialogState extends State<_AdjustDialog> {
             style: FilledButton.styleFrom(
               backgroundColor: retira ? Colors.red : Colors.green,
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12)),
             ),
             onPressed: () => Get.back(result: true),
             child: Text(retira ? 'Confirmar retiro' : 'Confirmar',
@@ -455,8 +451,6 @@ class _AdjustDialogState extends State<_AdjustDialog> {
               style: FilledButton.styleFrom(
                 backgroundColor: Violeta.c600,
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
               ),
               onPressed: widget.controller.isAdjusting.value ? null : _submit,
               child: widget.controller.isAdjusting.value
