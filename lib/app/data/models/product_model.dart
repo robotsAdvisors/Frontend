@@ -7,6 +7,7 @@ class ProductModel {
   String category;
   int? categoryId;     // el backend escribe por id, no por nombre
   String brand;        // quien lo fabrica o lo firma
+  bool isFeatured;     // lo que el comercio quiere enseñar primero
   String sku;
   int quantity;
   double originalPrice;
@@ -35,6 +36,7 @@ class ProductModel {
     required this.category,
     required this.sku,
     this.brand = '',
+    this.isFeatured = false,
     required this.quantity,
     required this.originalPrice,
     required this.discountPrice,
@@ -83,6 +85,7 @@ class ProductModel {
       categoryId: _idAnidado(json['category']) ??
           (json['category_id'] is int ? json['category_id'] as int : null),
       brand: (json['brand'] ?? '').toString(),
+      isFeatured: json['is_featured'] as bool? ?? false,
       sku: (json['sku'] ?? '').toString(),
       stock: json['stock'] is int
           ? json['stock'] as int
@@ -154,6 +157,7 @@ class ProductModel {
         'redemption_mode': redemptionMode,
         if (categoryId != null) 'category_id': categoryId,
         'brand': brand,
+        'is_featured': isFeatured,
         'type': type,
       };
 

@@ -56,6 +56,7 @@ class _PremiosViewState extends State<PremiosView> {
   /// FULL | PARTIAL | NONE. Era un interruptor de si/no sobre un campo de tres
   /// estados que ademas no se mandaba: cambiarlo no hacia nada.
   String _modoPuntos = 'PARTIAL';
+  bool _esDestacado = false;
   bool _isSavingPanel = false;
   XFile? _selectedImage;
   Uint8List? _selectedImageBytes;
@@ -106,6 +107,7 @@ class _PremiosViewState extends State<PremiosView> {
     _marcaCtrl.clear();
     _panelCategory = null;
     _modoPuntos = 'PARTIAL';
+    _esDestacado = false;
     _selectedImage = null;
     _selectedImageBytes = null;
     setState(() => _showPanel = true);
@@ -123,6 +125,7 @@ class _PremiosViewState extends State<PremiosView> {
     _marcaCtrl.text = p.brand;
     _panelCategory = p.category.isNotEmpty ? p.category : null;
     _modoPuntos = p.redemptionMode;
+    _esDestacado = p.isFeatured;
     _selectedImage = null;
     _selectedImageBytes = null;
     setState(() => _showPanel = true);
@@ -184,6 +187,7 @@ class _PremiosViewState extends State<PremiosView> {
           if (imageUrl.isNotEmpty) 'image_url': imageUrl,
           'redemption_mode': _modoPuntos,
           'brand': _marcaCtrl.text.trim(),
+          'is_featured': _esDestacado,
           if (_ctrl.idDeCategoria(_panelCategory ?? '') != null)
             'category_id': _ctrl.idDeCategoria(_panelCategory ?? ''),
         };
@@ -204,6 +208,7 @@ class _PremiosViewState extends State<PremiosView> {
           redemptionMode: _modoPuntos,
           categoryId: _ctrl.idDeCategoria(_panelCategory ?? ''),
           brand: _marcaCtrl.text.trim(),
+          isFeatured: _esDestacado,
           monetaryPrice: price,
         );
         await _ctrl.addProduct(product);
@@ -574,13 +579,25 @@ class _PremiosViewState extends State<PremiosView> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(p.name,
-                      style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: Gris.c900),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis),
+                  Row(
+                    children: [
+                      if (p.isFeatured)
+                        const Padding(
+                          padding: EdgeInsets.only(right: 4),
+                          child: Icon(Icons.star,
+                              size: 14, color: Estado.aviso),
+                        ),
+                      Flexible(
+                        child: Text(p.name,
+                            style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: Gris.c900),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis),
+                      ),
+                    ],
+                  ),
                   // La marca, debajo: no cabe una columna propia y aqui es
                   // donde se busca.
                   if (p.brand.isNotEmpty)
@@ -872,6 +889,31 @@ class _PremiosViewState extends State<PremiosView> {
                     const SizedBox(height: 6),
                     _panelTextField(_marcaCtrl,
                         hint: 'Quién lo fabrica o lo firma'),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _panelLabel('Destacado'),
+                              const Text(
+                                  'Sale el primero en la ficha de la tienda',
+                                  style: TextStyle(
+                                      fontSize: 11, color: Gris.c500)),
+                            ],
+                          ),
+                        ),
+                        Switch(
+                          value: _esDestacado,
+                          onChanged: (v) =>
+                              setState(() => _esDestacado = v),
+                          activeColor: _purple,
+                          materialTapTargetSize:
+                              MaterialTapTargetSize.shrinkWrap,
+                        ),
+                      ],
+                    ),
                     const SizedBox(height: 16),
                     Row(
                       children: [

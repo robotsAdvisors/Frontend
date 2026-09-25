@@ -892,7 +892,7 @@ class MarketplaceRepository {
 
   /// Configuración de umbrales de la tienda.
   /// GET /marketplace/stores/<id>/settings/
-  /// Retorna: {low_stock_threshold, expiry_warning_days}
+  /// Retorna: {low_stock_threshold}
   Future<Map<String, dynamic>> fetchStoreSettings(String storeId) async {
     try {
       final response = await _dio.get(ApiConfig.storeSettings(storeId));

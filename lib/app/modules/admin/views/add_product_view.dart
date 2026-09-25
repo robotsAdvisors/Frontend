@@ -37,6 +37,7 @@ class _AddProductViewState extends State<AddProductView> {
 
   String? _selectedCategory;
   bool _isActive = true;
+  bool _esDestacado = false;
   bool _isSaving = false;
   int _stock = 100;
   XFile? _selectedImage;
@@ -52,6 +53,11 @@ class _AddProductViewState extends State<AddProductView> {
       _descCtrl.text = args.description;
       _imageUrlCtrl.text = args.image;
       _selectedCategory = args.category.isNotEmpty ? args.category : null;
+      // Sin esto, abrir un premio para editarlo borraba su marca y lo
+      // despublicaba o lo dejaba sin destacar al guardar.
+      _brandCtrl.text = args.brand;
+      _isActive = args.isPublished;
+      _esDestacado = args.isFeatured;
       _originalPriceCtrl.text = args.originalPrice.toStringAsFixed(2);
       _pointValueCtrl.text = args.discountPrice.toStringAsFixed(0);
       _discountCtrl.text = args.discountPercent.toStringAsFixed(0);
@@ -124,6 +130,7 @@ class _AddProductViewState extends State<AddProductView> {
         // mandaban: cambiarlos aqui no hacia nada.
         'brand': _brandCtrl.text.trim(),
         'is_active': _isActive,
+        'is_featured': _esDestacado,
         // Solo se conserva la imagen actual si NO se eligió una nueva (que se
         // sube aparte con el product_id más abajo).
         if (_selectedImage == null && _imageUrlCtrl.text.trim().isNotEmpty)
@@ -147,6 +154,7 @@ class _AddProductViewState extends State<AddProductView> {
         storeId: _ctrl.storeId.value.isNotEmpty ? _ctrl.storeId.value : 'store_1',
         brand: _brandCtrl.text.trim(),
         isPublished: _isActive,
+        isFeatured: _esDestacado,
       );
       final created = await _ctrl.addProduct(product);
       productId = created?.id;
@@ -703,6 +711,13 @@ class _AddProductViewState extends State<AddProductView> {
             subtitle: 'Se ve en la app',
             value: _isActive,
             onChanged: (v) => setState(() => _isActive = v),
+          ),
+          const Divider(height: 24),
+          _toggleRow(
+            label: 'Destacado',
+            subtitle: 'Sale el primero en la ficha de la tienda',
+            value: _esDestacado,
+            onChanged: (v) => setState(() => _esDestacado = v),
           ),
         ],
       ),

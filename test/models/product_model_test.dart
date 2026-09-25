@@ -172,6 +172,14 @@ void main() {
       expect(ProductModel.fromJson({'id': 1, 'name': 'x'}).brand, '');
     });
 
+    test('el destacado se lee y se devuelve', () {
+      final p = ProductModel.fromJson(
+          {'id': 1, 'name': 'x', 'is_featured': true});
+      expect(p.isFeatured, isTrue);
+      expect(p.toJson()['is_featured'], isTrue);
+      expect(ProductModel.fromJson({'id': 1, 'name': 'x'}).isFeatured, isFalse);
+    });
+
     test('toJson usa los nombres que el backend acepta', () {
       final j = ProductModel.fromJson({
         'id': 1,
