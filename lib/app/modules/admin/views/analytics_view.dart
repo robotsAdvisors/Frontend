@@ -8,6 +8,7 @@ import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
 import '../../../../config/theme/app_tokens.dart';
+import 'store_sidebar.dart';
 
 class AnalyticsView extends StatefulWidget {
   const AnalyticsView({Key? key}) : super(key: key);
@@ -30,7 +31,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
       backgroundColor: _bg,
       body: Row(
         children: [
-          _sidebar(context),
+          const StoreSidebar(actual: 'estadisticas'),
           Expanded(child: _mainArea()),
         ],
       ),
@@ -38,122 +39,6 @@ class _AnalyticsViewState extends State<AnalyticsView> {
   }
 
   // ── Sidebar ──────────────────────────────────────────────────────────────
-
-  Widget _sidebar(BuildContext context) {
-    return Container(
-      width: 220,
-      color: Colors.white,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SvgPicture.asset(Constants.logo, height: 24),
-                const SizedBox(height: 4),
-                const Text('Shop Management',
-                    style: TextStyle(fontSize: 11, color: Gris.c500)),
-              ],
-            ),
-          ),
-          const Divider(height: 1),
-          const SizedBox(height: 12),
-          _navItem(
-            icon: Icons.dashboard_outlined,
-            label: 'Dashboard',
-            onTap: () => Get.offNamed(Routes.ADMIN),
-          ),
-          _navItem(
-            icon: Icons.inventory_2_outlined,
-            label: 'Inventory',
-            onTap: () => Get.offNamed(Routes.ADMIN),
-          ),
-          _navItem(
-            icon: Icons.receipt_long_outlined,
-            label: 'Canjes',
-            onTap: () => Get.toNamed(Routes.REDEMPTION_CODE_HISTORY),
-          ),
-          _navItem(
-            icon: Icons.analytics_outlined,
-            label: 'Analytics',
-            selected: true,
-          ),
-          _navItem(
-            icon: Icons.store_outlined,
-            label: 'Datos tienda',
-            onTap: () => Get.offNamed(Routes.ADMIN),
-          ),
-          const Spacer(),
-          const Divider(height: 1),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            child: Row(
-              children: [
-                CircleAvatar(
-                  radius: 16,
-                  backgroundColor: _purpleLight,
-                  child: const Icon(Icons.person_outline, size: 16, color: _purple),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        AuthService.currentUserEmail ?? 'Admin',
-                        style: const TextStyle(
-                            fontSize: 11, fontWeight: FontWeight.w600),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      Text(
-                        AuthService.isStoreAdmin ? 'Store Admin' : 'Store Viewer',
-                        style: const TextStyle(fontSize: 10, color: Gris.c500),
-                      ),
-                    ],
-                  ),
-                ),
-                IconButton(
-                  icon: const Icon(Icons.logout, size: 18, color: Gris.c500),
-                  tooltip: 'Sign out',
-                  onPressed: () async {
-                    await AuthService.signOut();
-                    Get.offAllNamed(Routes.WELCOME);
-                  },
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _navItem({
-    required IconData icon,
-    required String label,
-    bool selected = false,
-    VoidCallback? onTap,
-  }) {
-    return Material(
-      color: selected ? _purpleLight : Colors.transparent,
-      child: ListTile(
-        dense: true,
-        leading: Icon(icon,
-            size: 18, color: selected ? _purple : Gris.c600),
-        title: Text(
-          label,
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-            color: selected ? _purple : Gris.c800,
-          ),
-        ),
-        onTap: onTap,
-      ),
-    );
-  }
 
   // ── Main area ─────────────────────────────────────────────────────────────
 

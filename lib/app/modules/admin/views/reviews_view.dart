@@ -7,6 +7,7 @@ import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
 import '../controllers/reviews_controller.dart';
 import '../../../../config/theme/app_tokens.dart';
+import 'store_sidebar.dart';
 
 class ReviewsView extends StatefulWidget {
   const ReviewsView({Key? key}) : super(key: key);
@@ -37,98 +38,13 @@ class _ReviewsViewState extends State<ReviewsView> {
       body: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-        _sidebar(context),
+        const StoreSidebar(actual: 'resenas'),
         Expanded(child: _mainArea(context)),
       ]),
     );
   }
 
   // ─── SIDEBAR ─────────────────────────────────────────────────────────────
-
-  Widget _sidebar(BuildContext context) {
-    return Container(
-      width: 220,
-      color: Colors.white,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 24, 16, 20),
-            child: Row(children: [
-              Container(
-                width: 40, height: 40,
-                decoration: BoxDecoration(
-                    color: _purple, borderRadius: BorderRadius.circular(10)),
-                child: const Icon(Icons.store, color: Colors.white, size: 22),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Obx(() {
-                  _admin.storeId.value;
-                  return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(_admin.currentStore.name,
-                        style: const TextStyle(fontSize: 13,
-                            fontWeight: FontWeight.w800, color: Gris.c900),
-                        maxLines: 1, overflow: TextOverflow.ellipsis),
-                    Text(_admin.currentStore.subtitle.isNotEmpty
-                        ? _admin.currentStore.subtitle : 'Gestión de Tienda',
-                        style: const TextStyle(fontSize: 10, color: Gris.c500),
-                        maxLines: 1, overflow: TextOverflow.ellipsis),
-                  ]);
-                }),
-              ),
-            ]),
-          ),
-          const Divider(height: 1),
-          const SizedBox(height: 8),
-          _nav(Icons.home_outlined,          'Inicio',
-              onTap: () => Get.offNamed(Routes.ADMIN)),
-          _nav(Icons.star_outline,           'Reseñas', selected: true),
-          _nav(Icons.swap_horiz_rounded,     'Canjes',
-              onTap: () => Get.offNamed(Routes.REDEMPTION_CODE_HISTORY)),
-          _nav(Icons.card_giftcard_outlined, 'Canjes y Beneficios',
-              onTap: () => Get.toNamed(Routes.PREMIOS)),
-          _nav(Icons.history_outlined,       'Historial',
-              onTap: () => Get.offNamed(Routes.REDEMPTION_CODE_HISTORY)),
-          _nav(Icons.bar_chart_outlined,     'Estadísticas',
-              onTap: () => Get.toNamed(Routes.ANALYTICS)),
-          _nav(Icons.info_outline,           'Info',
-              onTap: () => Get.toNamed(Routes.ADMIN_SETTINGS)),
-          _nav(Icons.security_outlined,      'Seguridad',
-              onTap: () => Get.toNamed(Routes.ADMIN_SETTINGS)),
-          const Spacer(),
-          const Divider(height: 1),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-            child: SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: () => Get.toNamed(Routes.REDEMPTION_CODE_HISTORY),
-                icon: const Icon(Icons.add, size: 16, color: Colors.white),
-                label: const Text('+ Nuevo Canje',
-                    style: TextStyle(fontSize: 13,
-                        fontWeight: FontWeight.w600, color: Colors.white)),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _purple,
-                  padding: const EdgeInsets.symmetric(vertical: 13),),
-              ),
-            ),
-          ),
-          ListTile(
-            dense: true,
-            leading: const Icon(Icons.logout, size: 18, color: Gris.c500),
-            title: const Text('Cerrar Sesión',
-                style: TextStyle(fontSize: 13, color: Gris.c500)),
-            onTap: () async {
-              await AuthService.signOut();
-              Get.offAllNamed(Routes.LOGIN);
-            },
-          ),
-          const SizedBox(height: 8),
-        ],
-      ),
-    );
-  }
 
   Widget _nav(IconData icon, String label,
       {bool selected = false, VoidCallback? onTap}) {

@@ -9,6 +9,7 @@ import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
 import '../../../../config/theme/app_tokens.dart';
+import 'store_sidebar.dart';
 
 class ConfirmarEntregaView extends StatefulWidget {
   const ConfirmarEntregaView({super.key});
@@ -58,14 +59,14 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
         body: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-          _sidebar(context),
+          const StoreSidebar(actual: 'canjes'),
           Expanded(child: _body()),
         ]),
       );
     }
     return Scaffold(
       backgroundColor: _bg,
-      drawer: Drawer(child: SafeArea(child: _sidebar(context))),
+      drawer: Drawer(child: SafeArea(child: const StoreSidebar(actual: 'canjes'))),
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -78,87 +79,6 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
   }
 
   // ─── SIDEBAR ──────────────────────────────────────────────────────────────
-
-  Widget _sidebar(BuildContext context) {
-    return Container(
-      width: 220,
-      color: Colors.white,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
-          child: Row(children: [
-            Container(
-              width: 32, height: 32,
-              decoration: BoxDecoration(
-                  color: _purple, borderRadius: BorderRadius.circular(8)),
-              child: const Icon(Icons.shield_outlined, size: 17, color: Colors.white),
-            ),
-            const SizedBox(width: 10),
-            const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('LetDem',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: _dark)),
-              Text('Admin Tienda',
-                  style: TextStyle(fontSize: 10, color: Gris.c500)),
-            ]),
-          ]),
-        ),
-        Container(height: 1, color: _border),
-        const SizedBox(height: 8),
-        _navItem(icon: Icons.grid_view_outlined, label: 'Inicio',
-            onTap: () => Get.offAllNamed(Routes.ADMIN)),
-        _navItem(icon: Icons.receipt_long_outlined, label: 'Canjes', selected: true),
-        _navItem(icon: Icons.inventory_2_outlined, label: 'Productos',
-            onTap: () => Get.toNamed(Routes.INVENTARIO)),
-        _navItem(icon: Icons.history_outlined, label: 'Historial',
-            onTap: () => Get.toNamed(Routes.REDEMPTION_CODE_HISTORY)),
-        _navItem(icon: Icons.security_outlined, label: 'Seguridad',
-            onTap: () => Get.toNamed(Routes.SEGURIDAD)),
-        _navItem(icon: Icons.settings_outlined, label: 'Configuraciones',
-            onTap: () => Get.toNamed(Routes.ADMIN_SETTINGS)),
-        const Spacer(),
-        Container(height: 1, color: _border),
-        ListTile(
-          dense: true,
-          leading: const Icon(Icons.logout, size: 18, color: Gris.c500),
-          title: const Text('Cerrar Sesión',
-              style: TextStyle(fontSize: 13, color: Gris.c500)),
-          onTap: () async {
-            await AuthService.signOut();
-            Get.offAllNamed(Routes.LOGIN);
-          },
-        ),
-        const SizedBox(height: 8),
-      ]),
-    );
-  }
-
-  Widget _navItem({
-    required IconData icon,
-    required String label,
-    bool selected = false,
-    VoidCallback? onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.fromLTRB(12, 2, 12, 2),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-        decoration: BoxDecoration(
-          color: selected ? _purpleLight : Colors.transparent,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Row(children: [
-          Icon(icon, size: 17, color: selected ? _purple : Gris.c500),
-          const SizedBox(width: 10),
-          Text(label, style: TextStyle(
-            fontSize: 13,
-            fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-            color: selected ? _purple : Gris.c700,
-          )),
-        ]),
-      ),
-    );
-  }
 
   // ─── BODY ─────────────────────────────────────────────────────────────────
 

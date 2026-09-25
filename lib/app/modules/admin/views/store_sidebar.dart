@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../../config/theme/app_tokens.dart';
 import '../../../components/barra_lateral.dart';
+import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
 
@@ -18,16 +19,21 @@ class StoreSidebar extends StatelessWidget {
   const StoreSidebar({
     super.key,
     required this.actual,
-    required this.onNuevoCanje,
-    required this.onCerrarSesion,
+    this.onNuevoCanje,
+    this.onCerrarSesion,
   });
 
   /// Clave del apartado activo: inicio | resenas | canjes | premios |
   /// material | estadisticas | pin | seguridad.
   final String actual;
 
-  final VoidCallback onNuevoCanje;
-  final VoidCallback onCerrarSesion;
+  /// Que hacer al pulsar "Validar canje". Sin esto se va al mostrador, que es
+  /// lo que hace falta desde cualquier pantalla menos el propio mostrador.
+  final VoidCallback? onNuevoCanje;
+
+  /// Como se cierra sesion. Sin esto, lo de siempre: salir y volver a la
+  /// entrada.
+  final VoidCallback? onCerrarSesion;
 
   /// El menu, por bloques. El orden va de lo que se usa a diario en el
   /// mostrador a lo que se toca de vez en cuando.
@@ -96,7 +102,8 @@ class StoreSidebar extends StatelessWidget {
             child: SizedBox(
               width: double.infinity,
               child: ElevatedButton.icon(
-                onPressed: onNuevoCanje,
+                onPressed: onNuevoCanje ??
+                    () => Get.toNamed(Routes.CONFIRMAR_ENTREGA),
                 icon: const Icon(Icons.qr_code_scanner_rounded),
                 label: const Text('Validar canje'),
               ),
@@ -123,7 +130,14 @@ class StoreSidebar extends StatelessWidget {
           ),
         ),
         Divider(height: 1, color: tema.dividerColor),
-        SalirBarra(onTap: onCerrarSesion, etiqueta: 'Cerrar sesión'),
+        SalirBarra(
+          onTap: onCerrarSesion ??
+              () async {
+                await AuthService.signOut();
+                Get.offAllNamed(Routes.LOGIN);
+              },
+          etiqueta: 'Cerrar sesión',
+        ),
       ],
     );
   }
