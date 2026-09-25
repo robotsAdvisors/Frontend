@@ -60,8 +60,6 @@ import '../modules/antifraude/antifraude_screen.dart';
 import '../modules/antifraude/antifraude_detail.dart';
 import '../modules/antifraude/antifraude_settings.dart';
 import '../modules/antifraude/bindings/antifraude_binding.dart';
-import '../modules/withdrawals/bindings/withdrawals_binding.dart';
-import '../modules/withdrawals/views/withdrawals_view.dart';
 import '../modules/virtual_card/bindings/virtual_card_binding.dart';
 import '../modules/virtual_card/views/virtual_card_view.dart';
 

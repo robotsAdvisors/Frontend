@@ -24,7 +24,6 @@ abstract class Routes {
   static const PREFERENCES = _Paths.PREFERENCES;
   static const CHANGE_PASSWORD = _Paths.CHANGE_PASSWORD;
   static const FORGOT_PASSWORD = _Paths.FORGOT_PASSWORD;
-  static const WITHDRAWALS = _Paths.WITHDRAWALS;
   static const VIRTUAL_CARD = _Paths.VIRTUAL_CARD;
   static const ADMIN_SETTINGS = _Paths.ADMIN_SETTINGS;
   static const INVENTARIO = _Paths.INVENTARIO;
@@ -83,7 +82,6 @@ abstract class _Paths {
   static const PREFERENCES = '/preferences';
   static const CHANGE_PASSWORD = '/change-password';
   static const FORGOT_PASSWORD = '/forgot-password';
-  static const WITHDRAWALS = '/withdrawals';
   static const VIRTUAL_CARD = '/virtual-card';
   static const ADMIN_SETTINGS = '/admin-settings';
   static const INVENTARIO = '/inventario';

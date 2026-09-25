@@ -102,9 +102,31 @@ void main() {
       expect(ex.message, endsWith('…'));
     });
 
-    test('usa el message del DioException si no hay data', () {
+    test('sin respuesta del servidor da un mensaje legible, no el de Dio', () {
+      // Un fallo de transporte no pasa por el contrato de `error_code`, asi
+      // que antes salia tal cual lo escribe Dio: "The connection errored: The
+      // XMLHttpRequest onError callback was called...". Eso no es un mensaje,
+      // es un volcado, y ademas tan largo que se salia de la tarjeta.
       final ex = toApiException(_dioError(message: 'timeout'));
-      expect(ex.message, 'timeout');
+
+      expect(ex.message, contains('No se ha podido conectar'));
+      expect(ex.message, isNot(contains('timeout')));
+      // Sin respuesta no hay codigo de estado que dar.
+      expect(ex.statusCode, isNull);
+    });
+
+    test('cada tipo de fallo de transporte dice lo suyo', () {
+      DioException conTipo(DioExceptionType tipo) => DioException(
+            requestOptions: RequestOptions(path: '/x'),
+            type: tipo,
+          );
+
+      expect(toApiException(conTipo(DioExceptionType.connectionTimeout)).message,
+          contains('tardado demasiado'));
+      expect(toApiException(conTipo(DioExceptionType.badCertificate)).message,
+          contains('certificado'));
+      expect(toApiException(conTipo(DioExceptionType.cancel)).message,
+          contains('canceló'));
     });
 
     test('error genérico no-Dio cae a toString()', () {

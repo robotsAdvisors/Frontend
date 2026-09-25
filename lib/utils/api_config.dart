@@ -220,11 +220,6 @@ class ApiConfig {
   static String storeChangePIN(String id) => '/marketplace/stores/$id/pin/change/';
   static String storeSecurity(String id) => '/marketplace/stores/$id/security/';
 
-  // Withdrawals — viven en `credits/`, no en `wallet/` (que solo sirve la
-  // tarjeta virtual).
-  static const String withdrawals = '/credits/withdrawals/';
-  static const String withdrawalsConfig = '/credits/withdrawals/config/';
-
   // Virtual Card
   static const String virtualCard = '/wallet/virtual-card/';
 
