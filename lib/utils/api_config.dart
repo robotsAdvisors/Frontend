@@ -88,6 +88,11 @@ class ApiConfig {
   static const String adminStats         = '/marketplace/admin/stats/';
   static const String adminInventoryStats = '/marketplace/admin/inventory/stats/';
 
+  /// Las tiendas que gestiona quien pregunta. El catalogo publico
+  /// (`stores`) no dice de quien es cada tienda, asi que el panel no puede
+  /// deducir de ahi cual es la suya.
+  static const String storesDashboard = '/marketplace/stores/dashboard/';
+
   // Marketplace - backoffice dashboard (nuevos endpoints)
   static const String adminDashboardStats = '/marketplace/admin/dashboard/stats/';
   static const String adminAlerts         = '/marketplace/admin/alerts/';

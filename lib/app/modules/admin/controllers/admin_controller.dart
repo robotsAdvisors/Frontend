@@ -172,21 +172,41 @@ class AdminController extends GetxController {
       final email = (AuthService.currentUserEmail ?? '').toLowerCase();
 
       // 1. Encontrar la tienda del admin logueado.
+      //
+      // Se buscaba en el catalogo PUBLICO, que devuelve todas las tiendas y no
+      // trae el correo del dueno (solo `owner_name`), asi que la comparacion
+      // no podia acertar nunca y el `orElse` se quedaba con la primera de la
+      // lista: a todo tendero le salia la tienda de otro y luego cada peticion
+      // respondia 403. Ahora se pregunta por las que gestiona el usuario.
+      final mias = await _repo.fetchMisTiendas();
+      final idsMios = mias
+          .map((t) => (t['id'] ?? '').toString())
+          .where((id) => id.isNotEmpty)
+          .toSet();
+
+      if (idsMios.isEmpty) {
+        errorDeCarga.value = 'Tu cuenta no gestiona ninguna tienda.';
+        return;
+      }
+
       final stores = await _repo.fetchStores();
-      if (stores.isNotEmpty) {
-        final picked = stores.firstWhere(
+      final propias = stores.where((s) => idsMios.contains(s.id)).toList();
+      if (propias.isNotEmpty) {
+        final picked = propias.firstWhere(
           (s) =>
               s.ownerEmail.toLowerCase() == email ||
               s.email.toLowerCase() == email,
-          orElse: () => stores.first,
+          orElse: () => propias.first,
         );
         currentStore = picked;
         storeId.value = picked.id;
         storeRating.value = picked.rating;
         storeReviewCount.value = picked.reviewCount;
+      } else {
+        // El catalogo no la trae (despublicada, por ejemplo): con el id basta.
+        storeId.value = idsMios.first;
       }
 
-      // Si fetchStores falló o devolvió vacío el storeId sigue siendo dummy — no llamar al backend.
       if (storeId.value.isEmpty || storeId.value.startsWith('store_')) return;
 
       // 2. Cargar productos, redemptionCodes, categorias, analytics, actividad y meta mensual en paralelo.

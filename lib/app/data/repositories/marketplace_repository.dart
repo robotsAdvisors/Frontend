@@ -136,6 +136,24 @@ class MarketplaceRepository {
     }
   }
 
+  /// GET /marketplace/stores/dashboard/ — las tiendas que gestiona el usuario.
+  ///
+  /// Devuelve solo `{id, name, ...}`, lo justo para saber cual es su tienda.
+  Future<List<Map<String, dynamic>>> fetchMisTiendas() async {
+    try {
+      final response = await _dio.get(ApiConfig.storesDashboard);
+      final datos = response.data;
+      final lista = datos is Map ? datos['stores'] : datos;
+      if (lista is! List) return const [];
+      return lista
+          .whereType<Map>()
+          .map((e) => Map<String, dynamic>.from(e))
+          .toList();
+    } catch (e) {
+      throw toApiException(e);
+    }
+  }
+
   /// Versión paginada de [fetchStores] que devuelve modelos tipados.
   Future<Paginated<StoreModel>> fetchStoresPage({
     String? search,
