@@ -126,7 +126,7 @@ class WithdrawalsView extends GetView<WithdrawalsController> {
         padding: EdgeInsets.all(24.r),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFF7C3AED), Color(0xFF5B21B6)],
+            colors: [Violeta.c600, Violeta.c800],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -302,7 +302,7 @@ class WithdrawalsView extends GetView<WithdrawalsController> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: const Color(0xFFEEEEEE)),
+          border: Border.all(color: Gris.c200),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.03),
@@ -411,7 +411,7 @@ class WithdrawalsView extends GetView<WithdrawalsController> {
                 decoration: BoxDecoration(
                   color: selected
                       ? _purple.withValues(alpha: 0.12)
-                      : const Color(0xFFF3F4F6),
+                      : Gris.c100,
                   borderRadius: BorderRadius.circular(10.r),
                 ),
                 child: Icon(
@@ -532,7 +532,7 @@ class WithdrawalsView extends GetView<WithdrawalsController> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16.r),
-          border: Border.all(color: const Color(0xFFEEEEEE)),
+          border: Border.all(color: Gris.c200),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -688,7 +688,7 @@ class WithdrawalsView extends GetView<WithdrawalsController> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: const Color(0xFFEEEEEE)),
+        border: Border.all(color: Gris.c200),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.03),
@@ -790,7 +790,7 @@ class WithdrawalsView extends GetView<WithdrawalsController> {
         padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 28.h),
         decoration: BoxDecoration(
           color: Colors.white,
-          border: const Border(top: BorderSide(color: Color(0xFFEEEEEE))),
+          border: const Border(top: BorderSide(color: Gris.c200)),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: 0.05),

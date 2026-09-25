@@ -295,7 +295,7 @@ class CampaignsView extends GetView<GeneralAdminController> {
     return _chip(
       earning ? Icons.trending_up : Icons.redeem,
       earning ? 'Ganar puntos' : 'Canje',
-      earning ? const Color(0xFF2563EB) : const Color(0xFFDB2777),
+      earning ? Estado.info : const Color(0xFFDB2777),
     );
   }
 
@@ -556,7 +556,7 @@ class _CampaignFormState extends State<_CampaignForm> {
             width: 44,
             height: 5,
             decoration: BoxDecoration(
-                color: const Color(0xFFE5E7EB),
+                color: Gris.c200,
                 borderRadius: BorderRadius.circular(3)),
           ),
           Padding(
@@ -680,7 +680,7 @@ class _CampaignFormState extends State<_CampaignForm> {
             duration: const Duration(milliseconds: 150),
             padding: const EdgeInsets.symmetric(vertical: 12),
             decoration: BoxDecoration(
-              color: selected ? _purple : const Color(0xFFF3F4F6),
+              color: selected ? _purple : Gris.c100,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
@@ -724,12 +724,12 @@ class _CampaignFormState extends State<_CampaignForm> {
         hintText: hint,
         prefixText: prefix,
         filled: true,
-        fillColor: const Color(0xFFF9FAFB),
+        fillColor: Gris.c50,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+          borderSide: const BorderSide(color: Gris.c200),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -746,9 +746,9 @@ class _CampaignFormState extends State<_CampaignForm> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 15),
         decoration: BoxDecoration(
-          color: const Color(0xFFF9FAFB),
+          color: Gris.c50,
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: const Color(0xFFE5E7EB)),
+          border: Border.all(color: Gris.c200),
         ),
         child: Row(
           children: [

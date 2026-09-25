@@ -249,17 +249,17 @@ class _InventarioViewState extends State<InventarioView> {
         )),
         const SizedBox(width: 12),
         Expanded(child: _statCard(
-          icon: Icons.check_circle_outline, color: _blue, iconBg: const Color(0xFFEFF6FF),
+          icon: Icons.check_circle_outline, color: _blue, iconBg: Estado.infoSuave,
           label: 'En stock', value: '$inStock',
         )),
         const SizedBox(width: 12),
         Expanded(child: _statCard(
-          icon: Icons.schedule_outlined, color: _amber, iconBg: const Color(0xFFFFFBEB),
+          icon: Icons.schedule_outlined, color: _amber, iconBg: Estado.avisoSuave,
           label: 'Pendientes', value: '$pending',
         )),
         const SizedBox(width: 12),
         Expanded(child: _statCard(
-          icon: Icons.category_outlined, color: _green, iconBg: const Color(0xFFECFDF5),
+          icon: Icons.category_outlined, color: _green, iconBg: Estado.exitoSuave,
           label: 'Categorías', value: '$categories',
         )),
       ]);
@@ -399,7 +399,7 @@ class _InventarioViewState extends State<InventarioView> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: const BoxDecoration(
-            color: Color(0xFFFAFAFB),
+            color: Gris.c50,
             borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
           ),
           child: const Row(children: [
@@ -452,7 +452,7 @@ class _InventarioViewState extends State<InventarioView> {
   Widget _productRow(BuildContext context, ProductModel p, bool even) {
     final statusData = _statusBadge(p);
     return Container(
-      color: even ? Colors.white : const Color(0xFFFAFAFB),
+      color: even ? Colors.white : Gris.c50,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(children: [
         // Thumbnail
@@ -509,8 +509,8 @@ class _InventarioViewState extends State<InventarioView> {
   Widget _typeBadge(String type) {
     final (label, color, bg) = switch (type.toLowerCase()) {
       'beneficio' => ('Beneficio', _purple, _purpleLight),
-      'carta'     => ('Carta',     _blue,   const Color(0xFFEFF6FF)),
-      _           => ('Descuento', _amber,  const Color(0xFFFFFBEB)),
+      'carta'     => ('Carta',     _blue,   Estado.infoSuave),
+      _           => ('Descuento', _amber,  Estado.avisoSuave),
     };
     return _badge(label, color, bg);
   }
@@ -519,13 +519,13 @@ class _InventarioViewState extends State<InventarioView> {
     Color color;
     Color bg;
     if (stock == 0) {
-      color = Gris.c600; bg = const Color(0xFFF5F5F5);
+      color = Gris.c600; bg = Gris.c100;
     } else if (stock < 5) {
-      color = _red; bg = const Color(0xFFFEF2F2);
+      color = _red; bg = Estado.errorSuave;
     } else if (stock < 20) {
-      color = _amber; bg = const Color(0xFFFFFBEB);
+      color = _amber; bg = Estado.avisoSuave;
     } else {
-      color = _green; bg = const Color(0xFFECFDF5);
+      color = _green; bg = Estado.exitoSuave;
     }
     return FittedBox(
       fit: BoxFit.scaleDown,
@@ -540,9 +540,9 @@ class _InventarioViewState extends State<InventarioView> {
   }
 
   (String, Color, Color) _statusBadge(ProductModel p) {
-    if (p.stock == 0) return ('Sin stock', Gris.c600, const Color(0xFFF5F5F5));
-    if (!p.isPublished) return ('Pausado', _amber, const Color(0xFFFFFBEB));
-    return ('Activo', _green, const Color(0xFFECFDF5));
+    if (p.stock == 0) return ('Sin stock', Gris.c600, Gris.c100);
+    if (!p.isPublished) return ('Pausado', _amber, Estado.avisoSuave);
+    return ('Activo', _green, Estado.exitoSuave);
   }
 
   Widget _badge(String label, Color color, Color bg) {

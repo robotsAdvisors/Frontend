@@ -273,7 +273,7 @@ class _EmpleadosViewState extends State<EmpleadosView> {
       child: Container(
         color: isSelected
             ? _purpleLight
-            : (even ? Colors.white : const Color(0xFFFAFAFB)),
+            : (even ? Colors.white : Gris.c50),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         child: Row(children: [
           // Avatar
@@ -323,7 +323,7 @@ class _EmpleadosViewState extends State<EmpleadosView> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(
-              color: user.isAdmin ? _purpleLight : const Color(0xFFF5F5F5),
+              color: user.isAdmin ? _purpleLight : Gris.c100,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(user.roleLabel,
@@ -420,7 +420,7 @@ class _EmpleadosViewState extends State<EmpleadosView> {
             margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
-              color: hasAccess ? _purpleLight : const Color(0xFFF5F5F5),
+              color: hasAccess ? _purpleLight : Gris.c100,
               borderRadius: BorderRadius.circular(10),
               border: Border.all(
                   color: hasAccess ? _purple.withValues(alpha: 0.25) : _border),

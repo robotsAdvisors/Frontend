@@ -192,7 +192,7 @@ class _AddProductViewState extends State<AddProductView> {
         children: [
           GestureDetector(
             onTap: () => Get.back(),
-            child: const Icon(Icons.arrow_back, size: 20, color: Color(0xFF1E1B4B)),
+            child: const Icon(Icons.arrow_back, size: 20, color: Gris.c900),
           ),
           const SizedBox(width: 12),
           Column(
@@ -201,7 +201,7 @@ class _AddProductViewState extends State<AddProductView> {
             children: [
               Text(
                 _editingProduct != null ? 'Edit Reward Product' : 'Add New Reward Product',
-                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1E1B4B)),
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Gris.c900),
               ),
               RichText(
                 text: TextSpan(
@@ -373,7 +373,7 @@ class _AddProductViewState extends State<AddProductView> {
                       decoration: _inputDecoration().copyWith(
                         suffixIcon: const Padding(
                           padding: EdgeInsets.all(10),
-                          child: Icon(Icons.star_rounded, color: Color(0xFFD97706), size: 18),
+                          child: Icon(Icons.star_rounded, color: Estado.aviso, size: 18),
                         ),
                       ),
                       style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: _purple),
@@ -443,7 +443,7 @@ class _AddProductViewState extends State<AddProductView> {
                     const SizedBox(height: 8),
                     LinearProgressIndicator(
                       value: _marketStrength,
-                      backgroundColor: const Color(0xFFEEEEEE),
+                      backgroundColor: Gris.c200,
                       valueColor: AlwaysStoppedAnimation<Color>(_marketColor),
                       minHeight: 8,
                       borderRadius: BorderRadius.circular(8),
@@ -532,7 +532,7 @@ class _AddProductViewState extends State<AddProductView> {
                                     : 'mm/dd/yyyy',
                                 style: TextStyle(
                                   fontSize: 13,
-                                  color: _expirationDate != null ? const Color(0xFF1E1B4B) : Gris.c400,
+                                  color: _expirationDate != null ? Gris.c900 : Gris.c400,
                                 ),
                               ),
                             ),
@@ -585,7 +585,7 @@ class _AddProductViewState extends State<AddProductView> {
       child: Container(
         width: 40,
         alignment: Alignment.center,
-        child: Icon(icon, size: 18, color: const Color(0xFF1E1B4B)),
+        child: Icon(icon, size: 18, color: Gris.c900),
       ),
     );
   }
@@ -783,7 +783,7 @@ class _AddProductViewState extends State<AddProductView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF1E1B4B))),
+              Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Gris.c900)),
               const SizedBox(height: 2),
               Text(subtitle, style: const TextStyle(fontSize: 11, color: Gris.c500)),
             ],
@@ -804,7 +804,7 @@ class _AddProductViewState extends State<AddProductView> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFFF5F3FF),
+        color: Violeta.c50,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: _purpleLight),
       ),
@@ -822,7 +822,7 @@ class _AddProductViewState extends State<AddProductView> {
           const SizedBox(height: 8),
           Text(
             'Based on similar rewards, a point value of $suggested pts might increase redemption rates by 12%.',
-            style: const TextStyle(fontSize: 12, color: Color(0xFF4B5563)),
+            style: const TextStyle(fontSize: 12, color: Gris.c600),
           ),
         ],
       ),
@@ -837,7 +837,7 @@ class _AddProductViewState extends State<AddProductView> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFEEEEEE)),
+        border: Border.all(color: Gris.c200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -847,7 +847,7 @@ class _AddProductViewState extends State<AddProductView> {
               Icon(icon, size: 18, color: _purple),
               const SizedBox(width: 8),
               Text(title,
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Color(0xFF1E1B4B))),
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: Gris.c900)),
             ],
           ),
           const SizedBox(height: 16),
@@ -858,7 +858,7 @@ class _AddProductViewState extends State<AddProductView> {
   }
 
   Widget _label(String text) {
-    return Text(text, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF374151)));
+    return Text(text, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Gris.c700));
   }
 
   Widget _field({

@@ -237,7 +237,7 @@ class _PremiosViewState extends State<PremiosView> {
       padding: const EdgeInsets.symmetric(horizontal: 24),
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(bottom: BorderSide(color: Color(0xFFEEEEEE))),
+        border: Border(bottom: BorderSide(color: Gris.c200)),
       ),
       child: Row(
         children: [
@@ -254,13 +254,13 @@ class _PremiosViewState extends State<PremiosView> {
           _headerTab('Usuarios', 2),
           const Spacer(),
           const Icon(Icons.notifications_outlined,
-              size: 20, color: Color(0xFF6B7280)),
+              size: 20, color: Gris.c500),
           const SizedBox(width: 16),
           const Icon(Icons.settings_outlined,
-              size: 20, color: Color(0xFF6B7280)),
+              size: 20, color: Gris.c500),
           const SizedBox(width: 16),
           const Icon(Icons.help_outline,
-              size: 20, color: Color(0xFF6B7280)),
+              size: 20, color: Gris.c500),
           const SizedBox(width: 16),
           Obx(() {
             _ctrl.storeId.value;
@@ -310,7 +310,7 @@ class _PremiosViewState extends State<PremiosView> {
                 fontSize: 14,
                 fontWeight:
                     selected ? FontWeight.w700 : FontWeight.normal,
-                color: selected ? _purple : const Color(0xFF6B7280))),
+                color: selected ? _purple : Gris.c500)),
       ),
     );
   }
@@ -343,7 +343,7 @@ class _PremiosViewState extends State<PremiosView> {
                       Text(_ctrl.currentStore.name,
                           style: const TextStyle(fontSize: 13,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF111827)),
+                              color: Gris.c900),
                           maxLines: 1, overflow: TextOverflow.ellipsis),
                       Text(
                         _ctrl.currentStore.subtitle.isNotEmpty
@@ -379,7 +379,7 @@ class _PremiosViewState extends State<PremiosView> {
               return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Text('Admin LetDem',
                     style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700,
-                        color: Color(0xFF111827))),
+                        color: Gris.c900)),
                 Text(_ctrl.currentStore.subtitle.isNotEmpty
                     ? _ctrl.currentStore.subtitle : 'Gestión de Tienda',
                     style: const TextStyle(fontSize: 10, color: Gris.c500)),
@@ -483,7 +483,7 @@ class _PremiosViewState extends State<PremiosView> {
                   style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF111827))),
+                      color: Gris.c900)),
               SizedBox(height: 2),
               Text(
                   'Administra el catálogo de recompensas y puntos de tu tienda.',
@@ -510,12 +510,12 @@ class _PremiosViewState extends State<PremiosView> {
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: const BorderSide(
-                      color: Color(0xFFE5E7EB)),
+                      color: Gris.c200),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide: const BorderSide(
-                      color: Color(0xFFE5E7EB)),
+                      color: Gris.c200),
                 ),
               ),
               onSubmitted: (_) => _ctrl.loadInventoryPage(
@@ -536,7 +536,7 @@ class _PremiosViewState extends State<PremiosView> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFE5E7EB)),
+          border: Border.all(color: Gris.c200),
         ),
         child: Column(
           children: [
@@ -575,14 +575,14 @@ class _PremiosViewState extends State<PremiosView> {
     const style = TextStyle(
         fontSize: 11,
         fontWeight: FontWeight.w700,
-        color: Color(0xFF9CA3AF),
+        color: Gris.c400,
         letterSpacing: 0.5);
     return Container(
       padding: const EdgeInsets.symmetric(
           horizontal: 20, vertical: 14),
       decoration: const BoxDecoration(
         border: Border(
-            bottom: BorderSide(color: Color(0xFFF3F4F6))),
+            bottom: BorderSide(color: Gris.c100)),
       ),
       child: const Row(
         children: [
@@ -619,7 +619,7 @@ class _PremiosViewState extends State<PremiosView> {
           horizontal: 20, vertical: 16),
       decoration: const BoxDecoration(
         border: Border(
-            bottom: BorderSide(color: Color(0xFFF9FAFB))),
+            bottom: BorderSide(color: Gris.c50)),
       ),
       child: Row(
         children: [
@@ -645,7 +645,7 @@ class _PremiosViewState extends State<PremiosView> {
                 style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF111827)),
+                    color: Gris.c900),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis),
           ),
@@ -678,7 +678,7 @@ class _PremiosViewState extends State<PremiosView> {
                 style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF374151))),
+                    color: Gris.c700)),
           ),
           // Cost pts
           SizedBox(
@@ -690,7 +690,7 @@ class _PremiosViewState extends State<PremiosView> {
                   width: 16,
                   height: 16,
                   decoration: const BoxDecoration(
-        color: Color(0xFFF59E0B),
+        color: Estado.aviso,
                       shape: BoxShape.circle),
                   child: const Icon(Icons.star,
                       size: 9, color: Colors.white),
@@ -701,7 +701,7 @@ class _PremiosViewState extends State<PremiosView> {
                   style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFFF59E0B),
+                      color: Estado.aviso,
                       height: 1.2),
                 ),
               ],
@@ -733,7 +733,7 @@ class _PremiosViewState extends State<PremiosView> {
               children: [
                 IconButton(
                   icon: const Icon(Icons.edit_outlined,
-                      size: 18, color: Color(0xFF6B7280)),
+                      size: 18, color: Gris.c500),
                   onPressed: () => _openEditPanel(p),
                   tooltip: 'Editar',
                   padding: EdgeInsets.zero,
@@ -759,7 +759,7 @@ class _PremiosViewState extends State<PremiosView> {
                 const SizedBox(width: 8),
                 IconButton(
                   icon: const Icon(Icons.delete_outline,
-                      size: 18, color: Color(0xFFEF4444)),
+                      size: 18, color: Estado.error),
                   onPressed: () =>
                       _confirmDelete(context, p),
                   tooltip: 'Eliminar',
@@ -797,7 +797,7 @@ class _PremiosViewState extends State<PremiosView> {
             horizontal: 20, vertical: 14),
         decoration: const BoxDecoration(
           border: Border(
-              top: BorderSide(color: Color(0xFFF3F4F6))),
+              top: BorderSide(color: Gris.c100)),
         ),
         child: Row(
           children: [
@@ -837,13 +837,13 @@ class _PremiosViewState extends State<PremiosView> {
         width: 32,
         height: 32,
         decoration: BoxDecoration(
-          border: Border.all(color: const Color(0xFFE5E7EB)),
+          border: Border.all(color: Gris.c200),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Icon(icon,
             size: 16,
             color: enabled
-                ? const Color(0xFF374151)
+                ? Gris.c700
                 : Gris.c300),
       ),
     );
@@ -863,8 +863,8 @@ class _PremiosViewState extends State<PremiosView> {
                 horizontal: 20, vertical: 18),
             decoration: const BoxDecoration(
               border: Border(
-                  bottom: BorderSide(color: Color(0xFFEEEEEE)),
-                  left: BorderSide(color: Color(0xFFEEEEEE))),
+                  bottom: BorderSide(color: Gris.c200),
+                  left: BorderSide(color: Gris.c200)),
             ),
             child: Row(
               children: [
@@ -875,13 +875,13 @@ class _PremiosViewState extends State<PremiosView> {
                   style: const TextStyle(
                       fontSize: 17,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF111827)),
+                      color: Gris.c900),
                 ),
                 const Spacer(),
                 GestureDetector(
                   onTap: _closePanel,
                   child: const Icon(Icons.close,
-                      size: 20, color: Color(0xFF6B7280)),
+                      size: 20, color: Gris.c500),
                 ),
               ],
             ),
@@ -891,7 +891,7 @@ class _PremiosViewState extends State<PremiosView> {
             child: Container(
               decoration: const BoxDecoration(
                 border: Border(
-                    left: BorderSide(color: Color(0xFFEEEEEE))),
+                    left: BorderSide(color: Gris.c200)),
               ),
               child: SingleChildScrollView(
                 padding: const EdgeInsets.all(20),
@@ -975,8 +975,8 @@ class _PremiosViewState extends State<PremiosView> {
             decoration: const BoxDecoration(
         color: Colors.white,
               border: Border(
-                top: BorderSide(color: Color(0xFFEEEEEE)),
-                left: BorderSide(color: Color(0xFFEEEEEE)),
+                top: BorderSide(color: Gris.c200),
+                left: BorderSide(color: Gris.c200),
               ),
             ),
             child: Row(
@@ -988,7 +988,7 @@ class _PremiosViewState extends State<PremiosView> {
                       padding: const EdgeInsets.symmetric(
                           vertical: 14),
                       side: const BorderSide(
-                          color: Color(0xFFE5E7EB)),
+                          color: Gris.c200),
                       shape: RoundedRectangleBorder(
                           borderRadius:
                               BorderRadius.circular(12)),
@@ -997,7 +997,7 @@ class _PremiosViewState extends State<PremiosView> {
                         style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF374151))),
+                            color: Gris.c700)),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -1150,7 +1150,7 @@ class _PremiosViewState extends State<PremiosView> {
             style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF374151))),
+                color: Gris.c700)),
         const Text('Formatos: PNG, JPG, Max 5MB',
             style: TextStyle(fontSize: 11, color: Gris.c500)),
       ],
@@ -1179,7 +1179,7 @@ class _PremiosViewState extends State<PremiosView> {
               const Spacer(),
               const Text('Compatible',
                   style: TextStyle(
-                      fontSize: 12, color: Color(0xFF374151))),
+                      fontSize: 12, color: Gris.c700)),
               const SizedBox(width: 8),
               Switch(
                 value: _isCanjeable,
@@ -1266,7 +1266,7 @@ class _PremiosViewState extends State<PremiosView> {
                 style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF374151))),
+                    color: Gris.c700)),
           ],
         ),
         const SizedBox(height: 10),
@@ -1277,7 +1277,7 @@ class _PremiosViewState extends State<PremiosView> {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: const Color(0xFFE5E7EB)),
+            border: Border.all(color: Gris.c200),
           ),
           child: Row(
             children: [
@@ -1287,12 +1287,12 @@ class _PremiosViewState extends State<PremiosView> {
                 child: const Text('€',
                     style: TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF6B7280))),
+                        color: Gris.c500)),
               ),
               Container(
                   width: 1,
                   height: 24,
-                  color: const Color(0xFFE5E7EB)),
+                  color: Gris.c200),
               Expanded(
                 child: TextField(
                   controller: _priceCtrl,
@@ -1321,7 +1321,7 @@ class _PremiosViewState extends State<PremiosView> {
         style: const TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w500,
-            color: Color(0xFF374151)));
+            color: Gris.c700));
   }
 
   Widget _panelTextField(
@@ -1338,7 +1338,7 @@ class _PremiosViewState extends State<PremiosView> {
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: const TextStyle(
-            fontSize: 13, color: Color(0xFFD1D5DB)),
+            fontSize: 13, color: Gris.c300),
         filled: true,
         fillColor: Colors.white,
         contentPadding: const EdgeInsets.symmetric(
@@ -1346,12 +1346,12 @@ class _PremiosViewState extends State<PremiosView> {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide:
-              const BorderSide(color: Color(0xFFE5E7EB)),
+              const BorderSide(color: Gris.c200),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
           borderSide:
-              const BorderSide(color: Color(0xFFE5E7EB)),
+              const BorderSide(color: Gris.c200),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(10),
@@ -1374,7 +1374,7 @@ class _PremiosViewState extends State<PremiosView> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: Gris.c200),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
@@ -1383,7 +1383,7 @@ class _PremiosViewState extends State<PremiosView> {
           isExpanded: true,
           hint: Text(hint,
               style: const TextStyle(
-                  fontSize: 13, color: Color(0xFFD1D5DB))),
+                  fontSize: 13, color: Gris.c300)),
           items: items
               .map((e) => DropdownMenuItem(
                     value: e,
@@ -1395,7 +1395,7 @@ class _PremiosViewState extends State<PremiosView> {
           icon: const Icon(Icons.keyboard_arrow_down,
               size: 18, color: Gris.c500),
           style: const TextStyle(
-              fontSize: 13, color: Color(0xFF374151)),
+              fontSize: 13, color: Gris.c700),
         ),
       ),
     );
@@ -1481,11 +1481,11 @@ class _PremiosViewState extends State<PremiosView> {
   Color _statusColor(String status) {
     switch (status) {
       case 'Activo':
-        return const Color(0xFF166534);
+        return Estado.exito;
       case 'Pausado':
-        return const Color(0xFF374151);
+        return Gris.c700;
       case 'Sin Stock':
-        return const Color(0xFF991B1B);
+        return Estado.error;
       default:
         return Gris.c500;
     }
@@ -1494,11 +1494,11 @@ class _PremiosViewState extends State<PremiosView> {
   Color _statusBg(String status) {
     switch (status) {
       case 'Activo':
-        return const Color(0xFFDCFCE7);
+        return Estado.exitoSuave;
       case 'Pausado':
-        return const Color(0xFFF3F4F6);
+        return Gris.c100;
       case 'Sin Stock':
-        return const Color(0xFFFEE2E2);
+        return Estado.errorSuave;
       default:
         return Gris.c100;
     }
@@ -1519,9 +1519,9 @@ class _PremiosViewState extends State<PremiosView> {
     } catch (_) {}
     // Fallback semántico
     final lower = categoryTitle.toLowerCase();
-    if (lower.contains('deporte') || lower.contains('sport'))  return const Color(0xFF059669);
-    if (lower.contains('tecn') || lower.contains('electr'))    return const Color(0xFF2563EB);
-    if (lower.contains('audio') || lower.contains('music'))    return const Color(0xFF7C3AED);
+    if (lower.contains('deporte') || lower.contains('sport'))  return Estado.exito;
+    if (lower.contains('tecn') || lower.contains('electr'))    return Estado.info;
+    if (lower.contains('audio') || lower.contains('music'))    return Violeta.c600;
     if (lower.contains('moda') || lower.contains('ropa'))      return const Color(0xFF9333EA);
     return _purple;
   }
@@ -1539,7 +1539,7 @@ class _PremiosViewState extends State<PremiosView> {
               const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Ventas de la Tienda',
                     style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800,
-                        color: Color(0xFF111827))),
+                        color: Gris.c900)),
                 SizedBox(height: 2),
                 Text('Órdenes de compra registradas en tu tienda.',
                     style: TextStyle(fontSize: 13, color: Gris.c500)),
@@ -1580,7 +1580,7 @@ class _PremiosViewState extends State<PremiosView> {
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white, borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE5E7EB))),
+                border: Border.all(color: Gris.c200)),
               child: Column(children: [
                 _ventasTableHeader(),
                 Expanded(child: Obx(() {
@@ -1621,7 +1621,7 @@ class _PremiosViewState extends State<PremiosView> {
           decoration: BoxDecoration(
             color: active ? _purple : Colors.white,
             borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: active ? _purple : const Color(0xFFE5E7EB))),
+            border: Border.all(color: active ? _purple : Gris.c200)),
           child: Text(label,
               style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600,
                   color: active ? Colors.white : Gris.c700)),
@@ -1635,7 +1635,7 @@ class _PremiosViewState extends State<PremiosView> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         color: Colors.white, borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE5E7EB))),
+        border: Border.all(color: Gris.c200)),
       child: Row(children: [
         Icon(icon, size: 18, color: _purple),
         const SizedBox(width: 8),
@@ -1649,10 +1649,10 @@ class _PremiosViewState extends State<PremiosView> {
 
   Widget _ventasTableHeader() {
     const style = TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
-        color: Color(0xFF9CA3AF), letterSpacing: 0.5);
+        color: Gris.c400, letterSpacing: 0.5);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      color: const Color(0xFFF9FAFB),
+      color: Gris.c50,
       child: const Row(children: [
         SizedBox(width: 120, child: Text('ORDEN ID', style: style)),
         Expanded(flex: 2, child: Text('CLIENTE', style: style)),
@@ -1686,16 +1686,16 @@ class _PremiosViewState extends State<PremiosView> {
     String statusLabel;
     switch (status.toUpperCase()) {
       case 'PAID':
-        statusBg = const Color(0xFFD1FAE5); statusFg = const Color(0xFF059669);
+        statusBg = Estado.exitoSuave; statusFg = Estado.exito;
         statusLabel = 'Pagado'; break;
       case 'PENDING':
-        statusBg = const Color(0xFFFFF7ED); statusFg = const Color(0xFFD97706);
+        statusBg = Estado.avisoSuave; statusFg = Estado.aviso;
         statusLabel = 'Pendiente'; break;
       case 'CANCELLED':
-        statusBg = const Color(0xFFFEE2E2); statusFg = const Color(0xFFDC2626);
+        statusBg = Estado.errorSuave; statusFg = Estado.error;
         statusLabel = 'Cancelado'; break;
       default:
-        statusBg = const Color(0xFFF3F4F6); statusFg = Gris.c500;
+        statusBg = Gris.c100; statusFg = Gris.c500;
         statusLabel = status;
     }
 
@@ -1710,13 +1710,13 @@ class _PremiosViewState extends State<PremiosView> {
               style: const TextStyle(fontSize: 13),
               overflow: TextOverflow.ellipsis)),
           Expanded(flex: 2, child: Text(firstItem,
-              style: const TextStyle(fontSize: 13, color: Color(0xFF374151)),
+              style: const TextStyle(fontSize: 13, color: Gris.c700),
               overflow: TextOverflow.ellipsis)),
           SizedBox(width: 90, child: Text(
               '${total.toStringAsFixed(2)} €',
               style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600))),
           SizedBox(width: 90, child: Text('$ptsUsed pts',
-              style: const TextStyle(fontSize: 12, color: Color(0xFFF59E0B),
+              style: const TextStyle(fontSize: 12, color: Estado.aviso,
                   fontWeight: FontWeight.w600))),
           SizedBox(width: 100, child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -1744,7 +1744,7 @@ class _PremiosViewState extends State<PremiosView> {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         decoration: const BoxDecoration(
         color: Colors.white,
-            border: Border(top: BorderSide(color: Color(0xFFF3F4F6)))),
+            border: Border(top: BorderSide(color: Gris.c100))),
         child: Row(children: [
           Text('Página $page de $lastPage',
               style: const TextStyle(fontSize: 12, color: Gris.c500)),
@@ -1781,7 +1781,7 @@ class _PremiosViewState extends State<PremiosView> {
             const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('Personal de la Tienda',
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800,
-                      color: Color(0xFF111827))),
+                      color: Gris.c900)),
               SizedBox(height: 2),
               Text('Usuarios con acceso al panel de administración.',
                   style: TextStyle(fontSize: 13, color: Gris.c500)),
@@ -1809,7 +1809,7 @@ class _PremiosViewState extends State<PremiosView> {
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white, borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE5E7EB))),
+                border: Border.all(color: Gris.c200)),
               child: Column(children: [
                 _usuariosTableHeader(),
                 Expanded(child: Obx(() {
@@ -1838,10 +1838,10 @@ class _PremiosViewState extends State<PremiosView> {
 
   Widget _usuariosTableHeader() {
     const style = TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
-        color: Color(0xFF9CA3AF), letterSpacing: 0.5);
+        color: Gris.c400, letterSpacing: 0.5);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-      color: const Color(0xFFF9FAFB),
+      color: Gris.c50,
       child: const Row(children: [
         Expanded(flex: 3, child: Text('USUARIO', style: style)),
         Expanded(flex: 2, child: Text('ROL', style: style)),

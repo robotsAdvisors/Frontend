@@ -68,7 +68,7 @@ class AntifraudeSettings extends GetView<AntifraudeController> {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: const BorderSide(color: Color(0xFFEEEEEE)),
+        side: const BorderSide(color: Gris.c200),
       ),
       child: ListTile(
         onTap: () => _editDialog(context, rule),

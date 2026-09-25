@@ -56,11 +56,11 @@ class CustomerSearchView extends GetView<CustomerSearchController> {
                         fillColor: Colors.white,
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                          borderSide: const BorderSide(color: Gris.c200),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(12),
-                          borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                          borderSide: const BorderSide(color: Gris.c200),
                         ),
                       ),
                     ),
@@ -112,11 +112,11 @@ class CustomerSearchView extends GetView<CustomerSearchController> {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
-            side: const BorderSide(color: Color(0xFFE5E7EB)),
+            side: const BorderSide(color: Gris.c200),
           ),
           child: ListTile(
             leading: CircleAvatar(
-              backgroundColor: const Color(0xFFEDE9FE),
+              backgroundColor: Violeta.c100,
               child: Text(
                 (c.email.isNotEmpty ? c.email[0] : '?').toUpperCase(),
                 style: const TextStyle(

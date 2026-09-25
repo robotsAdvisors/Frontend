@@ -428,7 +428,7 @@ class HomeView extends GetView<HomeController> {
                       padding: EdgeInsets.symmetric(
                           horizontal: 12.w, vertical: 6.h),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF59E0B),
+                        color: Estado.aviso,
                         borderRadius: BorderRadius.circular(8.r),
                       ),
                       child: Text(
@@ -452,7 +452,7 @@ class HomeView extends GetView<HomeController> {
                 padding:
                     EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF7C3AED),
+                  color: Violeta.c600,
                   borderRadius: BorderRadius.circular(50.r),
                 ),
                 child: Text(
@@ -489,7 +489,7 @@ class HomeView extends GetView<HomeController> {
             Container(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xFF1E1B4B), Color(0xFF4C1D95)],
+                  colors: [Gris.c900, Color(0xFF4C1D95)],
                 ),
               ),
             ),
@@ -680,13 +680,13 @@ class HomeView extends GetView<HomeController> {
                           padding: EdgeInsets.symmetric(
                               horizontal: 5.w, vertical: 2.h),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF7C3AED).withValues(alpha: 0.1),
+                            color: Violeta.c600.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(4.r),
                           ),
                           child: Text(
                             'TIENDA OFICIAL',
                             style: TextStyle(
-                              color: const Color(0xFF7C3AED),
+                              color: Violeta.c600,
                               fontSize: 7.sp,
                               fontWeight: FontWeight.w700,
                             ),

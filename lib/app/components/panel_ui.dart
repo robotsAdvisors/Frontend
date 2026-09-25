@@ -138,7 +138,8 @@ class TarjetaPanel extends StatelessWidget {
         children: [
           if (titulo != null) ...[
             Padding(
-              padding: EdgeInsets.fromLTRB(Hueco.md, Hueco.md, Hueco.md, Hueco.sm),
+              padding:
+                  EdgeInsets.fromLTRB(Hueco.md, Hueco.md, Hueco.md, Hueco.sm),
               child: Row(
                 children: [
                   Expanded(
@@ -220,23 +221,35 @@ class EtiquetaEstado extends StatelessWidget {
       case TonoEstado.exito:
         return claro
             ? (Estado.exito, Estado.exitoSuave, Estado.exitoBorde)
-            : (Estado.exitoOscuro, Estado.exitoSuaveOscuro, Estado.exitoOscuro
-                .withValues(alpha: 0.3));
+            : (
+                Estado.exitoOscuro,
+                Estado.exitoSuaveOscuro,
+                Estado.exitoOscuro.withValues(alpha: 0.3)
+              );
       case TonoEstado.aviso:
         return claro
             ? (Estado.aviso, Estado.avisoSuave, Estado.avisoBorde)
-            : (Estado.avisoOscuro, Estado.avisoSuaveOscuro, Estado.avisoOscuro
-                .withValues(alpha: 0.3));
+            : (
+                Estado.avisoOscuro,
+                Estado.avisoSuaveOscuro,
+                Estado.avisoOscuro.withValues(alpha: 0.3)
+              );
       case TonoEstado.error:
         return claro
             ? (Estado.error, Estado.errorSuave, Estado.errorBorde)
-            : (Estado.errorOscuro, Estado.errorSuaveOscuro, Estado.errorOscuro
-                .withValues(alpha: 0.3));
+            : (
+                Estado.errorOscuro,
+                Estado.errorSuaveOscuro,
+                Estado.errorOscuro.withValues(alpha: 0.3)
+              );
       case TonoEstado.info:
         return claro
             ? (Estado.info, Estado.infoSuave, Estado.infoBorde)
-            : (Estado.infoOscuro, Estado.infoSuaveOscuro, Estado.infoOscuro
-                .withValues(alpha: 0.3));
+            : (
+                Estado.infoOscuro,
+                Estado.infoSuaveOscuro,
+                Estado.infoOscuro.withValues(alpha: 0.3)
+              );
       case TonoEstado.neutro:
         return claro
             ? (Gris.c600, Gris.c100, Gris.c200)
@@ -352,53 +365,59 @@ class VacioPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
 
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: Hueco.xxl, horizontal: Hueco.lg),
-      // Con un ancho maximo. El mensaje de un fallo puede ser largo, y sin
-      // techo se estira de lado a lado hasta meterse por debajo de la barra
-      // lateral: una linea de 1.300 px no se lee.
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            padding: EdgeInsets.all(Hueco.md),
-            decoration: BoxDecoration(
-              color: tema.colorScheme.surfaceContainer,
-              shape: BoxShape.circle,
+    // Se centra el solo. Antes dependia de como lo colocara el padre, y en una
+    // tarjeta cuyo `Column` alinea a la izquierda salia pegado al borde, con
+    // el resto de la tarjeta vacio al lado.
+    return Center(
+      child: Padding(
+        padding:
+            EdgeInsets.symmetric(vertical: Hueco.xxl, horizontal: Hueco.lg),
+        // Con un ancho maximo. El mensaje de un fallo puede ser largo, y sin
+        // techo se estira de lado a lado hasta meterse por debajo de la barra
+        // lateral: una linea de 1.300 px no se lee.
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              padding: EdgeInsets.all(Hueco.md),
+              decoration: BoxDecoration(
+                color: tema.colorScheme.surfaceContainer,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                icono,
+                size: 28.sp,
+                color: tema.textTheme.bodySmall?.color,
+              ),
             ),
-            child: Icon(
-              icono,
-              size: 28.sp,
-              color: tema.textTheme.bodySmall?.color,
-            ),
-          ),
-          SizedBox(height: Hueco.md),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
-            child: Text(
-              mensaje,
-              style: tema.textTheme.headlineSmall,
-              textAlign: TextAlign.center,
-            ),
-          ),
-          if (detalle != null) ...[
-            SizedBox(height: Hueco.xxs),
+            SizedBox(height: Hueco.md),
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
               child: Text(
-                detalle!,
-                style: tema.textTheme.bodySmall,
+                mensaje,
+                style: tema.textTheme.headlineSmall,
                 textAlign: TextAlign.center,
-                maxLines: 4,
-                overflow: TextOverflow.ellipsis,
               ),
             ),
+            if (detalle != null) ...[
+              SizedBox(height: Hueco.xxs),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 420),
+                child: Text(
+                  detalle!,
+                  style: tema.textTheme.bodySmall,
+                  textAlign: TextAlign.center,
+                  maxLines: 4,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ],
+            if (accion != null) ...[
+              SizedBox(height: Hueco.md),
+              accion!,
+            ],
           ],
-          if (accion != null) ...[
-            SizedBox(height: Hueco.md),
-            accion!,
-          ],
-        ],
+        ),
       ),
     );
   }

@@ -94,7 +94,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
         Expanded(child: _statCard(
           icon: Icons.check_circle_outline,
           color: _blue,
-          iconBg: const Color(0xFFEFF6FF),
+          iconBg: Estado.infoSuave,
           label: 'Completadas',
           value: '${stats?.completed ?? 0}',
         )),
@@ -102,7 +102,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
         Expanded(child: _statCard(
           icon: Icons.trending_up_outlined,
           color: _green,
-          iconBg: const Color(0xFFECFDF5),
+          iconBg: Estado.exitoSuave,
           label: 'Éxito',
           value: '${pct.toStringAsFixed(0)}%',
         )),
@@ -163,7 +163,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: const BoxDecoration(
-            color: Color(0xFFFAFAFB),
+            color: Gris.c50,
             borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
           ),
           child: const Row(children: [
@@ -208,7 +208,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
     final (faseLabel, faseColor, faseBg) = _faseBadge(d.fase);
     final (actionLabel, actionColor)     = _actionConfig(d.fase, d.status);
     return Container(
-      color: even ? Colors.white : const Color(0xFFFAFAFB),
+      color: even ? Colors.white : Gris.c50,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(children: [
         Expanded(
@@ -393,15 +393,15 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
   (String, Color, Color) _faseBadge(String fase) {
     return switch (fase.toLowerCase()) {
       'backoffice'     => ('Backoffice', _purple, _purpleLight),
-      'stripe'         => ('Stripe',     _blue,   const Color(0xFFEFF6FF)),
-      'needs_response' => ('Pendiente',  _amber,  const Color(0xFFFFFBEB)),
-      'under_review'   => ('En revisión', _blue,  const Color(0xFFEFF6FF)),
-      'won'            => ('Ganada',     _green,  const Color(0xFFECFDF5)),
-      'lost'           => ('Perdida',    _red,    const Color(0xFFFEF2F2)),
+      'stripe'         => ('Stripe',     _blue,   Estado.infoSuave),
+      'needs_response' => ('Pendiente',  _amber,  Estado.avisoSuave),
+      'under_review'   => ('En revisión', _blue,  Estado.infoSuave),
+      'won'            => ('Ganada',     _green,  Estado.exitoSuave),
+      'lost'           => ('Perdida',    _red,    Estado.errorSuave),
       'completed' || 'charge_refunded'
-                       => ('Completada', _green,  const Color(0xFFECFDF5)),
+                       => ('Completada', _green,  Estado.exitoSuave),
       _                => (fase.isEmpty ? '—' : fase, Gris.c500,
-                           const Color(0xFFF5F5F5)),
+                           Gris.c100),
     };
   }
 

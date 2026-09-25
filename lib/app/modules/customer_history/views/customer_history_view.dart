@@ -11,8 +11,8 @@ import '../../../../config/theme/app_tokens.dart';
 class CustomerHistoryView extends GetView<CustomerHistoryController> {
   const CustomerHistoryView({Key? key}) : super(key: key);
 
-  static const _purple = Color(0xFF7C3AED);
-  static const _purpleLight = Color(0xFFEDE9FE);
+  static const _purple = Violeta.c600;
+  static const _purpleLight = Violeta.c100;
   static const _bgTop = Color(0xFFF5F0FF);
   static const _bgBottom = Color(0xFFEADDFF);
   static const _darkQr1 = Color(0xFF1A1A2E);

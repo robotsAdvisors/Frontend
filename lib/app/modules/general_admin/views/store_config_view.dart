@@ -182,21 +182,21 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
           GestureDetector(
             onTap: () => Get.back(),
             child: const Icon(Icons.arrow_back_ios_new,
-                size: 16, color: Color(0xFF6B7280)),
+                size: 16, color: Gris.c500),
           ),
           const SizedBox(width: 8),
           const Text('Tiendas',
-              style: TextStyle(fontSize: 13, color: Color(0xFF6B7280))),
+              style: TextStyle(fontSize: 13, color: Gris.c500)),
           const SizedBox(width: 4),
           const Icon(Icons.chevron_right,
-              size: 16, color: Color(0xFF6B7280)),
+              size: 16, color: Gris.c500),
           const SizedBox(width: 4),
           Obx(() {
             final name =
                 widget.controller.selectedStore.value?.name ?? 'Nueva Tienda';
             return Text(name,
                 style: const TextStyle(
-                    fontSize: 13, color: Color(0xFF1E1B4B),
+                    fontSize: 13, color: Gris.c900,
                     fontWeight: FontWeight.w600));
           }),
           const Spacer(),
@@ -204,8 +204,8 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
           const SizedBox(width: 16),
           const CircleAvatar(
             radius: 16,
-            backgroundColor: Color(0xFFEDE9FE),
-            child: Icon(Icons.person, size: 16, color: Color(0xFF7C3AED)),
+            backgroundColor: Violeta.c100,
+            child: Icon(Icons.person, size: 16, color: Violeta.c600),
           ),
         ],
       ),
@@ -217,15 +217,15 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
       width: 220,
       height: 36,
       decoration: BoxDecoration(
-        color: const Color(0xFFF3F4F6),
+        color: Gris.c100,
         borderRadius: BorderRadius.circular(8),
       ),
       child: const TextField(
         decoration: InputDecoration(
           border: InputBorder.none,
-          prefixIcon: Icon(Icons.search, size: 16, color: Color(0xFF9CA3AF)),
+          prefixIcon: Icon(Icons.search, size: 16, color: Gris.c400),
           hintText: 'Buscar...',
-          hintStyle: TextStyle(fontSize: 13, color: Color(0xFF9CA3AF)),
+          hintStyle: TextStyle(fontSize: 13, color: Gris.c400),
           contentPadding: EdgeInsets.symmetric(vertical: 10),
         ),
       ),
@@ -239,7 +239,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
         style: const TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF1E1B4B)));
+            color: Gris.c900));
   }
 
   // ─── SECTION 1: STORE INFO ───────────────────────────────────────────────────
@@ -287,7 +287,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
           height: 140,
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: const Color(0xFFF3F4F6),
+            color: Gris.c100,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Stack(
@@ -366,9 +366,9 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
           width: 80,
           height: 80,
           decoration: BoxDecoration(
-            color: const Color(0xFFF3F4F6),
+            color: Gris.c100,
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: const Color(0xFFE5E7EB)),
+            border: Border.all(color: Gris.c200),
             image: logoUrl.isNotEmpty
                 ? DecorationImage(
                     image: NetworkImage(logoUrl),
@@ -413,18 +413,18 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
               style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF374151))),
+                  color: Gris.c700)),
           const SizedBox(height: 6),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(
-              border: Border.all(color: const Color(0xFFE5E7EB)),
+              border: Border.all(color: Gris.c200),
               borderRadius: BorderRadius.circular(10),
               color: Colors.white,
             ),
             child: allCategories.isEmpty
                 ? const Text('Sin categorías disponibles',
-                    style: TextStyle(fontSize: 13, color: Color(0xFF9CA3AF)))
+                    style: TextStyle(fontSize: 13, color: Gris.c400))
                 : Wrap(
                     spacing: 8,
                     runSpacing: 8,
@@ -445,12 +445,12 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                           decoration: BoxDecoration(
                             color: selected
                                 ? _purpleLight
-                                : const Color(0xFFF9FAFB),
+                                : Gris.c50,
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
                               color: selected
                                   ? _purple
-                                  : const Color(0xFFE5E7EB),
+                                  : Gris.c200,
                             ),
                           ),
                           child: Text(
@@ -461,7 +461,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                               fontSize: 12,
                               color: selected
                                   ? _purple
-                                  : const Color(0xFF374151),
+                                  : Gris.c700,
                               fontWeight: selected
                                   ? FontWeight.w600
                                   : FontWeight.normal,
@@ -485,7 +485,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
             style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF374151))),
+                color: Gris.c700)),
         const SizedBox(height: 6),
         Row(
           children: [
@@ -513,9 +513,9 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
         return Container(
           height: 100,
           decoration: BoxDecoration(
-            color: const Color(0xFFF3F4F6),
+            color: Gris.c100,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: const Color(0xFFE5E7EB)),
+            border: Border.all(color: Gris.c200),
           ),
           child: Center(
             child: Text('Introduce coordenadas para ver el mapa',
@@ -537,13 +537,13 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
           errorBuilder: (_, __, ___) => Container(
             height: 100,
             decoration: BoxDecoration(
-              color: const Color(0xFFF3F4F6),
+              color: Gris.c100,
               borderRadius: BorderRadius.circular(10),
             ),
             child: Center(
               child: Text('$lat, $lng',
                   style: const TextStyle(
-                      fontSize: 13, color: Color(0xFF6B7280))),
+                      fontSize: 13, color: Gris.c500)),
             ),
           ),
         ),
@@ -575,7 +575,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
               const Text('Equipo de la Tienda',
                   style: TextStyle(
                       fontSize: 14, fontWeight: FontWeight.w600,
-                      color: Color(0xFF374151))),
+                      color: Gris.c700)),
               ElevatedButton.icon(
                 onPressed: () => _showInviteDialog(),
                 icon: const Icon(Icons.person_add_outlined, size: 16),
@@ -627,7 +627,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
   TableRow _tableHeader() {
     return TableRow(
       decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: Color(0xFFF3F4F6)))),
+          border: Border(bottom: BorderSide(color: Gris.c100))),
       children: ['Usuario', 'Rol', 'Estado', 'Acciones']
           .map((h) => Padding(
                 padding: const EdgeInsets.only(bottom: 10),
@@ -635,7 +635,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                     style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF9CA3AF))),
+                        color: Gris.c400)),
               ))
           .toList(),
     );
@@ -672,11 +672,11 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                         style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w500,
-                            color: Color(0xFF1E1B4B)),
+                            color: Gris.c900),
                         overflow: TextOverflow.ellipsis),
                     Text(user.email,
                         style: const TextStyle(
-                            fontSize: 11, color: Color(0xFF9CA3AF)),
+                            fontSize: 11, color: Gris.c400),
                         overflow: TextOverflow.ellipsis),
                   ],
                 ),
@@ -699,7 +699,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: user.isActive
-                      ? const Color(0xFF10B981)
+                      ? Estado.exito
                       : Gris.c400,
                 ),
               ),
@@ -709,7 +709,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                 style: TextStyle(
                     fontSize: 12,
                     color: user.isActive
-                        ? const Color(0xFF10B981)
+                        ? Estado.exito
                         : Gris.c500),
               ),
             ],
@@ -721,7 +721,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
           child: user.canBeRemoved
               ? PopupMenuButton<String>(
                   icon: const Icon(Icons.more_vert,
-                      size: 18, color: Color(0xFF6B7280)),
+                      size: 18, color: Gris.c500),
                   onSelected: (val) => _handleUserAction(val, user),
                   itemBuilder: (_) => [
                     const PopupMenuItem(
@@ -746,8 +746,8 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
     Color bg, fg;
     switch (role.toUpperCase()) {
       case 'OWNER':
-        bg = const Color(0xFFFEF3C7);
-        fg = const Color(0xFFD97706);
+        bg = Estado.avisoSuave;
+        fg = Estado.aviso;
         break;
       case 'ADMIN':
       case 'STORE_ADMIN':
@@ -756,7 +756,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
         break;
       default:
         bg = const Color(0xFFE0F2FE);
-        fg = const Color(0xFF0369A1);
+        fg = Estado.info;
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -789,14 +789,14 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
           const Text('Seguridad',
               style: TextStyle(
                   fontSize: 14, fontWeight: FontWeight.w700,
-                  color: Color(0xFF1E1B4B))),
+                  color: Gris.c900)),
           const SizedBox(height: 20),
           // PIN
           const Text('PIN de la Tienda',
               style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF374151))),
+                  color: Gris.c700)),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -806,9 +806,9 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                   padding: const EdgeInsets.symmetric(
                       horizontal: 16, vertical: 10),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF9FAFB),
+                    color: Gris.c50,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: const Color(0xFFE5E7EB)),
+                    border: Border.all(color: Gris.c200),
                   ),
                   child: Text(
                     pin.isNotEmpty ? pin : '••••',
@@ -816,7 +816,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                         fontSize: 18,
                         letterSpacing: 4,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF374151)),
+                        color: Gris.c700),
                   ),
                 );
               }),
@@ -850,11 +850,11 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                       style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF374151))),
+                          color: Gris.c700)),
                   SizedBox(height: 4),
                   Text('Verificación en dos pasos para accesos',
                       style: TextStyle(
-                          fontSize: 11, color: Color(0xFF9CA3AF))),
+                          fontSize: 11, color: Gris.c400)),
                 ],
               ),
               Switch(
@@ -896,7 +896,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
           const Text('Datos Fiscales',
               style: TextStyle(
                   fontSize: 14, fontWeight: FontWeight.w700,
-                  color: Color(0xFF1E1B4B))),
+                  color: Gris.c900)),
           const SizedBox(height: 20),
           _field('CIF / NIF', _cifCtrl, hint: 'Ej. B87654321'),
           const SizedBox(height: 16),
@@ -921,7 +921,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
               const Flexible(
                 child: Text(
                   'Usar la misma dirección que la tienda física',
-                  style: TextStyle(fontSize: 13, color: Color(0xFF374151)),
+                  style: TextStyle(fontSize: 13, color: Gris.c700),
                 ),
               ),
             ],
@@ -940,8 +940,8 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
         OutlinedButton(
           onPressed: () => Get.back(),
           style: OutlinedButton.styleFrom(
-            side: const BorderSide(color: Color(0xFFE5E7EB)),
-            foregroundColor: const Color(0xFF374151),
+            side: const BorderSide(color: Gris.c200),
+            foregroundColor: Gris.c700,
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12)),
@@ -957,7 +957,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
             style: ElevatedButton.styleFrom(
               backgroundColor: _purple,
               foregroundColor: Colors.white,
-              disabledBackgroundColor: const Color(0xFFDDD6FE),
+              disabledBackgroundColor: Violeta.c200,
               padding: const EdgeInsets.symmetric(
                   horizontal: 24, vertical: 12),
               shape: RoundedRectangleBorder(
@@ -989,7 +989,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
             style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF374151))),
+                color: Gris.c700)),
         const SizedBox(height: 6),
         _fieldRaw(ctrl, hint: hint, enabled: enabled),
       ],
@@ -1001,26 +1001,26 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
     return TextField(
       controller: ctrl,
       enabled: enabled,
-      style: const TextStyle(fontSize: 13, color: Color(0xFF1E1B4B)),
+      style: const TextStyle(fontSize: 13, color: Gris.c900),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF9CA3AF)),
+        hintStyle: const TextStyle(fontSize: 13, color: Gris.c400),
         contentPadding: const EdgeInsets.symmetric(
             horizontal: 12, vertical: 10),
         filled: !enabled,
-        fillColor: const Color(0xFFF9FAFB),
+        fillColor: Gris.c50,
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
+            borderSide: const BorderSide(color: Gris.c200)),
         enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
+            borderSide: const BorderSide(color: Gris.c200)),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: _purple)),
         disabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
+            borderSide: const BorderSide(color: Gris.c200)),
       ),
     );
   }
@@ -1088,7 +1088,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('Cancelar',
-                style: TextStyle(color: Color(0xFF6B7280))),
+                style: TextStyle(color: Gris.c500)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -1133,12 +1133,12 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                 decoration: InputDecoration(
                   hintText: 'usuario@ejemplo.com',
                   hintStyle: const TextStyle(
-                      fontSize: 13, color: Color(0xFF9CA3AF)),
+                      fontSize: 13, color: Gris.c400),
                   contentPadding: const EdgeInsets.symmetric(
                       horizontal: 12, vertical: 10),
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
+                      borderSide: const BorderSide(color: Gris.c200)),
                 ),
               ),
               const SizedBox(height: 16),
@@ -1153,7 +1153,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                       horizontal: 12, vertical: 10),
                   border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(10),
-                      borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
+                      borderSide: const BorderSide(color: Gris.c200)),
                 ),
                 items: const [
                   DropdownMenuItem(
@@ -1172,7 +1172,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
             TextButton(
               onPressed: () => Navigator.pop(ctx),
               child: const Text('Cancelar',
-                  style: TextStyle(color: Color(0xFF6B7280))),
+                  style: TextStyle(color: Gris.c500)),
             ),
             ElevatedButton(
               onPressed: () {
@@ -1209,7 +1209,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
             TextButton(
               onPressed: () => Navigator.pop(context),
               child: const Text('Cancelar',
-                  style: TextStyle(color: Color(0xFF6B7280))),
+                  style: TextStyle(color: Gris.c500)),
             ),
             ElevatedButton(
               onPressed: () {
@@ -1250,7 +1250,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                   horizontal: 12, vertical: 10),
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
-                  borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
+                  borderSide: const BorderSide(color: Gris.c200)),
             ),
             items: const [
               DropdownMenuItem(
@@ -1267,7 +1267,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
             TextButton(
               onPressed: () => Navigator.pop(ctx),
               child: const Text('Cancelar',
-                  style: TextStyle(color: Color(0xFF6B7280))),
+                  style: TextStyle(color: Gris.c500)),
             ),
             ElevatedButton(
               onPressed: () {

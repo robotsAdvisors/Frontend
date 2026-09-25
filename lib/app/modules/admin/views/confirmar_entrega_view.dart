@@ -402,7 +402,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
     return Container(
       height: 80,
       decoration: BoxDecoration(
-        color: const Color(0xFFF9F9F9),
+        color: Gris.c50,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: _border, style: BorderStyle.solid),
       ),
@@ -445,7 +445,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFFEF2F2),
+        color: Estado.errorSuave,
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: Color.fromRGBO(239, 68, 68, 0.25)),
       ),
@@ -512,7 +512,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
             Container(
               width: 40, height: 40,
               decoration: BoxDecoration(
-                  color: const Color(0xFFECFDF5),
+                  color: Estado.exitoSuave,
                   borderRadius: BorderRadius.circular(10)),
               child: const Icon(Icons.local_offer_outlined,
                   size: 20, color: _green),
@@ -588,7 +588,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: const Color(0xFFECFDF5),
+                color: Estado.exitoSuave,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const Row(children: [
@@ -612,8 +612,8 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
               margin: const EdgeInsets.only(bottom: 12),
               decoration: BoxDecoration(
                 color: v.isDelivered
-                    ? const Color(0xFFECFDF5)
-                    : const Color(0xFFFEF2F2),
+                    ? Estado.exitoSuave
+                    : Estado.errorSuave,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Row(children: [
@@ -693,17 +693,17 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
               padding: const EdgeInsets.all(12),
               margin: const EdgeInsets.only(bottom: 12),
               decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: Estado.infoSuave,
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Row(children: [
-                Icon(Icons.info_outline, size: 14, color: Color(0xFF2563EB)),
+                Icon(Icons.info_outline, size: 14, color: Estado.info),
                 SizedBox(width: 8),
                 Expanded(
                   child: Text(
                     'Código validado, canje en proceso. Confirma la entrega solo cuando el cliente reciba el producto: al hacerlo se consumen sus puntos.',
                     style: TextStyle(
-                        fontSize: 12, color: Color(0xFF2563EB), height: 1.4),
+                        fontSize: 12, color: Estado.info, height: 1.4),
                   ),
                 ),
               ]),
@@ -802,7 +802,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
       width: double.infinity,
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
-        color: const Color(0xFFECFDF5),
+        color: Estado.exitoSuave,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: Color.fromRGBO(16, 185, 129, 0.3)),
       ),
@@ -855,7 +855,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
 
   Widget _bottomBar() {
     return Container(
-      color: const Color(0xFFFEF3C7),
+      color: Estado.avisoSuave,
       padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
       child: const Row(children: [
         Icon(Icons.warning_amber_outlined, size: 16, color: _amber),

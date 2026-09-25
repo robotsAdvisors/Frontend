@@ -62,7 +62,7 @@ class GdprRequestsView extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 24),
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(bottom: BorderSide(color: Color(0xFFEEEEEE))),
+        border: Border(bottom: BorderSide(color: Gris.c200)),
       ),
       child: Row(children: [
         Expanded(
@@ -75,11 +75,7 @@ class GdprRequestsView extends StatelessWidget {
                     TextStyle(fontSize: 13, color: Gris.c400),
                 prefixIcon:
                     Icon(Icons.search, size: 18, color: Gris.c400),
-                filled: true, fillColor: const Color(0xFFF5F5F5), isDense: true,
                 contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(50),
-                    borderSide: BorderSide.none),
               ),
               onSubmitted: (_) => ctrl.loadRequests(),
             ),
@@ -87,9 +83,9 @@ class GdprRequestsView extends StatelessWidget {
         ),
         const SizedBox(width: 16),
         const Icon(Icons.notifications_outlined,
-            size: 22, color: Color(0xFF374151)),
+            size: 22, color: Gris.c700),
         const SizedBox(width: 16),
-        const Icon(Icons.help_outline, size: 22, color: Color(0xFF374151)),
+        const Icon(Icons.help_outline, size: 22, color: Gris.c700),
         const SizedBox(width: 16),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -117,7 +113,7 @@ class GdprRequestsView extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Text('Solicitudes GDPR / RGPD',
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800,
-                    color: Color(0xFF111827))),
+                    color: Gris.c900)),
             const SizedBox(height: 4),
             const Text(
               'Gestión de privacidad, derechos de acceso y borrado de datos.',
@@ -149,7 +145,7 @@ class GdprRequestsView extends StatelessWidget {
               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
                   color: Colors.white)),
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF1E1B4B), elevation: 0,
+            backgroundColor: Gris.c900, elevation: 0,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12)),
@@ -174,39 +170,39 @@ class GdprRequestsView extends StatelessWidget {
           subColor: s.pendingChangePct < 0 ? Colors.green : Colors.orange,
           icon: Icons.hourglass_empty_outlined,
           iconColor: Gris.c600,
-          iconBg: const Color(0xFFF3F4F6),
+          iconBg: Gris.c100,
         )),
         const SizedBox(width: 12),
         Expanded(child: _statCard(
           label: 'FUERA DE PLAZO',
           value: '${s.overdue}',
           sub: s.overdue > 0 ? 'Crítico' : 'Todo en plazo',
-          subColor: s.overdue > 0 ? const Color(0xFFDC2626) : Colors.green,
+          subColor: s.overdue > 0 ? Estado.error : Colors.green,
           icon: Icons.warning_amber_rounded,
-          iconColor: const Color(0xFFDC2626),
-          iconBg: const Color(0xFFFEE2E2),
+          iconColor: Estado.error,
+          iconBg: Estado.errorSuave,
           badge: s.overdue > 0 ? 'Crítico' : null,
-          badgeColor: const Color(0xFFDC2626),
+          badgeColor: Estado.error,
         )),
         const SizedBox(width: 12),
         Expanded(child: _statCard(
           label: 'PRÓXIMOS VENCIMIENTOS',
           value: '${s.upcoming3Days}',
           sub: 'Próx. 3 días',
-          subColor: const Color(0xFFD97706),
+          subColor: Estado.aviso,
           icon: Icons.schedule_outlined,
-          iconColor: const Color(0xFFD97706),
-          iconBg: const Color(0xFFFFF7ED),
+          iconColor: Estado.aviso,
+          iconBg: Estado.avisoSuave,
         )),
         const SizedBox(width: 12),
         Expanded(child: _statCard(
           label: 'RESUELTAS',
           value: '${s.resolvedYear}',
           sub: 'Último 1 año',
-          subColor: const Color(0xFF059669),
+          subColor: Estado.exito,
           icon: Icons.check_circle_outline,
-          iconColor: const Color(0xFF059669),
-          iconBg: const Color(0xFFD1FAE5),
+          iconColor: Estado.exito,
+          iconBg: Estado.exitoSuave,
         )),
       ]);
     });
@@ -228,7 +224,7 @@ class GdprRequestsView extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: Gris.c200),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
@@ -254,7 +250,7 @@ class GdprRequestsView extends StatelessWidget {
         const SizedBox(height: 12),
         Text(value,
             style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800,
-                color: Color(0xFF111827), height: 1)),
+                color: Gris.c900, height: 1)),
         const SizedBox(height: 4),
         Text(label, style: const TextStyle(fontSize: 11, color: Gris.c500,
             fontWeight: FontWeight.w600, letterSpacing: 0.4)),
@@ -276,7 +272,7 @@ class GdprRequestsView extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-          border: Border.all(color: const Color(0xFFE5E7EB)),
+          border: Border.all(color: Gris.c200),
         ),
         child: Row(children: [
           // Tab filters
@@ -310,7 +306,7 @@ class GdprRequestsView extends StatelessWidget {
             color: selected ? _purple : Colors.transparent,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-                color: selected ? _purple : const Color(0xFFE5E7EB)),
+                color: selected ? _purple : Gris.c200),
           ),
           child: Text(label,
               style: TextStyle(
@@ -335,7 +331,7 @@ class GdprRequestsView extends StatelessWidget {
       child: DropdownButton<String>(
         value: ctrl.activeType.value,
         isDense: true,
-        style: const TextStyle(fontSize: 12, color: Color(0xFF374151)),
+        style: const TextStyle(fontSize: 12, color: Gris.c700),
         items: typeOptions.entries.map((e) =>
             DropdownMenuItem(value: e.key, child: Text(e.value))).toList(),
         onChanged: (v) { if (v != null) ctrl.setType(v); },
@@ -351,7 +347,7 @@ class GdprRequestsView extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: const BorderRadius.vertical(bottom: Radius.circular(16)),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: Gris.c200),
       ),
       child: Column(children: [
         _tableHeader(),
@@ -396,7 +392,7 @@ class GdprRequestsView extends StatelessWidget {
     const style = TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
         color: Gris.c500, letterSpacing: 0.5);
     return Container(
-      color: const Color(0xFFF9FAFB),
+      color: Gris.c50,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       child: const Row(children: [
         Expanded(flex: 3, child: Text('USUARIO', style: style)),
@@ -465,12 +461,12 @@ class GdprRequestsView extends StatelessWidget {
     final Color bg;
     final Color fg;
     switch (status) {
-      case 'received':       bg = const Color(0xFFEFF6FF); fg = const Color(0xFF1D4ED8); break;
-      case 'pending_assign': bg = const Color(0xFFFFF7ED); fg = const Color(0xFFD97706); break;
+      case 'received':       bg = Estado.infoSuave; fg = Estado.info; break;
+      case 'pending_assign': bg = Estado.avisoSuave; fg = Estado.aviso; break;
       case 'in_process':     bg = _purpleLight;             fg = _purple;                break;
-      case 'resolved':       bg = const Color(0xFFD1FAE5); fg = const Color(0xFF059669); break;
-      case 'overdue':        bg = const Color(0xFFFEE2E2); fg = const Color(0xFFDC2626); break;
-      default:               bg = const Color(0xFFF3F4F6); fg = Gris.c500;
+      case 'resolved':       bg = Estado.exitoSuave; fg = Estado.exito; break;
+      case 'overdue':        bg = Estado.errorSuave; fg = Estado.error; break;
+      default:               bg = Gris.c100; fg = Gris.c500;
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
@@ -493,31 +489,31 @@ class GdprRequestsView extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
-            color: const Color(0xFFFEE2E2),
+            color: Estado.errorSuave,
             borderRadius: BorderRadius.circular(8)),
         child: Text('${days.abs()} días vencido',
             style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700,
-                color: Color(0xFFDC2626))));
+                color: Estado.error)));
     }
     if (days == 0) {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
-            color: const Color(0xFFFEE2E2),
+            color: Estado.errorSuave,
             borderRadius: BorderRadius.circular(8)),
         child: const Text('VENCE HOY',
             style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700,
-                color: Color(0xFFDC2626))));
+                color: Estado.error)));
     }
     if (days <= 3) {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
-            color: const Color(0xFFFFF7ED),
+            color: Estado.avisoSuave,
             borderRadius: BorderRadius.circular(8)),
         child: Text('$days días',
             style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700,
-                color: Color(0xFFD97706))));
+                color: Estado.aviso)));
     }
     return Text('$days días',
         style: const TextStyle(fontSize: 12, color: Gris.c500));
@@ -525,10 +521,10 @@ class GdprRequestsView extends StatelessWidget {
 
   Color _typeColor(String type) {
     switch (type) {
-      case 'erasure':       return const Color(0xFFDC2626);
-      case 'portability':   return const Color(0xFF2563EB);
-      case 'access':        return const Color(0xFF059669);
-      case 'rectification': return const Color(0xFFD97706);
+      case 'erasure':       return Estado.error;
+      case 'portability':   return Estado.info;
+      case 'access':        return Estado.exito;
+      case 'rectification': return Estado.aviso;
       case 'objection':     return _purple;
       default:              return Gris.c500;
     }
@@ -562,7 +558,7 @@ class GdprRequestsView extends StatelessWidget {
       onTap: onTap,
       child: Container(width: 32, height: 32,
         decoration: BoxDecoration(
-            border: Border.all(color: const Color(0xFFE5E7EB)),
+            border: Border.all(color: Gris.c200),
             borderRadius: BorderRadius.circular(8)),
         child: Icon(icon, size: 18,
             color: onTap != null ? Colors.black87 : Gris.c300)),
@@ -611,9 +607,9 @@ class GdprRequestsView extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFF9FAFB),
+        color: Gris.c50,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: Gris.c200),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -703,7 +699,7 @@ class GdprRequestsView extends StatelessWidget {
               Expanded(child: _actionBtn(
                 label: 'Marcar resuelto',
                 icon: Icons.check_circle_outline,
-                color: const Color(0xFF059669),
+                color: Estado.exito,
                 onTap: r.status != 'resolved'
                     ? () { Get.back(); ctrl.updateStatus(r.id, 'resolved'); }
                     : null,
@@ -745,7 +741,7 @@ class GdprRequestsView extends StatelessWidget {
           ctrl.assignRequest(r.id, email);
         },
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF1E1B4B), elevation: 0,
+          backgroundColor: Gris.c900, elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         ),

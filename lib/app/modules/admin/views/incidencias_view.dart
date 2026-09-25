@@ -518,7 +518,7 @@ class _IncidenciasViewState extends State<IncidenciasView> {
           Container(
             width: 40, height: 40,
             decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: Estado.infoSuave,
                 borderRadius: BorderRadius.circular(10)),
             child: const Icon(Icons.policy_outlined, size: 20, color: _blue),
           ),
@@ -656,7 +656,7 @@ class _IncidenciasViewState extends State<IncidenciasView> {
                 Container(
                   width: 52, height: 52,
                   decoration: BoxDecoration(
-                      color: const Color(0xFFF5F5F5),
+                      color: Gris.c100,
                       borderRadius: BorderRadius.circular(12)),
                   child: const Icon(Icons.inbox_outlined,
                       size: 24, color: Gris.c500),
@@ -707,7 +707,7 @@ class _IncidenciasViewState extends State<IncidenciasView> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: BoxDecoration(
-              color: const Color(0xFFFFFBEB),
+              color: Estado.avisoSuave,
               borderRadius: BorderRadius.circular(20)),
           child: const Text('Pendiente',
               style: TextStyle(
@@ -723,7 +723,7 @@ class _IncidenciasViewState extends State<IncidenciasView> {
 
   Widget _bottomBar() {
     return Container(
-      color: const Color(0xFFFEF3C7),
+      color: Estado.avisoSuave,
       padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
       child: const Row(children: [
         Icon(Icons.warning_amber_outlined, size: 16, color: _amber),

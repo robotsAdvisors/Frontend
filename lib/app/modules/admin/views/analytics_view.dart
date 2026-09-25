@@ -242,7 +242,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
         const SizedBox(width: 16),
         _StatCard(
           icon: Icons.stars_outlined,
-          color: const Color(0xFF059669),
+          color: Estado.exito,
           label: 'Puntos Generados',
           value: '$totalPoints',
           sub: 'Acumulado${_growthStr('points_growth_pct')}',
@@ -250,7 +250,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
         const SizedBox(width: 16),
         _StatCard(
           icon: Icons.attach_money,
-          color: const Color(0xFFD97706),
+          color: Estado.aviso,
           label: 'Valor de Mercado',
           value: '\$${marketValue.toStringAsFixed(0)}',
           sub: '${_ctrl.totalStock.value} uds${_growthStr('market_value_growth_pct')}',
@@ -315,7 +315,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
   Widget _toggle() {
     return Container(
       decoration: BoxDecoration(
-        color: const Color(0xFFF3F4F6),
+        color: Gris.c100,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
@@ -715,11 +715,11 @@ class _CategoryRow extends StatelessWidget {
       required this.pct});
 
   static const _colors = [
-    Color(0xFF7C3AED),
-    Color(0xFF059669),
-    Color(0xFFD97706),
+    Violeta.c600,
+    Estado.exito,
+    Estado.aviso,
     Color(0xFFDB2777),
-    Color(0xFF2563EB),
+    Estado.info,
   ];
 
   @override
@@ -751,7 +751,7 @@ class _CategoryRow extends StatelessWidget {
           const SizedBox(height: 4),
           LinearProgressIndicator(
             value: pct,
-            backgroundColor: const Color(0xFFF3F4F6),
+            backgroundColor: Gris.c100,
             valueColor: AlwaysStoppedAnimation<Color>(color),
             minHeight: 4,
             borderRadius: BorderRadius.circular(4),
@@ -798,7 +798,7 @@ class _BarChartPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final barPaint = Paint()..color = color;
-    final bgPaint = Paint()..color = const Color(0xFFF3F4F6);
+    final bgPaint = Paint()..color = Gris.c100;
 
     final n = counts.length;
     if (n == 0) return;

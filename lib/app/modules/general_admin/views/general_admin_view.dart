@@ -73,7 +73,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(bottom: BorderSide(color: Color(0xFFEEEEEE))),
+        border: Border(bottom: BorderSide(color: Gris.c200)),
       ),
       child: Row(children: [
         if (!desktop)
@@ -86,7 +86,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
           child: Container(
             height: 38,
             decoration: BoxDecoration(
-              color: const Color(0xFFF5F5F5),
+              color: Gris.c100,
               borderRadius: BorderRadius.circular(10),
             ),
             child: const Row(children: [
@@ -256,7 +256,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-            color: const Color(0xFFF9F9F9),
+            color: Gris.c50,
             child: const Row(children: [
               Expanded(flex: 4, child: Text('TIENDA',  style: _hdrStyle)),
               Expanded(flex: 2, child: Text('KYBC',    style: _hdrStyle)),
@@ -345,7 +345,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
           child: _badge(
             store.isPublished ? 'Activo' : 'Inactivo',
             store.isPublished ? _green : Gris.c500,
-            store.isPublished ? const Color(0xFFECFDF5) : const Color(0xFFF5F5F5),
+            store.isPublished ? Estado.exitoSuave : Gris.c100,
           ),
         ),
         // Acción
@@ -394,13 +394,13 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
 
   (String, Color, Color) _kycBadge(String status) {
     switch (status.toLowerCase()) {
-      case 'approved':   return ('Aprobado',    _green,  const Color(0xFFECFDF5));
-      case 'rejected':   return ('Rechazado',   _red,    const Color(0xFFFEF2F2));
-      case 'in_review':  return ('En Revisión', _amber,  const Color(0xFFFFFBEB));
+      case 'approved':   return ('Aprobado',    _green,  Estado.exitoSuave);
+      case 'rejected':   return ('Rechazado',   _red,    Estado.errorSuave);
+      case 'in_review':  return ('En Revisión', _amber,  Estado.avisoSuave);
       case 'pending':    return ('Pendiente',   _purple, _purpleLight);
-      case 'suspended':  return ('Suspendido',  _red,    const Color(0xFFFEF2F2));
-      case 'notificado': return ('Notificado',  _blue,   const Color(0xFFEFF6FF));
-      default:           return ('Sin KYC',     Gris.c500, const Color(0xFFF5F5F5));
+      case 'suspended':  return ('Suspendido',  _red,    Estado.errorSuave);
+      case 'notificado': return ('Notificado',  _blue,   Estado.infoSuave);
+      default:           return ('Sin KYC',     Gris.c500, Gris.c100);
     }
   }
 
@@ -438,7 +438,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
                 _alertItem(
                   icon: Icons.receipt_long_outlined,
                   iconColor: _amber,
-                  iconBg: const Color(0xFFFFFBEB),
+                  iconBg: Estado.avisoSuave,
                   title: 'Datos fiscales',
                   subtitle: storesNoFiscal > 0
                       ? '$storesNoFiscal sin completar'
@@ -449,7 +449,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
                 _alertItem(
                   icon: Icons.support_agent_outlined,
                   iconColor: _blue,
-                  iconBg: const Color(0xFFEFF6FF),
+                  iconBg: Estado.infoSuave,
                   title: 'Soporte',
                   badge: controller.supportPending.value > 0
                       ? controller.supportPending.value.toString()

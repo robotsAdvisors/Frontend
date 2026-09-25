@@ -82,7 +82,7 @@ class _AdminViewState extends State<AdminView> {
                           style: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF111827)),
+                              color: Gris.c900),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         );
@@ -157,7 +157,7 @@ class _AdminViewState extends State<AdminView> {
                         fontWeight: FontWeight.w600,
                         color: Colors.white)),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1E1B4B),
+                  backgroundColor: Gris.c900,
                   elevation: 0,
                   padding: const EdgeInsets.symmetric(vertical: 13),
                   shape: RoundedRectangleBorder(
@@ -283,7 +283,7 @@ class _AdminViewState extends State<AdminView> {
       padding: const EdgeInsets.symmetric(horizontal: 24),
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(bottom: BorderSide(color: Color(0xFFEEEEEE))),
+        border: Border(bottom: BorderSide(color: Gris.c200)),
       ),
       child: Row(
         children: [
@@ -292,7 +292,7 @@ class _AdminViewState extends State<AdminView> {
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: Color(0xFF111827),
+              color: Gris.c900,
             ),
           ),
           const SizedBox(width: 20),
@@ -308,7 +308,7 @@ class _AdminViewState extends State<AdminView> {
                   prefixIcon: Icon(Icons.search,
                       size: 18, color: Gris.c400),
                   filled: true,
-                  fillColor: const Color(0xFFF5F5F5),
+                  fillColor: Gris.c100,
                   isDense: true,
                   contentPadding:
                       const EdgeInsets.symmetric(vertical: 10),
@@ -330,7 +330,7 @@ class _AdminViewState extends State<AdminView> {
             clipBehavior: Clip.none,
             children: [
               const Icon(Icons.notifications_outlined,
-                  size: 22, color: Color(0xFF374151)),
+                  size: 22, color: Gris.c700),
               Positioned(
                 top: -2,
                 right: -2,
@@ -350,11 +350,11 @@ class _AdminViewState extends State<AdminView> {
           GestureDetector(
             onTap: () => _showStoreDetailsSheet(context),
             child: const Icon(Icons.settings_outlined,
-                size: 22, color: Color(0xFF374151)),
+                size: 22, color: Gris.c700),
           ),
           const SizedBox(width: 20),
           const Icon(Icons.help_outline,
-              size: 22, color: Color(0xFF374151)),
+              size: 22, color: Gris.c700),
           const SizedBox(width: 20),
           Row(
                 mainAxisSize: MainAxisSize.min,
@@ -413,7 +413,7 @@ class _AdminViewState extends State<AdminView> {
       children: [
         Expanded(
           child: Obx(() => _statCard(
-                bgColor: const Color(0xFF6B7280),
+                bgColor: Gris.c500,
                 icon: Icons.access_time_outlined,
                 label: 'Pendientes',
                 value: '${_ctrl.pendingCount}',
@@ -443,7 +443,7 @@ class _AdminViewState extends State<AdminView> {
         const SizedBox(width: 12),
         Expanded(
           child: Obx(() => _statCard(
-                bgColor: const Color(0xFFFFF7ED),
+                bgColor: Estado.avisoSuave,
                 icon: Icons.view_list_outlined,
                 label: 'Premios activos',
                 value: '${_ctrl.activePrizesCount}',
@@ -463,8 +463,8 @@ class _AdminViewState extends State<AdminView> {
     required String sublabel,
     bool darkText = true,
   }) {
-    final textColor = darkText ? Colors.white : const Color(0xFF92400E);
-    final iconColor = darkText ? Colors.white70 : const Color(0xFFD97706);
+    final textColor = darkText ? Colors.white : Estado.aviso;
+    final iconColor = darkText ? Colors.white70 : Estado.aviso;
     final badgeBg = darkText
         ? Colors.black.withValues(alpha: 0.2)
         : Colors.orange.withValues(alpha: 0.15);
@@ -530,7 +530,7 @@ class _AdminViewState extends State<AdminView> {
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           gradient: const LinearGradient(
-            colors: [Color(0xFF7C3AED), Color(0xFF9F5FFF)],
+            colors: [Violeta.c600, Color(0xFF9F5FFF)],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -620,7 +620,7 @@ class _AdminViewState extends State<AdminView> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFEEEEEE)),
+        border: Border.all(color: Gris.c200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -634,7 +634,7 @@ class _AdminViewState extends State<AdminView> {
                       style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF111827))),
+                          color: Gris.c900)),
                   SizedBox(height: 2),
                   Text('Últimas transacciones realizadas hoy',
                       style: TextStyle(fontSize: 12, color: Gris.c500)),
@@ -811,19 +811,19 @@ class _AdminViewState extends State<AdminView> {
   }
 
   Color _statusColor(RedemptionCodeModel v) {
-    if (v.isRedeemed) return const Color(0xFF166534);
-    if (v.isIncident) return const Color(0xFF991B1B);
-    if (v.isExpired) return const Color(0xFF991B1B);
-    if (v.isInProgress) return const Color(0xFF1D4ED8);
-    return const Color(0xFF92400E);
+    if (v.isRedeemed) return Estado.exito;
+    if (v.isIncident) return Estado.error;
+    if (v.isExpired) return Estado.error;
+    if (v.isInProgress) return Estado.info;
+    return Estado.aviso;
   }
 
   Color _statusBg(RedemptionCodeModel v) {
-    if (v.isRedeemed) return const Color(0xFFDCFCE7);
-    if (v.isIncident) return const Color(0xFFFEE2E2);
-    if (v.isExpired) return const Color(0xFFFEE2E2);
-    if (v.isInProgress) return const Color(0xFFDBEAFE);
-    return const Color(0xFFFEF3C7);
+    if (v.isRedeemed) return Estado.exitoSuave;
+    if (v.isIncident) return Estado.errorSuave;
+    if (v.isExpired) return Estado.errorSuave;
+    if (v.isInProgress) return Estado.infoSuave;
+    return Estado.avisoSuave;
   }
 
   // ─── ACTIVITY PANEL ───────────────────────────────────────────────────────────
@@ -834,7 +834,7 @@ class _AdminViewState extends State<AdminView> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFEEEEEE)),
+        border: Border.all(color: Gris.c200),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -845,16 +845,16 @@ class _AdminViewState extends State<AdminView> {
                   style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF111827))),
+                      color: Gris.c900)),
               const SizedBox(width: 6),
               Container(
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFFF7ED),
+                  color: Estado.avisoSuave,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: const Icon(Icons.bolt,
-                    size: 14, color: Color(0xFFD97706)),
+                    size: 14, color: Estado.aviso),
               ),
             ],
           ),
@@ -912,7 +912,7 @@ class _AdminViewState extends State<AdminView> {
                     style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF111827))),
+                        color: Gris.c900)),
                 const SizedBox(height: 2),
                 Text(item['body'] as String? ?? '',
                     style: const TextStyle(
@@ -949,7 +949,7 @@ class _AdminViewState extends State<AdminView> {
       case 'green':
         return Colors.green;
       case 'red':
-        return const Color(0xFFDC2626);
+        return Estado.error;
       case 'orange':
         return Colors.orange;
       case 'grey':
@@ -1043,12 +1043,12 @@ class _AdminViewState extends State<AdminView> {
                   const SizedBox(height: 14),
                   Row(children: [
                     const Icon(Icons.error_outline,
-                        size: 16, color: Color(0xFFDC2626)),
+                        size: 16, color: Estado.error),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(error,
                           style: const TextStyle(
-                              fontSize: 13, color: Color(0xFFDC2626))),
+                              fontSize: 13, color: Estado.error)),
                     ),
                   ]),
                 ],
@@ -1257,7 +1257,7 @@ class _AdminViewState extends State<AdminView> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFEEEEEE)),
+          border: Border.all(color: Gris.c200),
         ),
         child: Row(
           children: [
@@ -1279,7 +1279,7 @@ class _AdminViewState extends State<AdminView> {
                 borderRadius: BorderRadius.circular(4),
                 child: LinearProgressIndicator(
                   value: percent,
-                  backgroundColor: const Color(0xFFE5E7EB),
+                  backgroundColor: Gris.c200,
                   valueColor: const AlwaysStoppedAnimation<Color>(_purple),
                   minHeight: 8,
                 ),

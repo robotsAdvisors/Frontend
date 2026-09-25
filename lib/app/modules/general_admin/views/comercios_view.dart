@@ -545,7 +545,7 @@ class _CreateStoreFormState extends State<_CreateStoreForm> {
           const SizedBox(height: 12),
           Container(width: 44, height: 5,
               decoration: BoxDecoration(
-                  color: const Color(0xFFE5E7EB), borderRadius: BorderRadius.circular(3))),
+                  color: Gris.c200, borderRadius: BorderRadius.circular(3))),
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
             child: Row(children: [

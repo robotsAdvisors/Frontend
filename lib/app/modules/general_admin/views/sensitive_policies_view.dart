@@ -5,6 +5,7 @@ import '../../../data/models/sensitive_policy_model.dart';
 import '../controllers/general_admin_controller.dart';
 import 'backoffice_sidebar.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 class SensitivePoliciesView extends GetView<GeneralAdminController> {
   const SensitivePoliciesView({super.key});
@@ -71,7 +72,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(bottom: BorderSide(color: Color(0xFFEEEEEE))),
+        border: Border(bottom: BorderSide(color: Gris.c200)),
       ),
       child: Row(children: [
         if (!desktop)
@@ -84,7 +85,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
           child: Container(
             height: 38,
             decoration: BoxDecoration(
-              color: const Color(0xFFF5F5F5),
+              color: Gris.c100,
               borderRadius: BorderRadius.circular(10),
             ),
             child: const Row(children: [
@@ -260,7 +261,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
           ),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-            color: const Color(0xFFF9F9F9),
+            color: Gris.c50,
             child: const Row(children: [
               Expanded(flex: 4, child: Text('POLÍTICA',  style: _hdr)),
               Expanded(flex: 2, child: Text('CATEGORÍA', style: _hdr)),
@@ -272,12 +273,11 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
           Obx(() {
             final policies = controller.sensitivePolicies;
             if (policies.isEmpty && !controller.isLoadingPolicies.value) {
-              return const Padding(
-                padding: EdgeInsets.all(32),
-                child: Center(
-                  child: Text('Sin políticas registradas',
-                      style: TextStyle(color: Gris.c500, fontSize: 13)),
-                ),
+              return const VacioPanel(
+                mensaje: 'Sin políticas',
+                detalle: 'Aquí se definen qué datos de una tienda necesitan '
+                    'aprobación para cambiarse.',
+                icono: Icons.policy_outlined,
               );
             }
             return Column(
@@ -375,10 +375,10 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
   Widget _catBadge(String cat) {
     final (label, color, bg) = switch (cat.toLowerCase()) {
       'retencion' || 'retención' => ('Retención', _purple, _purpleLight),
-      'gdpr' || 'rgpd'          => ('GDPR', _blue, const Color(0xFFEFF6FF)),
-      'geolocalizacion'         => ('Geoloc.', _green, const Color(0xFFECFDF5)),
-      'auditoria' || 'auditoría'=> ('Auditoría', _amber, const Color(0xFFFFFBEB)),
-      _                         => (cat.isEmpty ? '—' : cat, Gris.c500, const Color(0xFFF5F5F5)),
+      'gdpr' || 'rgpd'          => ('GDPR', _blue, Estado.infoSuave),
+      'geolocalizacion'         => ('Geoloc.', _green, Estado.exitoSuave),
+      'auditoria' || 'auditoría'=> ('Auditoría', _amber, Estado.avisoSuave),
+      _                         => (cat.isEmpty ? '—' : cat, Gris.c500, Gris.c100),
     };
     return FittedBox(
       fit: BoxFit.scaleDown,
@@ -394,11 +394,11 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
 
   Widget _rutaBadge(String ruta) {
     final (color, bg) = switch (ruta.toLowerCase()) {
-      'backoffice' => (_blue,   const Color(0xFFEFF6FF)),
-      'usuario'    => (_green,  const Color(0xFFECFDF5)),
-      'informe'    => (_amber,  const Color(0xFFFFFBEB)),
+      'backoffice' => (_blue,   Estado.infoSuave),
+      'usuario'    => (_green,  Estado.exitoSuave),
+      'informe'    => (_amber,  Estado.avisoSuave),
       'global'     => (_purple, _purpleLight),
-      _            => (Gris.c500, const Color(0xFFF5F5F5)),
+      _            => (Gris.c500, Gris.c100),
     };
     return FittedBox(
       fit: BoxFit.scaleDown,

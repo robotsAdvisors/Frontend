@@ -78,7 +78,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
                     fontWeight: FontWeight.w600)),
           ],
         ),
-        backgroundColor: const Color(0xFF16A34A),
+        backgroundColor: Estado.exito,
         snackPosition: SnackPosition.BOTTOM,
         margin: EdgeInsets.zero,
         borderRadius: 0,
@@ -110,7 +110,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
         leading: GestureDetector(
           onTap: () => Get.back(),
           child: const Icon(Icons.arrow_back,
-              color: Color(0xFF111827), size: 22),
+              color: Gris.c900, size: 22),
         ),
         title: const Text(
           'Change Password',
@@ -123,7 +123,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
         actions: [
           IconButton(
             icon: const Icon(Icons.more_vert,
-                color: Color(0xFF111827), size: 22),
+                color: Gris.c900, size: 22),
             onPressed: () {},
           ),
         ],
@@ -150,7 +150,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
               style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF111827)),
+                  color: Gris.c900),
             ),
             const SizedBox(height: 10),
             const Text(
@@ -158,7 +158,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontSize: 14,
-                  color: Color(0xFF6B7280),
+                  color: Gris.c500,
                   height: 1.5),
             ),
             const SizedBox(height: 36),
@@ -231,7 +231,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
               child: RichText(
                 text: const TextSpan(
                   style: TextStyle(
-                      fontSize: 14, color: Color(0xFF6B7280)),
+                      fontSize: 14, color: Gris.c500),
                   children: [
                     TextSpan(text: "Can't remember? "),
                     TextSpan(
@@ -257,7 +257,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
           style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF374151))),
+              color: Gris.c700)),
     );
   }
 
@@ -271,18 +271,18 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
     return TextField(
       controller: controller,
       obscureText: !show,
-      style: const TextStyle(fontSize: 15, color: Color(0xFF111827)),
+      style: const TextStyle(fontSize: 15, color: Gris.c900),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: const TextStyle(
             fontSize: 14, color: Color(0xFFBBBBBB)),
-        prefixIcon: Icon(prefixIcon, size: 20, color: const Color(0xFF9CA3AF)),
+        prefixIcon: Icon(prefixIcon, size: 20, color: Gris.c400),
         suffixIcon: GestureDetector(
           onTap: onToggle,
           child: Icon(
             show ? Icons.visibility_outlined : Icons.visibility_off_outlined,
             size: 20,
-            color: const Color(0xFF9CA3AF),
+            color: Gris.c400,
           ),
         ),
         filled: true,
@@ -291,11 +291,11 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
             const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+          borderSide: const BorderSide(color: Gris.c200),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+          borderSide: const BorderSide(color: Gris.c200),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),

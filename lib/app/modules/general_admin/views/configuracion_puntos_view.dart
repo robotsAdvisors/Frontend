@@ -174,7 +174,7 @@ class _ConfigFormState extends State<_ConfigForm> {
           alignment: Alignment.centerLeft,
           child: Obx(() => FilledButton.icon(
                 style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFF7C3AED),
+                  backgroundColor: Violeta.c600,
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                   shape: RoundedRectangleBorder(

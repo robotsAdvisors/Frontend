@@ -9,11 +9,11 @@ import '../../../../config/theme/app_tokens.dart';
 class VirtualCardView extends GetView<VirtualCardController> {
   const VirtualCardView({super.key});
 
-  static const _purple = Color(0xFF7C3AED);
-  static const _purpleLight = Color(0xFFEDE9FE);
-  static const _purpleFaint = Color(0xFFF5F3FF);
+  static const _purple = Violeta.c600;
+  static const _purpleLight = Violeta.c100;
+  static const _purpleFaint = Violeta.c50;
   static const _bg = Color(0xFFF8F7FF);
-  static const _gold = Color(0xFFF59E0B);
+  static const _gold = Estado.aviso;
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +109,7 @@ class VirtualCardView extends GetView<VirtualCardController> {
           width: double.infinity,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
-              colors: [Color(0xFF3B0764), Color(0xFF6D28D9), Color(0xFF7C3AED)],
+              colors: [Color(0xFF3B0764), Violeta.c700, Violeta.c600],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -219,7 +219,7 @@ class VirtualCardView extends GetView<VirtualCardController> {
         color: _gold,
         borderRadius: BorderRadius.circular(6.r),
         gradient: const LinearGradient(
-          colors: [Color(0xFFFCD34D), Color(0xFFD97706)],
+          colors: [Color(0xFFFCD34D), Estado.aviso],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -537,7 +537,7 @@ class VirtualCardView extends GetView<VirtualCardController> {
               height: 52.h,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF4C1D95), Color(0xFF7C3AED)],
+                  colors: [Color(0xFF4C1D95), Violeta.c600],
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
                 ),
@@ -752,13 +752,13 @@ class VirtualCardView extends GetView<VirtualCardController> {
         return (Icons.bolt_rounded, _purpleLight, _purple);
       case 'marketplace_access':
         return (Icons.storefront_rounded,
-            const Color(0xFFFFF7ED), const Color(0xFFEA580C));
+            Estado.avisoSuave, const Color(0xFFEA580C));
       case 'free_hours':
         return (Icons.timer_rounded,
-            const Color(0xFFE0F2FE), const Color(0xFF0369A1));
+            const Color(0xFFE0F2FE), Estado.info);
       case 'cashback':
         return (Icons.savings_rounded,
-            const Color(0xFFF0FDF4), const Color(0xFF15803D));
+            const Color(0xFFF0FDF4), Estado.exito);
       default:
         return (Icons.star_rounded, _purpleLight, _purple);
     }

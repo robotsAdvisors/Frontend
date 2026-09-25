@@ -77,17 +77,17 @@ class KybcView extends GetView<GeneralAdminController> {
             child: Container(
               height: 36,
               decoration: BoxDecoration(
-                color: const Color(0xFFF3F4F6),
+                color: Gris.c100,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: const TextField(
                 decoration: InputDecoration(
                   border: InputBorder.none,
                   prefixIcon: Icon(Icons.search, size: 16,
-                      color: Color(0xFF9CA3AF)),
+                      color: Gris.c400),
                   hintText: 'Buscar informador por ID o Email...',
                   hintStyle: TextStyle(
-                      fontSize: 13, color: Color(0xFF9CA3AF)),
+                      fontSize: 13, color: Gris.c400),
                   contentPadding: EdgeInsets.symmetric(vertical: 10),
                 ),
               ),
@@ -97,12 +97,12 @@ class KybcView extends GetView<GeneralAdminController> {
           IconButton(
             icon: const Icon(Icons.notifications_outlined, size: 20),
             onPressed: () {},
-            color: const Color(0xFF6B7280),
+            color: Gris.c500,
           ),
           IconButton(
             icon: const Icon(Icons.settings_outlined, size: 20),
             onPressed: () {},
-            color: const Color(0xFF6B7280),
+            color: Gris.c500,
           ),
           const SizedBox(width: 8),
           const CircleAvatar(
@@ -132,7 +132,7 @@ class KybcView extends GetView<GeneralAdminController> {
               Text(
                 'Gestión de cumplimiento normativo y verificación de identidad',
                 style: TextStyle(
-                    fontSize: 13, color: Color(0xFF6B7280)),
+                    fontSize: 13, color: Gris.c500),
               ),
             ],
           ),
@@ -142,8 +142,8 @@ class KybcView extends GetView<GeneralAdminController> {
           icon: const Icon(Icons.tune, size: 15),
           label: const Text('Filtros Avanzados'),
           style: OutlinedButton.styleFrom(
-            side: const BorderSide(color: Color(0xFFE5E7EB)),
-            foregroundColor: const Color(0xFF374151),
+            side: const BorderSide(color: Gris.c200),
+            foregroundColor: Gris.c700,
             padding: const EdgeInsets.symmetric(
                 horizontal: 14, vertical: 10),
             shape: RoundedRectangleBorder(
@@ -272,14 +272,14 @@ class KybcView extends GetView<GeneralAdminController> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            color: selected ? _purple : const Color(0xFFF3F4F6),
+            color: selected ? _purple : Gris.c100,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text('$label ($count)',
               style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: selected ? Colors.white : const Color(0xFF6B7280))),
+                  color: selected ? Colors.white : Gris.c500)),
         ),
       );
     });
@@ -294,7 +294,7 @@ class KybcView extends GetView<GeneralAdminController> {
             style: const TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: Color(0xFF9CA3AF))),
+                color: Gris.c400)),
       ),
     );
   }
@@ -344,7 +344,7 @@ class KybcView extends GetView<GeneralAdminController> {
                             : user.emailMasked,
                             style: const TextStyle(
                                 fontSize: 11,
-                                color: Color(0xFF9CA3AF)),
+                                color: Gris.c400),
                             overflow: TextOverflow.ellipsis),
                       ],
                     ),
@@ -360,7 +360,7 @@ class KybcView extends GetView<GeneralAdminController> {
                 child: Text(
                   _formatRelative(user.lastAccessAt),
                   style: const TextStyle(
-                      fontSize: 12, color: Color(0xFF6B7280)),
+                      fontSize: 12, color: Gris.c500),
                 ),
               ),
               // Action
@@ -385,27 +385,27 @@ class KybcView extends GetView<GeneralAdminController> {
     switch (status.toLowerCase()) {
       case 'approved':
       case 'compliant':
-        bg = const Color(0xFFD1FAE5); fg = const Color(0xFF065F46);
+        bg = Estado.exitoSuave; fg = Estado.exito;
         label = 'Aprobado'; break;
       case 'pending':
-        bg = const Color(0xFFEDE9FE); fg = _purple;
+        bg = Violeta.c100; fg = _purple;
         label = 'Pendiente'; break;
       case 'in_review':
       case 'in review':
-        bg = const Color(0xFFFEF3C7); fg = const Color(0xFFD97706);
+        bg = Estado.avisoSuave; fg = Estado.aviso;
         label = 'En Revisión'; break;
       case 'rejected':
-        bg = const Color(0xFFFEE2E2); fg = const Color(0xFFB91C1C);
+        bg = Estado.errorSuave; fg = Estado.error;
         label = 'Rechazado'; break;
       case 'suspended':
-        bg = const Color(0xFFFEE2E2); fg = const Color(0xFFB91C1C);
+        bg = Estado.errorSuave; fg = Estado.error;
         label = 'Suspendido'; break;
       case 'notified':
       case 'notificado':
-        bg = const Color(0xFFDBEAFE); fg = const Color(0xFF1D4ED8);
+        bg = Estado.infoSuave; fg = Estado.info;
         label = 'Notificado'; break;
       default:
-        bg = const Color(0xFFF3F4F6); fg = const Color(0xFF6B7280);
+        bg = Gris.c100; fg = Gris.c500;
         label = status;
     }
     return Container(
@@ -488,19 +488,19 @@ class KybcView extends GetView<GeneralAdminController> {
                 Text(
                   'Informador · ID: ${user.id}',
                   style: const TextStyle(
-                      fontSize: 12, color: Color(0xFF6B7280)),
+                      fontSize: 12, color: Gris.c500),
                 ),
                 const SizedBox(height: 4),
                 Row(children: [
                   Text(user.country.isNotEmpty ? user.country : '—',
                       style: const TextStyle(
-                          fontSize: 11, color: Color(0xFF9CA3AF))),
+                          fontSize: 11, color: Gris.c400)),
                   const SizedBox(width: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF3F4F6),
+                      color: Gris.c100,
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Text(
@@ -508,7 +508,7 @@ class KybcView extends GetView<GeneralAdminController> {
                       style: const TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF6B7280)),
+                          color: Gris.c500),
                     ),
                   ),
                 ]),
@@ -537,7 +537,7 @@ class KybcView extends GetView<GeneralAdminController> {
                 padding: const EdgeInsets.symmetric(
                     horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF22C55E),
+                  color: Estado.exito,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
@@ -552,7 +552,7 @@ class KybcView extends GetView<GeneralAdminController> {
               Text(certType,
                   style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF065F46),
+                      color: Estado.exito,
                       fontWeight: FontWeight.w600)),
             ]),
           );
@@ -590,12 +590,12 @@ class KybcView extends GetView<GeneralAdminController> {
               style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF9CA3AF))),
+                  color: Gris.c400)),
         ),
         Flexible(
           child: Text(value,
               style: const TextStyle(
-                  fontSize: 12, color: Color(0xFF374151))),
+                  fontSize: 12, color: Gris.c700)),
         ),
       ]),
     );
@@ -649,7 +649,7 @@ class KybcView extends GetView<GeneralAdminController> {
                             _formatDateStr(m['date'] ?? m['created_at']),
                             style: const TextStyle(
                                 fontSize: 11,
-                                color: Color(0xFF9CA3AF)),
+                                color: Gris.c400),
                           ),
                         ],
                       ),
@@ -689,7 +689,7 @@ class KybcView extends GetView<GeneralAdminController> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF7C3AED), Color(0xFF5B21B6)],
+          colors: [Violeta.c600, Violeta.c800],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -784,20 +784,20 @@ class KybcView extends GetView<GeneralAdminController> {
           const SizedBox(height: 4),
           const Text('Datos visibles públicamente',
               style: TextStyle(
-                  fontSize: 11, color: Color(0xFF9CA3AF))),
+                  fontSize: 11, color: Gris.c400)),
           const SizedBox(height: 14),
           _transparencyGroup(
               'DATOS VISIBLES (MARCADOS)',
               visible,
-              const Color(0xFFD1FAE5),
-              const Color(0xFF065F46),
+              Estado.exitoSuave,
+              Estado.exito,
               Icons.check_circle_outline),
           const SizedBox(height: 12),
           _transparencyGroup(
               'DATOS OCULTOS (PRIVADOS)',
               hidden,
-              const Color(0xFFFEE2E2),
-              const Color(0xFFB91C1C),
+              Estado.errorSuave,
+              Estado.error,
               Icons.cancel_outlined),
         ],
       ),
@@ -828,7 +828,7 @@ class KybcView extends GetView<GeneralAdminController> {
                 const SizedBox(width: 8),
                 Text(item,
                     style: const TextStyle(
-                        fontSize: 12, color: Color(0xFF374151))),
+                        fontSize: 12, color: Gris.c700)),
               ]),
             )),
       ],
@@ -901,15 +901,15 @@ class KybcView extends GetView<GeneralAdminController> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: isSuspension
-                  ? const Color(0xFFFEE2E2)
-                  : const Color(0xFFD1FAE5),
+                  ? Estado.errorSuave
+                  : Estado.exitoSuave,
             ),
             child: Icon(
               isSuspension ? Icons.block : Icons.check_circle,
               size: 14,
               color: isSuspension
-                  ? const Color(0xFFB91C1C)
-                  : const Color(0xFF065F46),
+                  ? Estado.error
+                  : Estado.exito,
             ),
           ),
           const SizedBox(width: 10),
@@ -933,14 +933,14 @@ class KybcView extends GetView<GeneralAdminController> {
                         entry['notes']?.toString() ?? '',
                     style: const TextStyle(
                         fontSize: 11,
-                        color: Color(0xFF6B7280)),
+                        color: Gris.c500),
                   ),
                 ],
                 const SizedBox(height: 2),
                 Text(
                   '${_formatDateStr(entry['created_at'] ?? entry['date'])} · ADMIN:${(entry['admin'] ?? entry['performed_by'] ?? 'SISTEMA').toString().toUpperCase()}',
                   style: const TextStyle(
-                      fontSize: 10, color: Color(0xFF9CA3AF)),
+                      fontSize: 10, color: Gris.c400),
                 ),
               ],
             ),
@@ -1047,7 +1047,7 @@ class _ComplianceActionsWidgetState
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: const [
-            Icon(Icons.flash_on, size: 16, color: Color(0xFFF59E0B)),
+            Icon(Icons.flash_on, size: 16, color: Estado.aviso),
             SizedBox(width: 6),
             Text('Acciones de Cumplimiento',
                 style: TextStyle(
@@ -1061,7 +1061,7 @@ class _ComplianceActionsWidgetState
             return Text(
               'Suspender capacidades de pago / certificación de ${user?.name ?? ""}',
               style: const TextStyle(
-                  fontSize: 12, color: Color(0xFF6B7280)),
+                  fontSize: 12, color: Gris.c500),
             );
           }),
           const SizedBox(height: 14),
@@ -1070,18 +1070,18 @@ class _ComplianceActionsWidgetState
             initialValue: _selectedAction,
             hint: const Text('Seleccionar motivo de la suspensión...',
                 style: TextStyle(
-                    fontSize: 13, color: Color(0xFF9CA3AF))),
+                    fontSize: 13, color: Gris.c400)),
             decoration: InputDecoration(
               contentPadding: const EdgeInsets.symmetric(
                   horizontal: 12, vertical: 10),
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide:
-                      const BorderSide(color: Color(0xFFE5E7EB))),
+                      const BorderSide(color: Gris.c200)),
               enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide:
-                      const BorderSide(color: Color(0xFFE5E7EB))),
+                      const BorderSide(color: Gris.c200)),
             ),
             items: _actions
                 .map((a) => DropdownMenuItem(
@@ -1100,16 +1100,16 @@ class _ComplianceActionsWidgetState
               hintText:
                   'Añadir notas internas adicionales para el historial...',
               hintStyle: const TextStyle(
-                  fontSize: 12, color: Color(0xFF9CA3AF)),
+                  fontSize: 12, color: Gris.c400),
               contentPadding: const EdgeInsets.all(12),
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide:
-                      const BorderSide(color: Color(0xFFE5E7EB))),
+                      const BorderSide(color: Gris.c200)),
               enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                   borderSide:
-                      const BorderSide(color: Color(0xFFE5E7EB))),
+                      const BorderSide(color: Gris.c200)),
             ),
           ),
           const SizedBox(height: 14),
@@ -1135,9 +1135,9 @@ class _ComplianceActionsWidgetState
                         _notesCtrl.clear();
                       },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFB91C1C),
+                  backgroundColor: Estado.error,
                   foregroundColor: Colors.white,
-                  disabledBackgroundColor: const Color(0xFFFEE2E2),
+                  disabledBackgroundColor: Estado.errorSuave,
                   padding: const EdgeInsets.symmetric(vertical: 13),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),

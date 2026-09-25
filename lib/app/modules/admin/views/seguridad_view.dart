@@ -319,7 +319,7 @@ class _SeguridadViewState extends State<SeguridadView> {
           Container(
             width: 40, height: 40,
             decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: Estado.infoSuave,
                 borderRadius: BorderRadius.circular(10)),
             child: const Icon(Icons.verified_user_outlined, size: 20, color: _blue),
           ),
@@ -438,14 +438,14 @@ class _SeguridadViewState extends State<SeguridadView> {
 
     final (icon, iconColor, iconBg) = switch (type) {
       'pin_changed'          => (Icons.lock_reset_outlined,      _purple,                  _purpleLight),
-      'password_changed'     => (Icons.password_outlined,        _red,                     const Color(0xFFFEF2F2)),
-      'role_added'           => (Icons.person_add_outlined,      _green,                   const Color(0xFFECFDF5)),
-      'role_removed'         => (Icons.person_remove_outlined,   _red,                     const Color(0xFFFEF2F2)),
-      'role_changed'         => (Icons.manage_accounts_outlined, _blue,                    const Color(0xFFEFF6FF)),
-      'two_factor_enabled'   => (Icons.verified_user_outlined,   _blue,                    const Color(0xFFEFF6FF)),
-      'two_factor_disabled'  => (Icons.no_encryption_outlined,   const Color(0xFFF59E0B),  const Color(0xFFFFFBEB)),
-      'two_factor_verified'  => (Icons.key_outlined,             _green,                   const Color(0xFFECFDF5)),
-      _                      => (Icons.security_outlined,        Gris.c500,              const Color(0xFFF5F5F5)),
+      'password_changed'     => (Icons.password_outlined,        _red,                     Estado.errorSuave),
+      'role_added'           => (Icons.person_add_outlined,      _green,                   Estado.exitoSuave),
+      'role_removed'         => (Icons.person_remove_outlined,   _red,                     Estado.errorSuave),
+      'role_changed'         => (Icons.manage_accounts_outlined, _blue,                    Estado.infoSuave),
+      'two_factor_enabled'   => (Icons.verified_user_outlined,   _blue,                    Estado.infoSuave),
+      'two_factor_disabled'  => (Icons.no_encryption_outlined,   Estado.aviso,  Estado.avisoSuave),
+      'two_factor_verified'  => (Icons.key_outlined,             _green,                   Estado.exitoSuave),
+      _                      => (Icons.security_outlined,        Gris.c500,              Gris.c100),
     };
 
     return Padding(

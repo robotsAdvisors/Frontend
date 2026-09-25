@@ -7,6 +7,7 @@ import '../../../data/models/legal_version_model.dart';
 import '../controllers/general_admin_controller.dart';
 import 'backoffice_sidebar.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 class LegalConsentsView extends GetView<GeneralAdminController> {
   const LegalConsentsView({super.key});
@@ -134,7 +135,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
         Expanded(child: _statCard(
           icon: Icons.hourglass_empty_outlined,
           color: _amber,
-          iconBg: const Color(0xFFFFFBEB),
+          iconBg: Estado.avisoSuave,
           label: 'Pendientes revisión',
           value: '${stats?.pendingApproval ?? 0}',
         )),
@@ -142,7 +143,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
         Expanded(child: _statCard(
           icon: Icons.privacy_tip_outlined,
           color: _blue,
-          iconBg: const Color(0xFFEFF6FF),
+          iconBg: Estado.infoSuave,
           label: 'RGPD pendientes',
           value: gdprPending.toString(),
         )),
@@ -197,7 +198,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: const BoxDecoration(
-            color: Color(0xFFFAFAFB),
+            color: Gris.c50,
             borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
           ),
           child: const Row(children: [
@@ -212,11 +213,10 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
         Obx(() {
           final consents = controller.legalConsents;
           if (consents.isEmpty) {
-            return const Padding(
-              padding: EdgeInsets.all(32),
-              child: Center(
-                  child: Text('Sin consentimientos registrados',
-                      style: TextStyle(fontSize: 13, color: Gris.c500))),
+            return const VacioPanel(
+              mensaje: 'Sin consentimientos',
+              detalle: 'Aquí aparecerá lo que cada usuario ha aceptado y cuándo.',
+              icono: Icons.fact_check_outlined,
             );
           }
           return Column(
@@ -233,7 +233,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
     final (label, color, bg) = _statusBadge(c.status);
     final estaActivo = c.status.toLowerCase() == 'active';
     return Container(
-      color: even ? Colors.white : const Color(0xFFFAFAFB),
+      color: even ? Colors.white : Gris.c50,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(children: [
         Expanded(
@@ -280,7 +280,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: const BoxDecoration(
-            color: Color(0xFFFAFAFB),
+            color: Gris.c50,
             borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
           ),
           child: const Row(children: [
@@ -296,11 +296,10 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
         Obx(() {
           final requests = controller.dataSubjectRequests;
           if (requests.isEmpty) {
-            return const Padding(
-              padding: EdgeInsets.all(32),
-              child: Center(
-                  child: Text('Sin solicitudes RGPD activas',
-                      style: TextStyle(fontSize: 13, color: Gris.c500))),
+            return const VacioPanel(
+              mensaje: 'Sin solicitudes activas',
+              detalle: 'No hay peticiones de acceso, rectificación o supresión.',
+              icono: Icons.privacy_tip_outlined,
             );
           }
           return Column(
@@ -319,7 +318,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
     final urgentColor =
         daysLeft != null && daysLeft <= 5 ? _red : Gris.c600;
     return Container(
-      color: even ? Colors.white : const Color(0xFFFAFAFB),
+      color: even ? Colors.white : Gris.c50,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(children: [
         Expanded(
@@ -368,9 +367,12 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: _border),
           ),
-          child: const Center(
-              child: Text('Sin documentos legales',
-                  style: TextStyle(fontSize: 13, color: Gris.c500))),
+          child: const VacioPanel(
+            mensaje: 'Sin documentos legales',
+            detalle: 'Publica los términos, la privacidad y la política de '
+                'cookies para que los usuarios puedan aceptarlos.',
+            icono: Icons.gavel_outlined,
+          ),
         );
       }
       return Wrap(
@@ -389,7 +391,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-            color: v.isActive ? _border : const Color(0xFFFEF3C7)),
+            color: v.isActive ? _border : Estado.avisoSuave),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -409,8 +411,8 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
               v.isActive ? 'Activo' : 'Borrador',
               v.isActive ? _green : _amber,
               v.isActive
-                  ? const Color(0xFFECFDF5)
-                  : const Color(0xFFFFFBEB),
+                  ? Estado.exitoSuave
+                  : Estado.avisoSuave,
             ),
           ]),
           const SizedBox(height: 4),
@@ -494,7 +496,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
                   _badge(
                     'v${v.currentVersion}',
                     Gris.c700,
-                    const Color(0xFFF3F4F6),
+                    Gris.c100,
                   ),
                 ]),
                 const SizedBox(height: 4),
@@ -812,16 +814,16 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
 
   (String, Color, Color) _statusBadge(String status) {
     return switch (status.toLowerCase()) {
-      'active'      => ('Aceptado',   _green,  const Color(0xFFECFDF5)),
-      'withdrawn'   => ('Retirado',   _red,    const Color(0xFFFEF2F2)),
-      'accepted'    => ('Aceptado',   _green,  const Color(0xFFECFDF5)),
-      'rejected'    => ('Rechazado',  _red,    const Color(0xFFFEF2F2)),
-      'expired'     => ('Expirado',   Gris.c500, const Color(0xFFF5F5F5)),
-      'pending'     => ('Pendiente',  _amber,  const Color(0xFFFFFBEB)),
-      'in_progress' => ('En proceso', _blue,   const Color(0xFFEFF6FF)),
-      'completed'   => ('Completado', _green,  const Color(0xFFECFDF5)),
+      'active'      => ('Aceptado',   _green,  Estado.exitoSuave),
+      'withdrawn'   => ('Retirado',   _red,    Estado.errorSuave),
+      'accepted'    => ('Aceptado',   _green,  Estado.exitoSuave),
+      'rejected'    => ('Rechazado',  _red,    Estado.errorSuave),
+      'expired'     => ('Expirado',   Gris.c500, Gris.c100),
+      'pending'     => ('Pendiente',  _amber,  Estado.avisoSuave),
+      'in_progress' => ('En proceso', _blue,   Estado.infoSuave),
+      'completed'   => ('Completado', _green,  Estado.exitoSuave),
       _             => (status.isEmpty ? '—' : status,
-                        Gris.c500, const Color(0xFFF5F5F5)),
+                        Gris.c500, Gris.c100),
     };
   }
 

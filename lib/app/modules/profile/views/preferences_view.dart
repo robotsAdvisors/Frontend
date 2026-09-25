@@ -143,7 +143,7 @@ class _PreferencesViewState extends State<PreferencesView> {
           GestureDetector(
             onTap: () => Get.back(),
             child: const Icon(Icons.close,
-                size: 22, color: Color(0xFF111827)),
+                size: 22, color: Gris.c900),
           ),
           const Expanded(
             child: Text(
@@ -161,10 +161,10 @@ class _PreferencesViewState extends State<PreferencesView> {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               border: Border.all(
-                  color: const Color(0xFFD1D5DB), width: 1.5),
+                  color: Gris.c300, width: 1.5),
             ),
             child: const Icon(Icons.question_mark_rounded,
-                size: 14, color: Color(0xFF6B7280)),
+                size: 14, color: Gris.c500),
           ),
         ],
       ),
@@ -197,7 +197,7 @@ class _PreferencesViewState extends State<PreferencesView> {
       title: 'Alert Types',
       children: [
         _alertRow(
-          iconBg: const Color(0xFF8B5CF6),
+          iconBg: Violeta.c500,
           icon: Icons.shield_outlined,
           label: 'Police presence',
           key: 'police_alert',
@@ -218,14 +218,14 @@ class _PreferencesViewState extends State<PreferencesView> {
         ),
         _divider(),
         _alertRow(
-          iconBg: const Color(0xFFD97706),
+          iconBg: Estado.aviso,
           icon: Icons.price_change_outlined,
           label: 'Marketplace price drops',
           key: 'marketplace_alert',
         ),
         _divider(),
         _alertRow(
-          iconBg: const Color(0xFF7C3AED),
+          iconBg: Violeta.c600,
           icon: Icons.workspace_premium_outlined,
           label: 'New reward challenges',
           key: 'rewards_alert',
@@ -273,7 +273,7 @@ class _PreferencesViewState extends State<PreferencesView> {
                 style: const TextStyle(
                     fontSize: 17,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF111827))),
+                    color: Gris.c900)),
           ),
           ...children,
         ],
@@ -298,11 +298,11 @@ class _PreferencesViewState extends State<PreferencesView> {
                     style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFF111827))),
+                        color: Gris.c900)),
                 const SizedBox(height: 2),
                 Text(subtitle,
                     style: const TextStyle(
-                        fontSize: 12, color: Color(0xFF6B7280))),
+                        fontSize: 12, color: Gris.c500)),
               ],
             ),
           ),
@@ -337,7 +337,7 @@ class _PreferencesViewState extends State<PreferencesView> {
                 style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
-                    color: Color(0xFF111827))),
+                    color: Gris.c900)),
           ),
           _switch(key),
         ],
@@ -352,7 +352,7 @@ class _PreferencesViewState extends State<PreferencesView> {
       activeColor: Colors.white,
       activeTrackColor: _purple,
       inactiveThumbColor: Colors.white,
-      inactiveTrackColor: const Color(0xFFD1D5DB),
+      inactiveTrackColor: Gris.c300,
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
     );
   }
@@ -361,7 +361,7 @@ class _PreferencesViewState extends State<PreferencesView> {
       height: 1,
       indent: 16,
       endIndent: 16,
-      color: Color(0xFFF3F4F6));
+      color: Gris.c100);
 
   Widget _saveButton() {
     return SafeArea(

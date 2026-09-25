@@ -68,18 +68,18 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
         leading: GestureDetector(
           onTap: () => Get.back(),
           child: const Icon(Icons.arrow_back,
-              color: Color(0xFF111827), size: 22),
+              color: Gris.c900, size: 22),
         ),
         title: const Text(
           'Reset Password',
           style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
-              color: Color(0xFF111827)),
+              color: Gris.c900),
         ),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1),
-          child: Container(color: const Color(0xFFE5E7EB), height: 1),
+          child: Container(color: Gris.c200, height: 1),
         ),
       ),
       body: SingleChildScrollView(
@@ -105,7 +105,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
               style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF111827)),
+                  color: Gris.c900),
             ),
             const SizedBox(height: 12),
             const Text(
@@ -113,7 +113,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontSize: 14,
-                  color: Color(0xFF6B7280),
+                  color: Gris.c500,
                   height: 1.6),
             ),
             const SizedBox(height: 40),
@@ -133,7 +133,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
               controller: _emailCtrl,
               keyboardType: TextInputType.emailAddress,
               style: const TextStyle(
-                  fontSize: 15, color: Color(0xFF111827)),
+                  fontSize: 15, color: Gris.c900),
               decoration: InputDecoration(
                 hintText: 'name@example.com',
                 hintStyle: TextStyle(
@@ -147,12 +147,12 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide:
-                      const BorderSide(color: Color(0xFFD1D5DB)),
+                      const BorderSide(color: Gris.c300),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide:
-                      const BorderSide(color: Color(0xFFD1D5DB)),
+                      const BorderSide(color: Gris.c300),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),

@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import '../../../../utils/constants.dart';
 import '../../../components/custom_icon_button.dart';
 import '../controllers/product_details_controller.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class ProductDetailsView extends GetView<ProductDetailsController> {
   const ProductDetailsView({Key? key}) : super(key: key);
@@ -232,7 +233,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
             Text(
               _formatPoints(product.price),
               style: const TextStyle(
-                color: Color(0xFFF59E0B),
+                color: Estado.aviso,
                 fontSize: 42,
                 fontWeight: FontWeight.w800,
                 height: 1.0,
@@ -350,7 +351,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
               ),
             ),
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF7C3AED),
+              backgroundColor: Violeta.c600,
               elevation: 0,
             ),
           ).animate().fade().slideY(
@@ -471,7 +472,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                   Text(
                     _formatPoints(product.price),
                     style: const TextStyle(
-                      color: Color(0xFFF59E0B),
+                      color: Estado.aviso,
                       fontSize: 36,
                       fontWeight: FontWeight.w800,
                       height: 1.0,
@@ -562,7 +563,7 @@ class ProductDetailsView extends GetView<ProductDetailsController> {
                         fontSize: 15),
                   ),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF7C3AED),
+                    backgroundColor: Violeta.c600,
                     elevation: 0,
                   ),
                 ),

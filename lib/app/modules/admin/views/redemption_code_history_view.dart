@@ -20,9 +20,9 @@ class RedemptionCodeHistoryView extends StatefulWidget {
 class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
   final AdminController _ctrl = Get.find<AdminController>();
 
-  static const _purple      = Color(0xFF7C3AED);
-  static const _purpleLight = Color(0xFFEDE9FE);
-  static const _bg          = Color(0xFFF5F3FF);
+  static const _purple      = Violeta.c600;
+  static const _purpleLight = Violeta.c100;
+  static const _bg          = Violeta.c50;
 
   // tabs: 0 = Validar, 1 = Panel (historial)
   int _mainTab = 0;
@@ -146,7 +146,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                       return Text(_ctrl.currentStore.name,
                           style: const TextStyle(
                               fontSize: 13, fontWeight: FontWeight.w800,
-                              color: Color(0xFF111827)),
+                              color: Gris.c900),
                           maxLines: 1, overflow: TextOverflow.ellipsis);
                     }),
                     Obx(() {
@@ -192,7 +192,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                           : 'Admin LetDem',
                       style: const TextStyle(fontSize: 12,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF111827)),
+                          color: Gris.c900),
                       maxLines: 1, overflow: TextOverflow.ellipsis),
                   Text(
                     _ctrl.currentStore.subtitle.isNotEmpty
@@ -301,16 +301,16 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
       padding: const EdgeInsets.symmetric(horizontal: 24),
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(bottom: BorderSide(color: Color(0xFFEEEEEE))),
+        border: Border(bottom: BorderSide(color: Gris.c200)),
       ),
       child: Row(children: [
         _topTab('Validación', 0),
         const SizedBox(width: 20),
         _topTab('Panel', 1),
         const Spacer(),
-        const Icon(Icons.settings_outlined, size: 20, color: Color(0xFF374151)),
+        const Icon(Icons.settings_outlined, size: 20, color: Gris.c700),
         const SizedBox(width: 14),
-        const Icon(Icons.notifications_outlined, size: 20, color: Color(0xFF374151)),
+        const Icon(Icons.notifications_outlined, size: 20, color: Gris.c700),
         const SizedBox(width: 14),
         CircleAvatar(
           radius: 16, backgroundColor: _purpleLight,
@@ -365,7 +365,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
         children: [
           const Text('Validar Nuevo Canje',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800,
-                  color: Color(0xFF111827))),
+                  color: Gris.c900)),
           const SizedBox(height: 6),
           const Text(
             'Introduce el código de canje o el número de tarjeta del cliente para comenzar.',
@@ -385,13 +385,13 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF9FAFB),
+                  color: Gris.c50,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: const Color(0xFFE5E7EB))),
+                  border: Border.all(color: Gris.c200)),
                 child: TextField(
                   controller: _codeCtrl,
                   style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600,
-                      letterSpacing: 1, color: Color(0xFF111827)),
+                      letterSpacing: 1, color: Gris.c900),
                   decoration: const InputDecoration.collapsed(
                       hintText: 'L STR - XXXX - X',
                       hintStyle: TextStyle(color: Gris.c500,
@@ -419,7 +419,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
             if (err.isEmpty) return const SizedBox.shrink();
             return Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text(err, style: const TextStyle(fontSize: 12, color: Color(0xFFDC2626))));
+              child: Text(err, style: const TextStyle(fontSize: 12, color: Estado.error)));
           }),
 
           // El PIN, junto al codigo y visible desde el principio. Estaba en el
@@ -434,15 +434,15 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
               decoration: BoxDecoration(
-                color: const Color(0xFFF9FAFB),
+                color: Gris.c50,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: const Color(0xFFE5E7EB))),
+                border: Border.all(color: Gris.c200)),
               child: TextField(
                 controller: _pinCtrl,
                 obscureText: true,
                 keyboardType: TextInputType.number,
                 style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600,
-                    letterSpacing: 3, color: Color(0xFF111827)),
+                    letterSpacing: 3, color: Gris.c900),
                 decoration: const InputDecoration.collapsed(
                     hintText: '••••',
                     hintStyle: TextStyle(color: Gris.c500,
@@ -516,23 +516,23 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
-                              color: const Color(0xFFD1FAE5),
+                              color: Estado.exitoSuave,
                               borderRadius: BorderRadius.circular(12)),
                           child: Text(redemptionCode.customerBadge!,
                               style: const TextStyle(fontSize: 10,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFF059669))))
+                                  color: Estado.exito)))
                       else if (redemptionCode.paymentVerified)
                         Container(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
-                              color: const Color(0xFFD1FAE5),
+                              color: Estado.exitoSuave,
                               borderRadius: BorderRadius.circular(12)),
                           child: const Text('Verificado',
                               style: TextStyle(fontSize: 10,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFF059669)))),
+                                  color: Estado.exito))),
                     ]),
                     Text(alias,
                         style: const TextStyle(
@@ -561,8 +561,8 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFFF9FAFB), borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: const Color(0xFFE5E7EB))),
+              color: Gris.c50, borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: Gris.c200)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('INSTRUCCIONES RÁPIDAS',
                   style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
@@ -591,7 +591,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                   fontWeight: FontWeight.w700, color: Colors.white)))),
         const SizedBox(width: 10),
         Expanded(child: Text(text,
-            style: const TextStyle(fontSize: 12, color: Color(0xFF374151)))),
+            style: const TextStyle(fontSize: 12, color: Gris.c700))),
       ]),
     );
   }
@@ -616,7 +616,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                 const SizedBox(height: 20),
                 const Text('Escanea o ingresa un código',
                     style: TextStyle(fontSize: 16,
-                        fontWeight: FontWeight.w700, color: Color(0xFF111827))),
+                        fontWeight: FontWeight.w700, color: Gris.c900)),
                 const SizedBox(height: 8),
                 const Text(
                   'Los detalles del premio y el titular\naparecerán aquí.',
@@ -640,7 +640,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
         child: Container(
           decoration: BoxDecoration(
             color: Colors.white, borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFE5E7EB))),
+            border: Border.all(color: Gris.c200)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             // ── Product image + Disponible badge ──────────────────────
             Stack(children: [
@@ -658,8 +658,8 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                       horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                       color: isAvailable
-                          ? const Color(0xFF059669)
-                          : const Color(0xFFDC2626),
+                          ? Estado.exito
+                          : Estado.error,
                       borderRadius: BorderRadius.circular(20)),
                   child: Text(
                     isAvailable ? 'Disponible'
@@ -694,7 +694,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                       Container(
                         width: 18, height: 18,
                         decoration: const BoxDecoration(
-                            color: Color(0xFFF59E0B), shape: BoxShape.circle),
+                            color: Estado.aviso, shape: BoxShape.circle),
                         child: const Icon(Icons.star,
                             size: 11, color: Colors.white)),
                     ]),
@@ -712,8 +712,8 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                       style: TextStyle(
                           fontSize: 13, fontWeight: FontWeight.w600,
                           color: isAvailable
-                              ? const Color(0xFF059669)
-                              : const Color(0xFFDC2626))),
+                              ? Estado.exito
+                              : Estado.error)),
                   ]),
                 // Como pago el cliente. Un pedido cubierto entero con
                 // puntos se anunciaba como "pago verificado de 24,99 EUR" sin
@@ -756,12 +756,12 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                     const SizedBox(height: 8),
                     const Row(children: [
                       Icon(Icons.check_circle, size: 14,
-                          color: Color(0xFF059669)),
+                          color: Estado.exito),
                       SizedBox(width: 6),
                       Text('Pago verificado con éxito',
                           style: TextStyle(fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF059669))),
+                              color: Estado.exito)),
                     ]),
                   ],
                 ],
@@ -847,7 +847,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
         Icon(icon, size: 16, color: color ?? _purple),
         const SizedBox(width: 8),
         Text(text, style: TextStyle(fontSize: 12,
-            color: color ?? const Color(0xFF374151),
+            color: color ?? Gris.c700,
             fontWeight: FontWeight.w500)),
       ]),
     );
@@ -929,7 +929,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Historial de Operaciones',
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800,
-                  color: Color(0xFF111827))),
+                  color: Gris.c900)),
           SizedBox(height: 2),
           Text('Registro completo de canjes, entregas y eventos por tienda.',
               style: TextStyle(fontSize: 13, color: Gris.c500)),
@@ -944,7 +944,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
             hintText: 'Buscar alias, premio o referencia...',
             hintStyle: TextStyle(fontSize: 12, color: Gris.c400),
             prefixIcon: Icon(Icons.search, size: 16, color: Gris.c400),
-            filled: true, fillColor: const Color(0xFFF5F5F5), isDense: true,
+            filled: true, fillColor: Gris.c100, isDense: true,
             contentPadding: const EdgeInsets.symmetric(vertical: 10),
             border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(50),
@@ -972,7 +972,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                       _ctrl.loadRedemptionCodesForDate('');
                     })
                 : null,
-            filled: true, fillColor: const Color(0xFFF5F5F5), isDense: true,
+            filled: true, fillColor: Gris.c100, isDense: true,
             contentPadding: const EdgeInsets.symmetric(vertical: 10),
             border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(50),
@@ -1000,11 +1000,11 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
             ? const SizedBox(width: 13, height: 13,
                 child: CircularProgressIndicator(strokeWidth: 2))
             : const Icon(Icons.download_outlined, size: 15,
-                color: Color(0xFF374151)),
+                color: Gris.c700),
         label: const Text('Exportar CSV',
-            style: TextStyle(fontSize: 12, color: Color(0xFF374151))),
+            style: TextStyle(fontSize: 12, color: Gris.c700)),
         style: OutlinedButton.styleFrom(
-          side: const BorderSide(color: Color(0xFFD1D5DB)),
+          side: const BorderSide(color: Gris.c300),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
       )),
@@ -1017,7 +1017,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white, borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: Gris.c200),
         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 8, offset: const Offset(0, 2))]),
       child: Column(children: [
@@ -1028,7 +1028,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
             padding: const EdgeInsets.symmetric(vertical: 48),
             child: Center(child: Column(children: [
               const Icon(Icons.receipt_long_outlined,
-                  size: 40, color: Color(0xFFD1D5DB)),
+                  size: 40, color: Gris.c300),
               const SizedBox(height: 12),
               Text(
                 _search.isNotEmpty || _dateFilter.isNotEmpty
@@ -1055,7 +1055,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
 
     return Container(
       decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: Color(0xFFF3F4F6)))),
+          border: Border(bottom: BorderSide(color: Gris.c100))),
       padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
       child: Row(children: [
         ...List.generate(labels.length, (i) {
@@ -1077,7 +1077,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                   decoration: BoxDecoration(
-                      color: sel ? _purpleLight : const Color(0xFFF3F4F6),
+                      color: sel ? _purpleLight : Gris.c100,
                       borderRadius: BorderRadius.circular(12)),
                   child: Text('${counts[i]}',
                       style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
@@ -1106,7 +1106,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 11),
       decoration: const BoxDecoration(
         color: Color(0xFFFAFAFA),
-        border: Border(bottom: BorderSide(color: Color(0xFFF3F4F6)))),
+        border: Border(bottom: BorderSide(color: Gris.c100))),
       child: const Row(children: [
         SizedBox(width: 110, child: Text('FECHA', style: style)),
         Expanded(flex: 2, child: Text('USUARIO ALIAS', style: style)),
@@ -1137,19 +1137,19 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
 
     Color statusBg; Color statusFg; String statusLabel;
     if (v.isRedeemed) {
-      statusBg = const Color(0xFFECFDF5); statusFg = const Color(0xFF059669);
+      statusBg = Estado.exitoSuave; statusFg = Estado.exito;
       statusLabel = 'Entregado';
     } else if (v.isIncident) {
-      statusBg = const Color(0xFFFEF2F2); statusFg = const Color(0xFFDC2626);
+      statusBg = Estado.errorSuave; statusFg = Estado.error;
       statusLabel = 'Incidencia';
     } else if (v.isExpired) {
-      statusBg = const Color(0xFFF3F4F6); statusFg = const Color(0xFF6B7280);
+      statusBg = Gris.c100; statusFg = Gris.c500;
       statusLabel = 'Expirado';
     } else if (v.isInProgress) {
-      statusBg = const Color(0xFFDBEAFE); statusFg = const Color(0xFF1D4ED8);
+      statusBg = Estado.infoSuave; statusFg = Estado.info;
       statusLabel = 'En proceso';
     } else {
-      statusBg = const Color(0xFFFFF7ED); statusFg = const Color(0xFFD97706);
+      statusBg = Estado.avisoSuave; statusFg = Estado.aviso;
       statusLabel = 'Pendiente';
     }
 
@@ -1164,7 +1164,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                 crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(_fmtDate(eventDate.toLocal()),
                   style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600,
-                      color: Color(0xFF111827))),
+                      color: Gris.c900)),
               Text(_fmtTime(eventDate.toLocal()),
                   style: const TextStyle(fontSize: 10, color: Gris.c500)),
             ])),
@@ -1178,7 +1178,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
               const SizedBox(width: 8),
               Expanded(child: Text(alias,
                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
-                      color: Color(0xFF111827)),
+                      color: Gris.c900),
                   overflow: TextOverflow.ellipsis)),
             ])),
 
@@ -1187,13 +1187,13 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                 crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(productName,
                   style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
-                      color: Color(0xFF111827)),
+                      color: Gris.c900),
                   overflow: TextOverflow.ellipsis, maxLines: 1),
               const SizedBox(height: 2),
               Text(
                 pts > 0 ? '${_fmtNum(pts)} Pts' : (isPending ? 'Pendiente' : '—'),
                 style: TextStyle(fontSize: 11,
-                    color: pts > 0 ? const Color(0xFF7C3AED) : Gris.c500,
+                    color: pts > 0 ? Violeta.c600 : Gris.c500,
                     fontWeight: pts > 0 ? FontWeight.w700 : FontWeight.normal)),
             ])),
 
@@ -1211,14 +1211,14 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
               if (hasWarning)
                 const Padding(padding: EdgeInsets.only(right: 4),
                     child: Icon(Icons.warning_amber_rounded, size: 14,
-                        color: Color(0xFFD97706))),
+                        color: Estado.aviso)),
               Expanded(child: Text(ref,
                   style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: hasWarning
-                          ? const Color(0xFFD97706)
-                          : const Color(0xFF374151)),
+                          ? Estado.aviso
+                          : Gris.c700),
                   overflow: TextOverflow.ellipsis)),
             ])),
 
@@ -1228,7 +1228,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
           ]),
         ),
       ),
-      const Divider(height: 1, color: Color(0xFFF3F4F6)),
+      const Divider(height: 1, color: Gris.c100),
     ]);
   }
 
@@ -1359,14 +1359,14 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Colors.white, borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(color: Gris.c200),
         boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 8, offset: const Offset(0, 2))]),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           const Expanded(child: Text('Canjes por estado',
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700,
-                  color: Color(0xFF111827)))),
+                  color: Gris.c900))),
           const Icon(Icons.info_outline, size: 16, color: Gris.c500),
         ]),
         const SizedBox(height: 20),
@@ -1378,35 +1378,35 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
               child: Row(children: [
                 if (pEntregados > 0)
                   Expanded(flex: (pEntregados * 100).round(),
-                      child: const ColoredBox(color: Color(0xFF059669))),
+                      child: const ColoredBox(color: Estado.exito)),
                 if (pPendientes > 0)
                   Expanded(flex: (pPendientes * 100).round(),
-                      child: const ColoredBox(color: Color(0xFFD97706))),
+                      child: const ColoredBox(color: Estado.aviso)),
                 if (pExpirados > 0)
                   Expanded(flex: (pExpirados * 100).round(),
-                      child: const ColoredBox(color: Color(0xFF9CA3AF))),
+                      child: const ColoredBox(color: Gris.c400)),
               ]),
             ),
           ),
           const SizedBox(height: 20),
         ],
         _statusLegendRow(
-          color: const Color(0xFF059669), label: 'Entregados',
+          color: Estado.exito, label: 'Entregados',
           count: entregados, pct: pEntregados),
         const SizedBox(height: 12),
         _statusLegendRow(
-          color: const Color(0xFFD97706), label: 'Pendientes',
+          color: Estado.aviso, label: 'Pendientes',
           count: pendientes, pct: pPendientes),
         const SizedBox(height: 12),
         _statusLegendRow(
-          color: const Color(0xFF9CA3AF), label: 'Expirados',
+          color: Gris.c400, label: 'Expirados',
           count: expirados, pct: pExpirados),
         const SizedBox(height: 20),
         const Divider(height: 1),
         const SizedBox(height: 14),
         Row(children: [
           Text('$total', style: const TextStyle(fontSize: 28,
-              fontWeight: FontWeight.w800, color: Color(0xFF111827))),
+              fontWeight: FontWeight.w800, color: Gris.c900)),
           const SizedBox(width: 8),
           const Text('Canjes totales',
               style: TextStyle(fontSize: 13, color: Gris.c500)),
@@ -1427,10 +1427,10 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
           decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
       const SizedBox(width: 10),
       Expanded(child: Text(label,
-          style: const TextStyle(fontSize: 13, color: Color(0xFF374151)))),
+          style: const TextStyle(fontSize: 13, color: Gris.c700))),
       Text('$count',
           style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700,
-              color: Color(0xFF111827))),
+              color: Gris.c900)),
       const SizedBox(width: 10),
       SizedBox(width: 38,
           child: Text(pctStr, textAlign: TextAlign.right,
@@ -1451,13 +1451,13 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
           color: Colors.white, borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFE5E7EB)),
+          border: Border.all(color: Gris.c200),
           boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.03),
               blurRadius: 8, offset: const Offset(0, 2))]),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('Premios más canjeados',
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700,
-                  color: Color(0xFF111827))),
+                  color: Gris.c900)),
           const SizedBox(height: 20),
           if (items.isEmpty)
             const Padding(
@@ -1478,7 +1478,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                     Expanded(child: Text(name,
                         style: const TextStyle(fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF111827)),
+                            color: Gris.c900),
                         overflow: TextOverflow.ellipsis)),
                     const SizedBox(width: 8),
                     Text('$count canjes',
@@ -1492,9 +1492,9 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                         child: LinearProgressIndicator(
                           value: barFrac.clamp(0.0, 1.0),
                           minHeight: 6,
-                          backgroundColor: const Color(0xFFF3F4F6),
+                          backgroundColor: Gris.c100,
                           valueColor: const AlwaysStoppedAnimation<Color>(
-                              Color(0xFF7C3AED))),
+                              Violeta.c600)),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -1523,7 +1523,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
       onTap: onTap,
       child: Container(width: 32, height: 32,
         decoration: BoxDecoration(
-            border: Border.all(color: const Color(0xFFE5E7EB)),
+            border: Border.all(color: Gris.c200),
             borderRadius: BorderRadius.circular(8)),
         child: Icon(icon, size: 18,
             color: onTap != null ? Colors.black87 : Gris.c300)),
@@ -1538,7 +1538,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
         margin: const EdgeInsets.symmetric(horizontal: 2),
         decoration: BoxDecoration(
           color: current ? _purple : Colors.transparent,
-          border: Border.all(color: current ? _purple : const Color(0xFFE5E7EB)),
+          border: Border.all(color: current ? _purple : Gris.c200),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Center(child: Text('$n',

@@ -108,7 +108,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                     Text(_ctrl.currentStore.name,
                         style: const TextStyle(fontSize: 13,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF111827)),
+                            color: Gris.c900),
                         maxLines: 1, overflow: TextOverflow.ellipsis),
                     Text(
                       _ctrl.currentStore.subtitle.isNotEmpty
@@ -214,7 +214,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
       padding: const EdgeInsets.symmetric(horizontal: 28),
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(bottom: BorderSide(color: Color(0xFFEEEEEE)))),
+        border: Border(bottom: BorderSide(color: Gris.c200))),
       child: Row(children: [
         const Text('Configuración',
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800,
@@ -227,7 +227,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
               hintText: 'Buscar ajuste...',
               hintStyle: TextStyle(fontSize: 13, color: Gris.c400),
               prefixIcon: Icon(Icons.search, size: 18, color: Gris.c400),
-              filled: true, fillColor: const Color(0xFFF5F5F5), isDense: true,
+              filled: true, fillColor: Gris.c100, isDense: true,
               contentPadding: const EdgeInsets.symmetric(vertical: 9),
               border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(50),
@@ -235,7 +235,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
           ),
         ),
         const SizedBox(width: 16),
-        const Icon(Icons.upload_outlined, size: 22, color: Color(0xFF374151)),
+        const Icon(Icons.upload_outlined, size: 22, color: Gris.c700),
         const SizedBox(width: 16),
         Obx(() {
           _ctrl.storeId.value;
@@ -260,7 +260,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
       const SizedBox(width: 10),
       Text(label,
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700,
-              color: Color(0xFF111827))),
+              color: Gris.c900)),
     ]);
   }
 
@@ -271,7 +271,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
         color: Colors.white, borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB))),
+        border: Border.all(color: Gris.c200)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SizedBox(width: 200, child: _bannerLogoColumn()),
         const SizedBox(width: 28),
@@ -442,7 +442,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
           decoration: BoxDecoration(
             color: const Color(0xFFE8F4FD),
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: const Color(0xFFE5E7EB))),
+            border: Border.all(color: Gris.c200)),
           child: Stack(children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(10),
@@ -483,7 +483,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
             const Icon(Icons.place_outlined, size: 13, color: _purple),
             const SizedBox(width: 4),
             Expanded(child: Text(_geocodedAddress!,
-                style: const TextStyle(fontSize: 11, color: Color(0xFF374151)))),
+                style: const TextStyle(fontSize: 11, color: Gris.c700))),
           ]),
         ],
       ]);
@@ -526,7 +526,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
       Container(
         decoration: BoxDecoration(
           color: Colors.white, borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFE5E7EB))),
+          border: Border.all(color: Gris.c200)),
         child: Column(children: [
           _usersHeader(),
           const Divider(height: 1),
@@ -588,7 +588,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
           Expanded(flex: 2, child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-              color: isPriv ? _purpleLight : const Color(0xFFF3F4F6),
+              color: isPriv ? _purpleLight : Gris.c100,
               borderRadius: BorderRadius.circular(20)),
             child: Text(user.roleLabel,
                 style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600,
@@ -639,7 +639,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: Colors.white, borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFE5E7EB))),
+          border: Border.all(color: Gris.c200)),
         child: Column(children: [
           // PIN row
           Row(children: [
@@ -699,7 +699,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: Colors.white, borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: const Color(0xFFE5E7EB))),
+          border: Border.all(color: Gris.c200)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           _labeledField('CIF / NIF', child: _textField(_fiscalIdCtrl)),
           const SizedBox(height: 16),
@@ -743,7 +743,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
       padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
       decoration: const BoxDecoration(
         color: Colors.white,
-        border: Border(top: BorderSide(color: Color(0xFFEEEEEE)))),
+        border: Border(top: BorderSide(color: Gris.c200))),
       child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
         TextButton(
           onPressed: () => setState(() => _populateForm()),
@@ -779,7 +779,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
       Row(children: [
         Text(label,
             style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500,
-                color: Color(0xFF374151))),
+                color: Gris.c700)),
         if (trailing != null) ...[const Spacer(), trailing],
       ]),
       const SizedBox(height: 6),
@@ -794,20 +794,20 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
       style: const TextStyle(fontSize: 13),
       decoration: InputDecoration(
         filled: true,
-        fillColor: enabled ? Colors.white : const Color(0xFFF9F9F9),
+        fillColor: enabled ? Colors.white : Gris.c50,
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
+            borderSide: const BorderSide(color: Gris.c200)),
         enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
+            borderSide: const BorderSide(color: Gris.c200)),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide: const BorderSide(color: _purple, width: 1.5)),
         disabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-            borderSide: const BorderSide(color: Color(0xFFEEEEEE)))));
+            borderSide: const BorderSide(color: Gris.c200))));
   }
 
   Widget _dropdown({
@@ -819,7 +819,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
       height: 46, padding: const EdgeInsets.symmetric(horizontal: 12),
       decoration: BoxDecoration(
         color: Colors.white, borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: const Color(0xFFE5E7EB))),
+        border: Border.all(color: Gris.c200)),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: (value != null && items.contains(value)) ? value : null,
@@ -829,10 +829,10 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
           items: items.map((e) =>
               DropdownMenuItem(value: e, child: Text(e,
                   style: const TextStyle(fontSize: 13,
-                      color: Color(0xFF374151))))).toList(),
+                      color: Gris.c700)))).toList(),
           onChanged: onChanged,
           icon: const Icon(Icons.keyboard_arrow_down, size: 18, color: Gris.c500),
-          style: const TextStyle(fontSize: 13, color: Color(0xFF374151)))));
+          style: const TextStyle(fontSize: 13, color: Gris.c700))));
   }
 
   // ─── ACTIONS ──────────────────────────────────────────────────────────────
@@ -890,9 +890,9 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF9FAFB),
+                    color: Gris.c50,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: const Color(0xFFE5E7EB))),
+                    border: Border.all(color: Gris.c200)),
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start, children: [
                     const Text('Coordenadas encontradas:',
@@ -1026,12 +1026,12 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                   const SizedBox(height: 14),
                   Row(children: [
                     const Icon(Icons.error_outline,
-                        size: 16, color: Color(0xFFDC2626)),
+                        size: 16, color: Estado.error),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(error,
                           style: const TextStyle(
-                              fontSize: 13, color: Color(0xFFDC2626))),
+                              fontSize: 13, color: Estado.error)),
                     ),
                   ]),
                 ],
@@ -1147,7 +1147,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: const Color(0xFFE5E7EB))),
+                border: Border.all(color: Gris.c200)),
               child: DropdownButtonHideUnderline(
                 child: DropdownButton<String>(
                   value: role, isExpanded: true,

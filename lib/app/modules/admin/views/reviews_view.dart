@@ -16,9 +16,9 @@ class ReviewsView extends StatefulWidget {
 }
 
 class _ReviewsViewState extends State<ReviewsView> {
-  static const _purple      = Color(0xFF7C3AED);
-  static const _purpleLight = Color(0xFFEDE9FE);
-  static const _bg          = Color(0xFFF5F3FF);
+  static const _purple      = Violeta.c600;
+  static const _purpleLight = Violeta.c100;
+  static const _bg          = Violeta.c50;
 
   late final AdminController   _admin;
   late final ReviewsController _ctrl;
@@ -66,7 +66,7 @@ class _ReviewsViewState extends State<ReviewsView> {
                   return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(_admin.currentStore.name,
                         style: const TextStyle(fontSize: 13,
-                            fontWeight: FontWeight.w800, color: Color(0xFF111827)),
+                            fontWeight: FontWeight.w800, color: Gris.c900),
                         maxLines: 1, overflow: TextOverflow.ellipsis),
                     Text(_admin.currentStore.subtitle.isNotEmpty
                         ? _admin.currentStore.subtitle : 'Gestión de Tienda',
@@ -188,11 +188,11 @@ class _ReviewsViewState extends State<ReviewsView> {
       padding: const EdgeInsets.symmetric(horizontal: 24),
       decoration: const BoxDecoration(
           color: Colors.white,
-          border: Border(bottom: BorderSide(color: Color(0xFFEEEEEE)))),
+          border: Border(bottom: BorderSide(color: Gris.c200))),
       child: Row(children: [
         const Text('Reseñas de la Tienda',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800,
-                color: Color(0xFF111827))),
+                color: Gris.c900)),
         const SizedBox(width: 20),
         Expanded(
           child: SizedBox(
@@ -202,7 +202,7 @@ class _ReviewsViewState extends State<ReviewsView> {
                 hintText: 'Buscar en mis Reseñas...',
                 hintStyle: TextStyle(fontSize: 13, color: Gris.c400),
                 prefixIcon: Icon(Icons.search, size: 18, color: Gris.c400),
-                filled: true, fillColor: const Color(0xFFF5F5F5), isDense: true,
+                filled: true, fillColor: Gris.c100, isDense: true,
                 contentPadding: const EdgeInsets.symmetric(vertical: 10),
                 border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(50),
@@ -213,15 +213,15 @@ class _ReviewsViewState extends State<ReviewsView> {
         const SizedBox(width: 16),
         Obx(() => _admin.pendingCount > 0
             ? Stack(clipBehavior: Clip.none, children: [
-                const Icon(Icons.notifications_outlined, size: 22, color: Color(0xFF374151)),
+                const Icon(Icons.notifications_outlined, size: 22, color: Gris.c700),
                 Positioned(top: -2, right: -2,
                     child: Container(width: 8, height: 8,
                         decoration: const BoxDecoration(
                             color: Colors.orange, shape: BoxShape.circle))),
               ])
-            : const Icon(Icons.notifications_outlined, size: 22, color: Color(0xFF374151))),
+            : const Icon(Icons.notifications_outlined, size: 22, color: Gris.c700)),
         const SizedBox(width: 16),
-        const Icon(Icons.settings_outlined, size: 22, color: Color(0xFF374151)),
+        const Icon(Icons.settings_outlined, size: 22, color: Gris.c700),
         const SizedBox(width: 16),
         Obx(() {
           _admin.storeId.value;
@@ -253,7 +253,7 @@ class _ReviewsViewState extends State<ReviewsView> {
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: Colors.white, borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE5E7EB))),
+              border: Border.all(color: Gris.c200)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -264,7 +264,7 @@ class _ReviewsViewState extends State<ReviewsView> {
                 Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                   Text(s.avgRating.toStringAsFixed(1),
                       style: const TextStyle(fontSize: 40,
-                          fontWeight: FontWeight.w800, color: Color(0xFF111827),
+                          fontWeight: FontWeight.w800, color: Gris.c900,
                           height: 1)),
                   const Padding(
                     padding: EdgeInsets.only(bottom: 6, left: 2),
@@ -286,8 +286,8 @@ class _ReviewsViewState extends State<ReviewsView> {
             child: Row(children: [
               Expanded(child: _statMini(
                 icon: Icons.thumb_up_outlined,
-                iconBg: const Color(0xFFD1FAE5),
-                iconColor: const Color(0xFF059669),
+                iconBg: Estado.exitoSuave,
+                iconColor: Estado.exito,
                 value: '${s.positivePct.toStringAsFixed(0)}%',
                 label: 'Sentimiento Positivo',
                 change: s.positiveChangePct != 0
@@ -306,8 +306,8 @@ class _ReviewsViewState extends State<ReviewsView> {
               const SizedBox(width: 12),
               Expanded(child: _statMini(
                 icon: Icons.star_border_outlined,
-                iconBg: const Color(0xFFFFF7ED),
-                iconColor: const Color(0xFFD97706),
+                iconBg: Estado.avisoSuave,
+                iconColor: Estado.aviso,
                 value: '${s.daysWithoutAccumulation}',
                 label: 'Días sin Acumulación',
               )),
@@ -331,7 +331,7 @@ class _ReviewsViewState extends State<ReviewsView> {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white, borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB))),
+        border: Border.all(color: Gris.c200)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Container(
@@ -344,11 +344,11 @@ class _ReviewsViewState extends State<ReviewsView> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
               decoration: BoxDecoration(
-                  color: const Color(0xFFD1FAE5),
+                  color: Estado.exitoSuave,
                   borderRadius: BorderRadius.circular(12)),
               child: Text(change,
                   style: const TextStyle(fontSize: 10,
-                      fontWeight: FontWeight.w700, color: Color(0xFF059669)))),
+                      fontWeight: FontWeight.w700, color: Estado.exito))),
           ],
           if (badge != null) ...[
             const Spacer(),
@@ -365,7 +365,7 @@ class _ReviewsViewState extends State<ReviewsView> {
         const SizedBox(height: 10),
         Text(value,
             style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800,
-                color: Color(0xFF111827), height: 1)),
+                color: Gris.c900, height: 1)),
         const SizedBox(height: 4),
         Text(label,
             style: const TextStyle(fontSize: 11, color: Gris.c500)),
@@ -383,7 +383,7 @@ class _ReviewsViewState extends State<ReviewsView> {
               : half ? Icons.star_half_rounded
               : Icons.star_outline_rounded,
           size: 18,
-          color: const Color(0xFFF59E0B));
+          color: Estado.aviso);
       }),
     );
   }
@@ -412,7 +412,7 @@ class _ReviewsViewState extends State<ReviewsView> {
             Text(
               'Toda acción de respuesta genera un expediente auditado por el equipo central. '
               'La mediación final no puede ser editada retroactivamente por Super Admin.',
-              style: TextStyle(fontSize: 11, color: Color(0xFF374151))),
+              style: TextStyle(fontSize: 11, color: Gris.c700)),
           ]),
         ),
       ]),
@@ -426,7 +426,7 @@ class _ReviewsViewState extends State<ReviewsView> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       decoration: BoxDecoration(
         color: Colors.white, borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE5E7EB))),
+        border: Border.all(color: Gris.c200)),
       child: Row(children: [
         _filterChip('all',           'Todas'),
         const SizedBox(width: 4),
@@ -454,7 +454,7 @@ class _ReviewsViewState extends State<ReviewsView> {
             color: sel ? _purple : Colors.transparent,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-                color: sel ? _purple : const Color(0xFFE5E7EB))),
+                color: sel ? _purple : Gris.c200)),
           child: Text(label,
               style: TextStyle(
                 fontSize: 12, fontWeight: FontWeight.w600,
@@ -473,7 +473,7 @@ class _ReviewsViewState extends State<ReviewsView> {
       child: DropdownButton<String>(
         value: _ctrl.activeSort.value,
         isDense: true,
-        style: const TextStyle(fontSize: 13, color: Color(0xFF374151)),
+        style: const TextStyle(fontSize: 13, color: Gris.c700),
         items: options.entries.map((e) =>
             DropdownMenuItem(value: e.key, child: Text(e.value))).toList(),
         onChanged: (v) { if (v != null) _ctrl.setSort(v); },
@@ -496,7 +496,7 @@ class _ReviewsViewState extends State<ReviewsView> {
           padding: const EdgeInsets.symmetric(vertical: 48),
           decoration: BoxDecoration(
               color: Colors.white, borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFE5E7EB))),
+              border: Border.all(color: Gris.c200)),
           child: const Center(
             child: Text('No hay reseñas en esta categoría.',
                 style: TextStyle(color: Gris.c500))));
@@ -514,7 +514,7 @@ class _ReviewsViewState extends State<ReviewsView> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: Colors.white, borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE5E7EB))),
+        border: Border.all(color: Gris.c200)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         // Header row
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -552,25 +552,25 @@ class _ReviewsViewState extends State<ReviewsView> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
-                        color: const Color(0xFFD1FAE5),
+                        color: Estado.exitoSuave,
                         borderRadius: BorderRadius.circular(20)),
                     child: Text(r.badge!,
                         style: const TextStyle(fontSize: 10,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF059669)))),
+                            color: Estado.exito))),
                 ],
               ]),
               if (!r.isAnonymous && r.rating > 0)
                 Row(children: List.generate(5, (i) => Icon(
                     i < r.rating ? Icons.star_rounded : Icons.star_outline_rounded,
-                    size: 14, color: const Color(0xFFF59E0B)))),
+                    size: 14, color: Estado.aviso))),
             ]),
           ),
         ]),
         const SizedBox(height: 12),
         // Review text
         Text(r.text, style: const TextStyle(fontSize: 13,
-            color: Color(0xFF374151), height: 1.5)),
+            color: Gris.c700, height: 1.5)),
         // Reference code (anonymous/in_review)
         if (r.referenceCode?.isNotEmpty == true) ...[
           const SizedBox(height: 6),
@@ -583,12 +583,12 @@ class _ReviewsViewState extends State<ReviewsView> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
-                color: const Color(0xFFFFF7ED),
+                color: Estado.avisoSuave,
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: const Color(0xFFFDE68A))),
             child: const Text('EN PROCESO DE SISTEMA MANUAL',
                 style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
-                    color: Color(0xFFD97706)))),
+                    color: Estado.aviso))),
         ],
         // Replied content
         if (r.isReplied && r.replyText?.isNotEmpty == true) ...[
@@ -596,15 +596,15 @@ class _ReviewsViewState extends State<ReviewsView> {
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFFF9FAFB),
+              color: Gris.c50,
               borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: const Color(0xFFE5E7EB))),
+              border: Border.all(color: Gris.c200)),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Icon(Icons.reply, size: 16, color: _purple),
               const SizedBox(width: 8),
               Expanded(child: Text(r.replyText!,
                   style: const TextStyle(fontSize: 12,
-                      color: Color(0xFF374151), height: 1.4))),
+                      color: Gris.c700, height: 1.4))),
             ])),
         ],
         // Actions
@@ -630,14 +630,14 @@ class _ReviewsViewState extends State<ReviewsView> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                    color: const Color(0xFFD1FAE5),
+                    color: Estado.exitoSuave,
                     borderRadius: BorderRadius.circular(8)),
                 child: const Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(Icons.check, size: 13, color: Color(0xFF059669)),
+                  Icon(Icons.check, size: 13, color: Estado.exito),
                   SizedBox(width: 4),
                   Text('Respondida',
                       style: TextStyle(fontSize: 11,
-                          fontWeight: FontWeight.w700, color: Color(0xFF059669))),
+                          fontWeight: FontWeight.w700, color: Estado.exito)),
                 ])),
             const Spacer(),
             GestureDetector(
@@ -696,7 +696,7 @@ class _ReviewsViewState extends State<ReviewsView> {
       child: Container(
         width: 36, height: 36,
         decoration: BoxDecoration(
-            border: Border.all(color: const Color(0xFFE5E7EB)),
+            border: Border.all(color: Gris.c200),
             borderRadius: BorderRadius.circular(8),
             color: Colors.white),
         child: Icon(icon, size: 18,
@@ -711,7 +711,7 @@ class _ReviewsViewState extends State<ReviewsView> {
         margin: const EdgeInsets.symmetric(horizontal: 2),
         decoration: BoxDecoration(
           color: current ? _purple : Colors.white,
-          border: Border.all(color: current ? _purple : const Color(0xFFE5E7EB)),
+          border: Border.all(color: current ? _purple : Gris.c200),
           borderRadius: BorderRadius.circular(8)),
         child: Center(child: Text('$n',
             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
@@ -796,7 +796,7 @@ class _ReviewsViewState extends State<ReviewsView> {
               child: const Text('Cancelar')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFDC2626), foregroundColor: Colors.white,
+              backgroundColor: Estado.error, foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12))),
             onPressed: () async {
@@ -812,9 +812,9 @@ class _ReviewsViewState extends State<ReviewsView> {
 
   Color _avatarColor(String name) {
     final colors = [
-      const Color(0xFF7C3AED), const Color(0xFF059669),
-      const Color(0xFF2563EB), const Color(0xFFD97706),
-      const Color(0xFFDC2626),
+      Violeta.c600, Estado.exito,
+      Estado.info, Estado.aviso,
+      Estado.error,
     ];
     int hash = 0;
     for (final c in name.runes) { hash = (hash * 31 + c) & 0xFFFFFFFF; }

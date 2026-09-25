@@ -209,9 +209,9 @@ class UserDetailView extends GetView<GeneralAdminController> {
             ),
           ),
           const SizedBox(width: 20),
-          const Icon(Icons.notifications_outlined, size: 22, color: Color(0xFF374151)),
+          const Icon(Icons.notifications_outlined, size: 22, color: Gris.c700),
           const SizedBox(width: 16),
-          const Icon(Icons.help_outline, size: 22, color: Color(0xFF374151)),
+          const Icon(Icons.help_outline, size: 22, color: Gris.c700),
           const SizedBox(width: 20),
           Obx(() => Row(
                 children: [
@@ -261,7 +261,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
             children: [
               const Text('Ficha Administrativa de Usuario',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800,
-                      color: Color(0xFF111827))),
+                      color: Gris.c900)),
               const SizedBox(height: 4),
               const Text('Gestión centralizada de perfil, cumplimiento y estado de cuenta',
                   style: TextStyle(fontSize: 12, color: Gris.c500)),
@@ -282,7 +282,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: user.isSuspended
                     ? Colors.green
-                    : const Color(0xFFDC2626),
+                    : Estado.error,
                 elevation: 0,
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -354,8 +354,8 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: user.isSuspended
-                      ? const Color(0xFFFEE2E2)
-                      : const Color(0xFFD1FAE5),
+                      ? Estado.errorSuave
+                      : Estado.exitoSuave,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
@@ -364,8 +364,8 @@ class UserDetailView extends GetView<GeneralAdminController> {
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
                       color: user.isSuspended
-                          ? const Color(0xFF991B1B)
-                          : const Color(0xFF065F46)),
+                          ? Estado.error
+                          : Estado.exito),
                 ),
               ),
             ],
@@ -399,7 +399,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 color: Gris.c500, letterSpacing: 0.6)),
         const SizedBox(height: 4),
         Text(value,
-            style: const TextStyle(fontSize: 13, color: Color(0xFF374151))),
+            style: const TextStyle(fontSize: 13, color: Gris.c700)),
       ],
     );
   }
@@ -419,7 +419,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
               final revealed = controller.revealedDocument.value;
               return Text(
                 revealed.isNotEmpty ? revealed : user.documentMasked,
-                style: const TextStyle(fontSize: 13, color: Color(0xFF374151)),
+                style: const TextStyle(fontSize: 13, color: Gris.c700),
               );
             }),
             const SizedBox(width: 12),
@@ -473,7 +473,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
           Text(value,
               style: const TextStyle(
                   fontSize: 12, fontWeight: FontWeight.w600,
-                  color: Color(0xFF374151))),
+                  color: Gris.c700)),
         ],
       ),
     );
@@ -512,8 +512,8 @@ class UserDetailView extends GetView<GeneralAdminController> {
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     color: user.subscriptionStatus == 'active'
-                        ? const Color(0xFFD1FAE5)
-                        : const Color(0xFFFEE2E2),
+                        ? Estado.exitoSuave
+                        : Estado.errorSuave,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
@@ -522,8 +522,8 @@ class UserDetailView extends GetView<GeneralAdminController> {
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                         color: user.subscriptionStatus == 'active'
-                            ? const Color(0xFF065F46)
-                            : const Color(0xFF991B1B)),
+                            ? Estado.exito
+                            : Estado.error),
                   ),
                 ),
               ],
@@ -555,8 +555,8 @@ class UserDetailView extends GetView<GeneralAdminController> {
                   child: OutlinedButton(
                     onPressed: () {},
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: const Color(0xFFDC2626),
-                      side: const BorderSide(color: Color(0xFFDC2626)),
+                      foregroundColor: Estado.error,
+                      side: const BorderSide(color: Estado.error),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
                     child: const Text('Cancelar',
@@ -687,7 +687,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
     final status = (txn['status'] ?? 'completed').toString();
 
     final statusDone = status == 'completed' || status == 'success';
-    final statusColor = statusDone ? const Color(0xFF059669) : const Color(0xFFDC2626);
+    final statusColor = statusDone ? Estado.exito : Estado.error;
 
     return Column(
       children: [
@@ -699,7 +699,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 width: 120,
                 child: Text(
                   _fmtDate(date),
-                  style: const TextStyle(fontSize: 12, color: Color(0xFF374151)),
+                  style: const TextStyle(fontSize: 12, color: Gris.c700),
                 ),
               ),
               Expanded(
@@ -800,7 +800,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                       child: Text(kyc['rejection_reason'] as String,
                           textAlign: TextAlign.end,
                           style: const TextStyle(
-                              fontSize: 12, color: Color(0xFFDC2626))),
+                              fontSize: 12, color: Estado.error)),
                     ),
                   ],
                 ),
@@ -823,8 +823,8 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 OutlinedButton(
                   onPressed: () => _confirmKycAction(context, 'approve'),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFF059669),
-                    side: const BorderSide(color: Color(0xFF059669)),
+                    foregroundColor: Estado.exito,
+                    side: const BorderSide(color: Estado.exito),
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
@@ -834,8 +834,8 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 OutlinedButton(
                   onPressed: () => _showKycRejectDialog(context),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: const Color(0xFFDC2626),
-                    side: const BorderSide(color: Color(0xFFDC2626)),
+                    foregroundColor: Estado.error,
+                    side: const BorderSide(color: Estado.error),
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
@@ -853,11 +853,11 @@ class UserDetailView extends GetView<GeneralAdminController> {
   Color _getKycStatusColor(String status) {
     switch (status.toLowerCase()) {
       case 'approved':
-        return const Color(0xFF059669);
+        return Estado.exito;
       case 'rejected':
-        return const Color(0xFFDC2626);
+        return Estado.error;
       case 'pending':
-        return const Color(0xFFF59E0B);
+        return Estado.aviso;
       default:
         return Gris.c500;
     }
@@ -887,8 +887,8 @@ class UserDetailView extends GetView<GeneralAdminController> {
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: isDeactivated
-                        ? const Color(0xFFFEE2E2)
-                        : const Color(0xFFD1FAE5),
+                        ? Estado.errorSuave
+                        : Estado.exitoSuave,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
@@ -897,8 +897,8 @@ class UserDetailView extends GetView<GeneralAdminController> {
                         fontSize: 10,
                         fontWeight: FontWeight.w700,
                         color: isDeactivated
-                            ? const Color(0xFF991B1B)
-                            : const Color(0xFF065F46)),
+                            ? Estado.error
+                            : Estado.exito),
                   ),
                 ),
               ],
@@ -913,7 +913,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
               ElevatedButton(
                 onPressed: () => _confirmDeactivationAction(context, 'restore'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF059669),
+                  backgroundColor: Estado.exito,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
@@ -930,8 +930,8 @@ class UserDetailView extends GetView<GeneralAdminController> {
               OutlinedButton(
                 onPressed: () => _showDeactivationConfirmDialog(context),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFFDC2626),
-                  side: const BorderSide(color: Color(0xFFDC2626)),
+                  foregroundColor: Estado.error,
+                  side: const BorderSide(color: Estado.error),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 ),
                 child: const Text('Desactivar Cuenta',
@@ -968,7 +968,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                   Text('${user.consentPercent}%',
                       style: const TextStyle(
                           fontSize: 12, fontWeight: FontWeight.w700,
-                          color: Color(0xFF059669))),
+                          color: Estado.exito)),
                 ],
               ),
               const SizedBox(height: 6),
@@ -978,7 +978,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                   value: user.consentPercent / 100.0,
                   minHeight: 6,
                   backgroundColor: _t.dividerColor,
-                  valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF059669)),
+                  valueColor: const AlwaysStoppedAnimation<Color>(Estado.exito),
                 ),
               ),
             ],
@@ -1000,7 +1000,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
           Icon(
             ok ? Icons.check_circle_outline : Icons.cancel_outlined,
             size: 16,
-            color: ok ? const Color(0xFF059669) : const Color(0xFFDC2626),
+            color: ok ? Estado.exito : Estado.error,
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -1013,8 +1013,8 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: ok
-                    ? const Color(0xFF059669)
-                    : const Color(0xFFDC2626)),
+                    ? Estado.exito
+                    : Estado.error),
           ),
         ],
       ),
@@ -1131,7 +1131,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 width: 140,
                 child: Text(
                   _fmtDateTime(entry.timestamp),
-                  style: const TextStyle(fontSize: 12, color: Color(0xFF374151)),
+                  style: const TextStyle(fontSize: 12, color: Gris.c700),
                 ),
               ),
               Expanded(
@@ -1194,7 +1194,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
               child: const Text('Cancelar')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: action == 'restart' ? _purple : const Color(0xFF059669),
+              backgroundColor: action == 'restart' ? _purple : Estado.exito,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
@@ -1243,7 +1243,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
               child: const Text('Cancelar')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFDC2626),
+              backgroundColor: Estado.error,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
@@ -1291,7 +1291,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
               child: const Text('Cancelar')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFDC2626),
+              backgroundColor: Estado.error,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
@@ -1321,7 +1321,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
               child: const Text('Cancelar')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFF059669),
+              backgroundColor: Estado.exito,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             ),
@@ -1371,7 +1371,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
               child: const Text('Cancelar')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: user.isSuspended ? Colors.green : const Color(0xFFDC2626),
+              backgroundColor: user.isSuspended ? Colors.green : Estado.error,
               foregroundColor: Colors.white,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12)),
