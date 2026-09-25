@@ -60,7 +60,9 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _bg,
-      body: Row(children: [
+      body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
         BackofficeSidebar(current: 'tickets'),
         Expanded(
           child: Row(children: [

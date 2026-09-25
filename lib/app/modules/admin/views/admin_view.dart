@@ -548,29 +548,29 @@ class _AdminViewState extends State<AdminView> {
                   ],
                 ),
               ),
+              // El salto de linea era literal: '7497\nPts' partia el importe
+              // en dos renglones. Va en una linea, con cifras de ancho fijo
+              // para que la columna se lea de arriba abajo.
               SizedBox(
-                width: 80,
-                child: Text('$pts\nPts',
-                    style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: _purple)),
+                width: 95,
+                child: Text('$pts Pts',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: _purple,
+                      fontFeatures: Letra.numerosDeTabla,
+                    )),
               ),
               SizedBox(
                 width: 110,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 10, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: statusBg,
-                    borderRadius: BorderRadius.circular(20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: EtiquetaEstado(
+                    texto: statusLabel,
+                    tono: _tonoDelCanje(v),
                   ),
-                  child: Text(statusLabel,
-                      style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          color: statusColor),
-                      textAlign: TextAlign.center),
                 ),
               ),
             ],
@@ -581,12 +581,22 @@ class _AdminViewState extends State<AdminView> {
     );
   }
 
+  /// Las etiquetas iban EN MAYUSCULAS porque se pintaban en una pildora
+  /// propia. Ahora las pinta el sistema, asi que se escriben como se leen.
   String _statusLabel(RedemptionCodeModel v) {
-    if (v.isRedeemed) return 'COMPLETADO';
-    if (v.isIncident) return 'INCIDENCIA';
-    if (v.isExpired) return 'EXPIRADO';
-    if (v.isInProgress) return 'EN PROCESO';
-    return 'PENDIENTE';
+    if (v.isRedeemed) return 'Completado';
+    if (v.isIncident) return 'Incidencia';
+    if (v.isExpired) return 'Expirado';
+    if (v.isInProgress) return 'En proceso';
+    return 'Pendiente';
+  }
+
+  /// El tono con el que se pinta cada estado de canje.
+  TonoEstado _tonoDelCanje(RedemptionCodeModel v) {
+    if (v.isRedeemed) return TonoEstado.exito;
+    if (v.isIncident || v.isExpired) return TonoEstado.error;
+    if (v.isInProgress) return TonoEstado.info;
+    return TonoEstado.aviso;
   }
 
   Color _statusColor(RedemptionCodeModel v) {

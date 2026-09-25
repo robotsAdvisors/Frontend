@@ -301,6 +301,13 @@ class _Formulario extends GetView<LoginController> {
                                 !controller.hidePassword.value,
                           ),
                           textInputAction: TextInputAction.done,
+                          // Enter envia. Es un panel de escritorio: se escribe
+                          // el correo, se tabula, se escribe la clave y se
+                          // pulsa Enter. Sin esto no pasaba nada y habia que
+                          // ir al raton.
+                          onFieldSubmit: (_) {
+                            if (!controller.isLoading.value) controller.login();
+                          },
                         ),
                       )),
                   SizedBox(height: Hueco.lg),

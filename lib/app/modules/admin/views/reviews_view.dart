@@ -34,7 +34,9 @@ class _ReviewsViewState extends State<ReviewsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _bg,
-      body: Row(children: [
+      body: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
         _sidebar(context),
         Expanded(child: _mainArea(context)),
       ]),

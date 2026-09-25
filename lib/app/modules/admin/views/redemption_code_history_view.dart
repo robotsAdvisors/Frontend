@@ -112,7 +112,9 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: _bg,
-      body: Row(children: [
+      body: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
         _sidebar(),
         Expanded(child: _mainArea()),
       ]),

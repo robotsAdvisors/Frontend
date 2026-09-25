@@ -75,7 +75,9 @@ class _InventarioViewState extends State<InventarioView> {
     if (isDesktop) {
       return Scaffold(
         backgroundColor: _bg,
-        body: Row(children: [
+        body: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
           _sidebar(context),
           Expanded(child: _body(context)),
         ]),

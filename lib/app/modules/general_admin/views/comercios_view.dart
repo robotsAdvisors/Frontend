@@ -25,7 +25,9 @@ class ComerciosView extends GetView<GeneralAdminController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Row(children: [
+      body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
         const BackofficeSidebar(current: 'tiendas'),
         _storeList(),
         VerticalDivider(width: 1, thickness: 1, color: _t.dividerColor),

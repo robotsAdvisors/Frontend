@@ -113,7 +113,9 @@ class _IncidenciasViewState extends State<IncidenciasView> {
     if (isDesktop) {
       return Scaffold(
         backgroundColor: _bg,
-        body: Row(children: [
+        body: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
           _sidebar(context),
           Expanded(child: _body()),
         ]),

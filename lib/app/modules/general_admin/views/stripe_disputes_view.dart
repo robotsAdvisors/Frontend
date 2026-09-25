@@ -32,7 +32,9 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
     if (isDesktop) {
       return Scaffold(
         backgroundColor: _bg,
-        body: Row(children: [
+        body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           BackofficeSidebar(current: 'pagos'),
           Expanded(child: _body(context)),
         ]),

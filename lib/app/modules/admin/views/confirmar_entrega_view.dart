@@ -55,7 +55,9 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
     if (isDesktop) {
       return Scaffold(
         backgroundColor: _bg,
-        body: Row(children: [
+        body: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
           _sidebar(context),
           Expanded(child: _body()),
         ]),

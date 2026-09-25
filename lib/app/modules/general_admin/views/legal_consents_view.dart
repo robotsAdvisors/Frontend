@@ -35,7 +35,9 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
     if (isDesktop) {
       return Scaffold(
         backgroundColor: _bg,
-        body: Row(children: [
+        body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           BackofficeSidebar(current: 'legal'),
           Expanded(child: _body(context)),
         ]),

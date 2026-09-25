@@ -20,7 +20,9 @@ class GdprRequestsView extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: _bg,
-      body: Row(children: [
+      body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
         BackofficeSidebar(current: 'gdpr'),
         Expanded(child: _mainArea(context, ctrl)),
       ]),

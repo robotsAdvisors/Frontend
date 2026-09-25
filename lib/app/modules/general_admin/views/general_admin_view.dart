@@ -26,7 +26,9 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
     if (isDesktop) {
       return Scaffold(
         backgroundColor: _bg,
-        body: Row(children: [
+        body: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
           BackofficeSidebar(current: 'dashboard'),
           Expanded(child: _body(context, desktop: true)),
           _alertasPanel(),
@@ -357,15 +359,16 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
                 Routes.STORE_CONFIG,
                 arguments: {'storeId': store.id},
               ),
+              // `minimumSize: Size.zero` + `shrinkWrap` dejaban el boton con la
+              // altura justa del texto de 11 px: una raya con letras dentro,
+              // imposible de acertar con el raton.
               style: OutlinedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                side: BorderSide(color: _purple.withValues(alpha: 0.5)),
-                minimumSize: Size.zero,
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                textStyle: const TextStyle(
+                    fontSize: 12, fontWeight: FontWeight.w600),
               ),
-              child: const Text('Configurar',
-                  style: TextStyle(
-                      fontSize: 11, fontWeight: FontWeight.w600, color: _purple)),
+              child: const Text('Configurar'),
             ),
           ),
         ),

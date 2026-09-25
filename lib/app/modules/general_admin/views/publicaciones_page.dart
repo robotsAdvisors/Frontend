@@ -283,7 +283,7 @@ class _Cuerpo extends StatelessWidget {
                     cells: [
                       DataCell(_Modalidad(modalidad: p.modalidad)),
                       DataCell(ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 220),
+                        constraints: const BoxConstraints(maxWidth: 170),
                         child: Text(
                           p.direccion.isEmpty ? '—' : p.direccion,
                           overflow: TextOverflow.ellipsis,
@@ -333,13 +333,21 @@ class _Modalidad extends StatelessWidget {
       _ => (Icons.help_outline, modalidad.isEmpty ? '—' : modalidad),
     };
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icono, size: 17, color: tema.colorScheme.primary),
-        SizedBox(width: Hueco.xs),
-        Text(texto, style: tema.textTheme.bodyMedium),
-      ],
+    // La sigla basta en la tabla y el nombre entero va en el globo: con las
+    // ocho columnas, "PA-02 · Dejo mi sitio" en cada fila empujaba la fecha y
+    // la referencia fuera de la tarjeta.
+    final sigla = texto.split(' · ').first;
+
+    return Tooltip(
+      message: texto,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icono, size: 17, color: tema.colorScheme.primary),
+          SizedBox(width: Hueco.xs),
+          Text(sigla, style: tema.textTheme.bodyMedium),
+        ],
+      ),
     );
   }
 }
@@ -488,5 +496,7 @@ class _Pie extends StatelessWidget {
 String _fecha(DateTime? d) {
   if (d == null) return '—';
   String dos(int n) => n.toString().padLeft(2, '0');
-  return '${dos(d.day)}/${dos(d.month)}/${d.year} ${dos(d.hour)}:${dos(d.minute)}';
+  // Sin el año: son publicaciones de los ultimos dias y ocupaba una columna
+  // entera para decir siempre lo mismo.
+  return '${dos(d.day)}/${dos(d.month)} ${dos(d.hour)}:${dos(d.minute)}';
 }
