@@ -34,6 +34,19 @@ class AdminController extends GetxController {
   final RxInt storeReviewCount = 0.obs;
   final RxString storeId = ''.obs;
   final RxBool isLoading = true.obs;
+
+  /// Por que no se han podido cargar los datos de la tienda, si es el caso.
+  ///
+  /// Antes la carga acababa en `catch (_) { // Silencio: se mantienen los datos
+  /// dummy. }`, y como los datos de demostracion van apagados por defecto, lo
+  /// que quedaba era una tienda a cero: cero productos, cero canjes, cero
+  /// ventas. El tendero veia su negocio vacio sin que nadie le dijera que lo
+  /// que estaba caido era el servidor.
+  ///
+  /// Las dos primeras llamadas de la carga —productos y canjes— no llevan
+  /// `.catchError`, asi que si el servidor no responde revientan la espera
+  /// entera y caen aqui.
+  final RxString errorDeCarga = ''.obs;
   final RxBool isLoadingMoreRedemptionCodes = false.obs;
   final Rx<PageMeta> redemptionCodesMeta = const PageMeta().obs;
   final RxList<Map<String, dynamic>> dailyRedemptionCodes = <Map<String, dynamic>>[].obs;
@@ -120,8 +133,12 @@ class AdminController extends GetxController {
   List<String> get categoryNames =>
       categories.map((c) => c.title).where((t) => t.isNotEmpty).toList();
 
+  /// Reintentar la carga desde la pantalla.
+  Future<void> recargar() => _loadFromBackend();
+
   Future<void> _loadFromBackend() async {
     isLoading.value = true;
+    errorDeCarga.value = '';
     try {
       final email = (AuthService.currentUserEmail ?? '').toLowerCase();
 
@@ -215,8 +232,10 @@ class AdminController extends GetxController {
       if (remoteStoreUsers.isNotEmpty)    storeUsers.assignAll(remoteStoreUsers);
 
       _calculateStoreMetrics();
-    } catch (_) {
-      // Silencio: se mantienen los datos dummy.
+    } on ApiException catch (e) {
+      errorDeCarga.value = e.message;
+    } catch (e) {
+      errorDeCarga.value = e.toString();
     } finally {
       isLoading.value = false;
     }

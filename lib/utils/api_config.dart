@@ -68,6 +68,9 @@ class ApiConfig {
   static const String redemptionCodesCreateOnline = '/marketplace/redemption-codes/online/';
   // La validación de un código la hace la tienda, y cuelga de `stores/`.
   static const String redemptionCodesValidate  = '/marketplace/stores/redemption-codes/validation/';
+  // El vocabulario de motivos de incidencia. Estaba escrito a mano en la
+  // pantalla, con un aviso del propio desarrollador pidiendo este endpoint.
+  static const String storeIncidentReasons = '/marketplace/stores/incident-reasons/';
   // Entrega (ST-CJ-03): segundo paso del mostrador. Aquí el backend consume
   // los puntos bloqueados y el código pasa a DELIVERED.
   static String redemptionCodeDelivery(String id)        => '/marketplace/stores/redemption-codes/$id/delivery/';

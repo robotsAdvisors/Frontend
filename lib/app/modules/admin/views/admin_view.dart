@@ -228,7 +228,17 @@ class _AdminViewState extends State<AdminView> {
             }
             return SingleChildScrollView(
               padding: const EdgeInsets.all(24),
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Si la carga fallo, se dice. Lo que hay debajo son ceros, y
+                  // sin este aviso el tendero ve su tienda vacia y se cree que
+                  // no ha vendido nada.
+                  if (_ctrl.errorDeCarga.isNotEmpty) ...[
+                    _AvisoDeCarga(controlador: _ctrl),
+                    const SizedBox(height: 20),
+                  ],
+                  Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
@@ -253,6 +263,8 @@ class _AdminViewState extends State<AdminView> {
                         _activityPanel(),
                       ],
                     ),
+                  ),
+                ],
                   ),
                 ],
               ),
@@ -1310,5 +1322,64 @@ class _AdminViewState extends State<AdminView> {
         ),
       );
     });
+  }
+}
+
+/// El aviso de que los datos de la tienda no se han podido cargar.
+///
+/// Va arriba del todo y en ambar, no en rojo: no es que la tienda este mal, es
+/// que no hemos podido preguntar. Lo que hay debajo son ceros, y sin decirlo
+/// el tendero se cree que no ha vendido nada.
+class _AvisoDeCarga extends StatelessWidget {
+  const _AvisoDeCarga({required this.controlador});
+
+  final AdminController controlador;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final claro = tema.brightness == Brightness.light;
+    final color = claro ? Estado.aviso : Estado.avisoOscuro;
+
+    return Container(
+      padding: EdgeInsets.all(Hueco.sm),
+      decoration: BoxDecoration(
+        color: claro ? Estado.avisoSuave : Estado.avisoSuaveOscuro,
+        borderRadius: BorderRadius.circular(Curva.sm),
+        border: Border.all(
+            color: claro ? Estado.avisoBorde : color.withValues(alpha: 0.3)),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.cloud_off_outlined, size: 18, color: color),
+          SizedBox(width: Hueco.xs),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'No se han podido cargar los datos de la tienda',
+                  style: tema.textTheme.labelLarge
+                      ?.copyWith(fontSize: 13, color: color),
+                ),
+                Obx(() => Text(
+                      controlador.errorDeCarga.value,
+                      style: tema.textTheme.bodySmall,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    )),
+              ],
+            ),
+          ),
+          SizedBox(width: Hueco.sm),
+          OutlinedButton.icon(
+            onPressed: controlador.recargar,
+            icon: const Icon(Icons.refresh),
+            label: const Text('Reintentar'),
+          ),
+        ],
+      ),
+    );
   }
 }

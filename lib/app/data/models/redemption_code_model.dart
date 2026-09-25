@@ -45,6 +45,9 @@ class RedemptionCodeModel {
   final String? customerEmail;
   final String? customerAlias;   // @JuanPuntos77
   final String? customerBadge;   // tier label: 'Nivel de Calidad', 'Gold', etc.
+
+  /// Por qué se marcó como incidencia. Vacío si no lo está.
+  final String incidentReason;
   final String? paymentMethod;   // 'stripe' | 'card' | null
   final double? paymentAmountEur;
   final bool paymentVerified;
@@ -75,6 +78,7 @@ class RedemptionCodeModel {
     this.customerEmail,
     this.customerAlias,
     this.customerBadge,
+    this.incidentReason = '',
     this.paymentMethod,
     this.paymentAmountEur,
     this.paymentVerified = false,
@@ -117,6 +121,7 @@ class RedemptionCodeModel {
       customerEmail: customerEmail,
       customerAlias: customerAlias,
       customerBadge: customerBadge,
+      incidentReason: incidentReason,
       paymentMethod: paymentMethod,
       paymentAmountEur: paymentAmountEur,
       paymentVerified: paymentVerified,
@@ -219,6 +224,7 @@ class RedemptionCodeModel {
       customerBadge: user is Map
           ? (user['badge'] ?? user['tier'] ?? user['loyalty_badge'] ?? user['loyalty_level'])?.toString()
           : null,
+      incidentReason: (json['incident_reason'] ?? '').toString(),
       paymentMethod: json['payment_method']?.toString(),
       paymentAmountEur: _toDouble(json['payment_amount_eur'] ?? json['payment_amount']),
       paymentVerified: json['payment_verified'] as bool? ?? false,

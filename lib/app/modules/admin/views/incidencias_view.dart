@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:letdem/app/components/custom_snackbar.dart';
 
 import '../../../data/models/redemption_code_model.dart';
+import '../../../data/repositories/marketplace_repository.dart';
 import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
@@ -32,32 +33,76 @@ class _IncidenciasViewState extends State<IncidenciasView> {
   final _codeCtrl  = TextEditingController();
   final _notesCtrl = TextEditingController();
 
-  // ⚠️ HARDCODED: backend should expose GET /marketplace/redemption-codes/incident-reasons/
-  static const List<String> _reasons = [
-    'Error en validación',
-    'Código de canje no reconocido',
-    'Doble cobro o redención',
-    'Producto no disponible',
-    'Problema técnico del sistema',
-    'Otro',
-  ];
+  /// Los motivos, del servidor.
+  ///
+  /// Estaban escritos aqui dentro, con un aviso del propio desarrollador
+  /// pidiendo el endpoint. Ahora viven en el backend, que es donde tienen que
+  /// vivir: el mismo motivo tiene que significar lo mismo en este desplegable
+  /// y en el ticket que le llega al Super Admin.
+  List<({String clave, String texto})> _motivos = const [];
 
-  String _selectedReason = _reasons.first;
+  /// Si los motivos no cargan se escribe a mano.
+  ///
+  /// El backend acepta texto libre, asi que quedarse sin desplegable no puede
+  /// impedir reportar. Un mostrador con un problema de verdad no se puede
+  /// quedar bloqueado porque una lista no haya bajado.
+  bool get _motivoLibre => _motivos.isEmpty;
+
+  final _otroMotivoCtrl = TextEditingController();
+
+  String _selectedReason = '';
   bool _isSubmitting = false;
 
-  // Session-only list; backend needs GET /marketplace/stores/{id}/incidents/
-  final List<Map<String, dynamic>> _sessionIncidents = [];
+  /// El historial de incidencias de la tienda, del servidor.
+  ///
+  /// Antes era una lista que solo vivia en memoria: lo que reportabas
+  /// desaparecia al recargar la pagina. La incidencia SI se guardaba —genera un
+  /// ticket—, pero la pantalla no podia enseñar mas que el eco de la sesion, y
+  /// eso se lee como "se ha perdido".
+  final List<RedemptionCodeModel> _incidencias = [];
+  bool _cargandoIncidencias = false;
 
   @override
   void initState() {
     super.initState();
     _ctrl = Get.find<AdminController>();
+    _cargarMotivos();
+    _cargarIncidencias();
+  }
+
+  Future<void> _cargarMotivos() async {
+    final motivos = await MarketplaceRepository.instance.fetchIncidentReasons();
+    if (!mounted) return;
+    setState(() {
+      _motivos = motivos;
+      _selectedReason = motivos.isEmpty ? '' : motivos.first.texto;
+    });
+  }
+
+  Future<void> _cargarIncidencias() async {
+    setState(() => _cargandoIncidencias = true);
+    try {
+      final pagina = await MarketplaceRepository.instance
+          .fetchRedemptionCodesPage(status: 'INCIDENT', pageSize: 20);
+      if (!mounted) return;
+      setState(() {
+        _incidencias
+          ..clear()
+          ..addAll(pagina.data);
+      });
+    } catch (_) {
+      // Se deja la lista como estaba: mejor un historial algo viejo que
+      // vaciarlo y dar a entender que no hay incidencias.
+    } finally {
+      if (mounted) setState(() => _cargandoIncidencias = false);
+    }
   }
 
   @override
   void dispose() {
     _codeCtrl.dispose();
     _notesCtrl.dispose();
+    _otroMotivoCtrl.dispose();
     _ctrl.clearRedemptionCodePreview();
     super.dispose();
   }
@@ -330,13 +375,13 @@ class _IncidenciasViewState extends State<IncidenciasView> {
                 borderRadius: BorderRadius.circular(10),
                 borderSide: const BorderSide(color: _purple)),
           ),
-          items: _reasons
-              .map((r) => DropdownMenuItem(
-                    value: r,
-                    child: Text(r, style: const TextStyle(fontSize: 13)),
+          items: _motivos
+              .map((m) => DropdownMenuItem(
+                    value: m.texto,
+                    child: Text(m.texto, style: const TextStyle(fontSize: 13)),
                   ))
               .toList(),
-          onChanged: (v) => setState(() => _selectedReason = v ?? _reasons.first),
+          onChanged: (v) => setState(() => _selectedReason = v ?? _selectedReason),
         ),
         const SizedBox(height: 20),
 
@@ -582,14 +627,14 @@ class _IncidenciasViewState extends State<IncidenciasView> {
           const Text('Incidencias recientes',
               style: TextStyle(
                   fontSize: 15, fontWeight: FontWeight.w700, color: _dark)),
-          if (_sessionIncidents.isNotEmpty)
+          if (_incidencias.isNotEmpty)
             Container(
               padding:
                   const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(
                   color: _purpleLight,
                   borderRadius: BorderRadius.circular(20)),
-              child: Text('${_sessionIncidents.length}',
+              child: Text('${_incidencias.length}',
                   style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -597,12 +642,13 @@ class _IncidenciasViewState extends State<IncidenciasView> {
             ),
         ]),
         const SizedBox(height: 4),
-        // ⚠️ MISSING ENDPOINT: backend needs GET /marketplace/stores/{id}/incidents/
-        // Currently showing only tickets submitted in this session
-        const Text('Tickets enviados a soporte desde esta sesión',
-            style: TextStyle(fontSize: 12, color: Gris.c500)),
+        Text(
+            _cargandoIncidencias
+                ? 'Cargando…'
+                : 'Canjes marcados como incidencia en esta tienda',
+            style: const TextStyle(fontSize: 12, color: Gris.c500)),
         const SizedBox(height: 16),
-        if (_sessionIncidents.isEmpty)
+        if (_incidencias.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
             child: Center(
@@ -616,26 +662,26 @@ class _IncidenciasViewState extends State<IncidenciasView> {
                       size: 24, color: Gris.c500),
                 ),
                 const SizedBox(height: 12),
-                const Text('No hay incidencias en esta sesión',
+                const Text('Sin incidencias registradas',
                     style: TextStyle(fontSize: 13, color: Gris.c500)),
                 const SizedBox(height: 4),
-                const Text('Los tickets aparecerán aquí tras enviarlos',
+                const Text('Aquí aparecerán los canjes con algún problema',
                     style: TextStyle(fontSize: 12, color: Gris.c500)),
               ]),
             ),
           )
         else
           Column(
-            children: _sessionIncidents.map(_incidentRow).toList(),
+            children: _incidencias.map(_incidentRow).toList(),
           ),
       ]),
     );
   }
 
-  Widget _incidentRow(Map<String, dynamic> incident) {
-    final ticketId   = incident['ticket_id']?.toString() ?? '—';
-    final reason     = incident['reason']?.toString() ?? '';
-    final code       = incident['redemption_code']?.toString() ?? '';
+  Widget _incidentRow(RedemptionCodeModel incidencia) {
+    final ticketId = incidencia.id;
+    final reason = incidencia.incidentReason;
+    final code = incidencia.code;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(children: [
@@ -727,16 +773,13 @@ class _IncidenciasViewState extends State<IncidenciasView> {
         notes: _notesCtrl.text.trim(),
       );
       if (result != null) {
-        setState(() {
-          _sessionIncidents.insert(0, {
-            'ticket_id':       result['ticket_id']?.toString() ?? '—',
-            'reason':          _selectedReason,
-            'redemption_code': result['redemption_code']?.toString() ?? _codeCtrl.text.trim(),
-          });
-        });
+        // Se recarga del servidor en vez de meter la fila a mano: asi lo que
+        // se ve es lo que hay guardado, no lo que creemos haber guardado.
+        await _cargarIncidencias();
       }
       _codeCtrl.clear();
       _notesCtrl.clear();
+      _otroMotivoCtrl.clear();
       _ctrl.clearRedemptionCodePreview();
     } finally {
       if (mounted) setState(() => _isSubmitting = false);

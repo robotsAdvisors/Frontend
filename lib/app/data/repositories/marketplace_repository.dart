@@ -237,6 +237,31 @@ class MarketplaceRepository {
     );
   }
 
+  /// Los motivos por los que una tienda puede abrir una incidencia.
+  ///
+  /// GET /marketplace/stores/incident-reasons/ -> {results:[{clave,texto}], libre}
+  ///
+  /// Devuelve lista vacia si falla. Quien llama decide que hacer: en el
+  /// mostrador, quedarse sin desplegable no puede impedir reportar un problema
+  /// real, y el backend acepta texto libre.
+  Future<List<({String clave, String texto})>> fetchIncidentReasons() async {
+    try {
+      final respuesta = await _dio.get(ApiConfig.storeIncidentReasons);
+      final datos = respuesta.data;
+      if (datos is! Map) return const [];
+      return ((datos['results'] as List?) ?? const [])
+          .whereType<Map>()
+          .map((e) => (
+                clave: (e['clave'] ?? '').toString(),
+                texto: (e['texto'] ?? '').toString(),
+              ))
+          .where((e) => e.texto.isNotEmpty)
+          .toList();
+    } catch (_) {
+      return const [];
+    }
+  }
+
   Future<RedemptionCodeModel?> createRedemptionCodeOnline({
     required String storeId,
     required String productId,
