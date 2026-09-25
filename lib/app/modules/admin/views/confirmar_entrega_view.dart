@@ -96,7 +96,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
               Text('LetDem',
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: _dark)),
               Text('Admin Tienda',
-                  style: TextStyle(fontSize: 10, color: Colors.grey)),
+                  style: TextStyle(fontSize: 10, color: Gris.c500)),
             ]),
           ]),
         ),
@@ -117,9 +117,9 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
         Container(height: 1, color: _border),
         ListTile(
           dense: true,
-          leading: const Icon(Icons.logout, size: 18, color: Colors.grey),
+          leading: const Icon(Icons.logout, size: 18, color: Gris.c500),
           title: const Text('Cerrar Sesión',
-              style: TextStyle(fontSize: 13, color: Colors.grey)),
+              style: TextStyle(fontSize: 13, color: Gris.c500)),
           onTap: () async {
             await AuthService.signOut();
             Get.offAllNamed(Routes.LOGIN);
@@ -146,12 +146,12 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(children: [
-          Icon(icon, size: 17, color: selected ? _purple : Colors.grey.shade500),
+          Icon(icon, size: 17, color: selected ? _purple : Gris.c500),
           const SizedBox(width: 10),
           Text(label, style: TextStyle(
             fontSize: 13,
             fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-            color: selected ? _purple : Colors.grey.shade700,
+            color: selected ? _purple : Gris.c700,
           )),
         ]),
       ),
@@ -199,7 +199,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
                 fontSize: 22, fontWeight: FontWeight.w800, color: _dark)),
         SizedBox(height: 4),
         Text('Busca el código de canje para verificar y confirmar la entrega al cliente.',
-            style: TextStyle(fontSize: 13, color: Colors.grey)),
+            style: TextStyle(fontSize: 13, color: Gris.c500)),
       ]),
       const Spacer(),
       Container(
@@ -235,7 +235,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
         border: Border.all(color: _border),
       ),
       child: Row(children: [
-        const Icon(Icons.search, size: 18, color: Colors.grey),
+        const Icon(Icons.search, size: 18, color: Gris.c500),
         const SizedBox(width: 10),
         Expanded(
           child: TextField(
@@ -245,7 +245,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
             style: const TextStyle(fontSize: 14, color: _dark),
             decoration: const InputDecoration(
               hintText: 'Ingresa el código de canje para confirmar...',
-              hintStyle: TextStyle(fontSize: 13, color: Colors.grey),
+              hintStyle: TextStyle(fontSize: 13, color: Gris.c500),
               border: InputBorder.none,
               isDense: true,
               contentPadding: EdgeInsets.zero,
@@ -355,7 +355,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
                 width: double.infinity,
                 child: TextButton.icon(
                   style: TextButton.styleFrom(
-                    foregroundColor: Colors.grey,
+                    foregroundColor: Gris.c500,
                     padding: const EdgeInsets.symmetric(vertical: 10),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12)),
@@ -409,7 +409,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
       child: const Center(
         child: Text(
           'Ingresa o escanea un código para comenzar',
-          style: TextStyle(fontSize: 13, color: Colors.grey),
+          style: TextStyle(fontSize: 13, color: Gris.c500),
         ),
       ),
     );
@@ -471,7 +471,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
       Expanded(
         child: Text(text,
             style: const TextStyle(
-                fontSize: 12, color: Colors.grey, height: 1.4)),
+                fontSize: 12, color: Gris.c500, height: 1.4)),
       ),
     ]);
   }
@@ -541,7 +541,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
                   fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) => const Icon(
                       Icons.image_not_supported_outlined,
-                      color: Colors.grey),
+                      color: Gris.c500),
                 ),
               ),
             ),
@@ -567,7 +567,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
             const SizedBox(height: 4),
             Text(
               'Pago adicional: €${v.paymentAmountEur!.toStringAsFixed(2)}',
-              style: const TextStyle(fontSize: 12, color: Colors.grey),
+              style: const TextStyle(fontSize: 12, color: Gris.c500),
             ),
           ],
 
@@ -762,7 +762,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
         const Text(
           'Busca o escanea el código de canje para ver el detalle y confirmar la entrega.',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 12, color: Colors.grey, height: 1.5),
+          style: TextStyle(fontSize: 12, color: Gris.c500, height: 1.5),
         ),
         const SizedBox(height: 32),
       ]),
@@ -776,7 +776,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
         SizedBox(
           width: 70,
           child: Text(label,
-              style: const TextStyle(fontSize: 12, color: Colors.grey)),
+              style: const TextStyle(fontSize: 12, color: Gris.c500)),
         ),
         Expanded(
           child: Text(value,
@@ -825,7 +825,7 @@ class _ConfirmarEntregaViewState extends State<ConfirmarEntregaView> {
                   'consumen— cuando el cliente confirme la recogida desde su app.'
               : 'El canje se entregó y los puntos del cliente se consumieron.',
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 13, color: Colors.grey),
+          style: const TextStyle(fontSize: 13, color: Gris.c500),
         ),
         const SizedBox(height: 20),
         ElevatedButton.icon(

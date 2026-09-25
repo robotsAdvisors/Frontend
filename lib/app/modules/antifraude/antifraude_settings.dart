@@ -42,12 +42,12 @@ class AntifraudeSettings extends GetView<AntifraudeController> {
       ),
       body: Obx(() {
         if (controller.isLoadingRules.value && controller.rules.isEmpty) {
-          return const Center(child: CircularProgressIndicator(color: _purple));
+          return const Center(child: CircularProgressIndicator());
         }
         if (controller.rules.isEmpty) {
           return const Center(
             child: Text('No hay umbrales configurados.',
-                style: TextStyle(color: Colors.grey)),
+                style: TextStyle(color: Gris.c500)),
           );
         }
         return RefreshIndicator(
@@ -80,7 +80,7 @@ class AntifraudeSettings extends GetView<AntifraudeController> {
         ),
         trailing: Icon(
           rule.isActive ? Icons.check_circle : Icons.pause_circle_outline,
-          color: rule.isActive ? Colors.green : Colors.grey,
+          color: rule.isActive ? Colors.green : Gris.c500,
         ),
       ),
     );

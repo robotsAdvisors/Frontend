@@ -67,7 +67,7 @@ class AntifraudeDetail extends GetView<AntifraudeController> {
                       fontSize: 15, fontWeight: FontWeight.w700)),
               const SizedBox(height: 8),
               if (r.signals.isEmpty)
-                const Text('Sin señales.', style: TextStyle(color: Colors.grey))
+                const Text('Sin señales.', style: TextStyle(color: Gris.c500))
               else
                 ...r.signals.map(_signalTile),
               const SizedBox(height: 24),
@@ -107,7 +107,7 @@ class AntifraudeDetail extends GetView<AntifraudeController> {
         title: Text(s.signal, style: const TextStyle(fontWeight: FontWeight.w600)),
         subtitle: Text(s.detail),
         trailing: Text(s.action,
-            style: const TextStyle(fontSize: 11, color: Colors.grey)),
+            style: const TextStyle(fontSize: 11, color: Gris.c500)),
       ),
     );
   }

@@ -207,8 +207,8 @@ class _AddProductViewState extends State<AddProductView> {
                 text: TextSpan(
                   style: const TextStyle(fontSize: 11),
                   children: [
-                    const TextSpan(text: 'Inventory', style: TextStyle(color: Colors.grey)),
-                    const TextSpan(text: ' / ', style: TextStyle(color: Colors.grey)),
+                    const TextSpan(text: 'Inventory', style: TextStyle(color: Gris.c500)),
+                    const TextSpan(text: ' / ', style: TextStyle(color: Gris.c500)),
                     TextSpan(
                       text: _editingProduct != null ? 'Edit Product' : 'New Product',
                       style: const TextStyle(color: _purple, fontWeight: FontWeight.w600),
@@ -226,7 +226,7 @@ class _AddProductViewState extends State<AddProductView> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             ),
-            child: const Text('Cancel', style: TextStyle(color: Colors.grey, fontSize: 13)),
+            child: const Text('Cancel', style: TextStyle(color: Gris.c500, fontSize: 13)),
           ),
           const SizedBox(width: 8),
           ElevatedButton(
@@ -314,7 +314,7 @@ class _AddProductViewState extends State<AddProductView> {
                           .toList();
                       return DropdownButtonFormField<String>(
                         value: _selectedCategory,
-                        hint: const Text('Select category', style: TextStyle(fontSize: 13, color: Colors.grey)),
+                        hint: const Text('Select category', style: TextStyle(fontSize: 13, color: Gris.c500)),
                         decoration: _inputDecoration(),
                         items: cats.isEmpty
                             ? [const DropdownMenuItem(value: 'Other', child: Text('Other'))]
@@ -434,7 +434,7 @@ class _AddProductViewState extends State<AddProductView> {
                     Row(
                       children: [
                         const Text('MARKET VALUE STRENGTH',
-                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Colors.grey, letterSpacing: 0.8)),
+                            style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Gris.c500, letterSpacing: 0.8)),
                         const Spacer(),
                         Text(_marketLabel,
                             style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: _marketColor)),
@@ -532,11 +532,11 @@ class _AddProductViewState extends State<AddProductView> {
                                     : 'mm/dd/yyyy',
                                 style: TextStyle(
                                   fontSize: 13,
-                                  color: _expirationDate != null ? const Color(0xFF1E1B4B) : Colors.grey.shade400,
+                                  color: _expirationDate != null ? const Color(0xFF1E1B4B) : Gris.c400,
                                 ),
                               ),
                             ),
-                            Icon(Icons.calendar_today_outlined, size: 16, color: Colors.grey.shade400),
+                            Icon(Icons.calendar_today_outlined, size: 16, color: Gris.c400),
                           ],
                         ),
                       ),
@@ -689,8 +689,8 @@ class _AddProductViewState extends State<AddProductView> {
                   label: const Text('URL',
                       style: TextStyle(fontSize: 13)),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.grey.shade600,
-                    side: BorderSide(color: Colors.grey.shade300),
+                    foregroundColor: Gris.c600,
+                    side: BorderSide(color: Gris.c300),
                     shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12)),
                     padding:
@@ -737,12 +737,12 @@ class _AddProductViewState extends State<AddProductView> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(Icons.cloud_upload_outlined, size: 32, color: Colors.grey.shade400),
+        Icon(Icons.cloud_upload_outlined, size: 32, color: Gris.c400),
         const SizedBox(height: 8),
         Text('Drop image here or click',
-            style: TextStyle(fontSize: 12, color: Colors.grey.shade500)),
+            style: TextStyle(fontSize: 12, color: Gris.c500)),
         Text('PNG, JPG (Max 5MB)',
-            style: TextStyle(fontSize: 10, color: Colors.grey.shade400)),
+            style: TextStyle(fontSize: 10, color: Gris.c400)),
       ],
     );
   }
@@ -785,7 +785,7 @@ class _AddProductViewState extends State<AddProductView> {
             children: [
               Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Color(0xFF1E1B4B))),
               const SizedBox(height: 2),
-              Text(subtitle, style: const TextStyle(fontSize: 11, color: Colors.grey)),
+              Text(subtitle, style: const TextStyle(fontSize: 11, color: Gris.c500)),
             ],
           ),
         ),
@@ -881,7 +881,7 @@ class _AddProductViewState extends State<AddProductView> {
   InputDecoration _inputDecoration({String? hint}) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: TextStyle(fontSize: 13, color: Colors.grey.shade400),
+      hintStyle: TextStyle(fontSize: 13, color: Gris.c400),
       filled: true,
       fillColor: Colors.white,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),

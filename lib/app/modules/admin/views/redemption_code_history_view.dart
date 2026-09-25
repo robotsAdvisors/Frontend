@@ -8,6 +8,7 @@ import '../../../data/models/redemption_code_model.dart';
 import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class RedemptionCodeHistoryView extends StatefulWidget {
   const RedemptionCodeHistoryView({Key? key}) : super(key: key);
@@ -152,7 +153,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                       _ctrl.storeId.value;
                       final sub = _ctrl.currentStore.subtitle;
                       return Text(sub.isNotEmpty ? sub : 'Gestión de Tienda',
-                          style: const TextStyle(fontSize: 10, color: Colors.grey),
+                          style: const TextStyle(fontSize: 10, color: Gris.c500),
                           maxLines: 1, overflow: TextOverflow.ellipsis);
                     }),
                   ],
@@ -196,7 +197,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                   Text(
                     _ctrl.currentStore.subtitle.isNotEmpty
                         ? _ctrl.currentStore.subtitle : 'Gestión de Tienda',
-                    style: const TextStyle(fontSize: 10, color: Colors.grey),
+                    style: const TextStyle(fontSize: 10, color: Gris.c500),
                     maxLines: 1, overflow: TextOverflow.ellipsis),
                 ])),
               ]);
@@ -247,9 +248,9 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
               onTap: () => Get.toNamed(Routes.ADMIN_SETTINGS)),
           ListTile(
             dense: true,
-            leading: const Icon(Icons.logout, size: 18, color: Colors.grey),
+            leading: const Icon(Icons.logout, size: 18, color: Gris.c500),
             title: const Text('Cerrar Sesión',
-                style: TextStyle(fontSize: 13, color: Colors.grey)),
+                style: TextStyle(fontSize: 13, color: Gris.c500)),
             onTap: () async {
               await AuthService.signOut();
               Get.offAllNamed(Routes.LOGIN);
@@ -273,12 +274,12 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(children: [
-          Icon(icon, size: 18, color: selected ? _purple : Colors.grey.shade500),
+          Icon(icon, size: 18, color: selected ? _purple : Gris.c500),
           const SizedBox(width: 10),
           Text(label, style: TextStyle(
             fontSize: 13,
             fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-            color: selected ? _purple : Colors.grey.shade700,
+            color: selected ? _purple : Gris.c700,
           )),
         ]),
       ),
@@ -335,7 +336,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
               color: sel ? _purple : Colors.transparent, width: 2))),
         child: Text(label, style: TextStyle(
           fontSize: 13, fontWeight: sel ? FontWeight.w700 : FontWeight.normal,
-          color: sel ? _purple : Colors.grey.shade600)),
+          color: sel ? _purple : Gris.c600)),
       ),
     );
   }
@@ -368,7 +369,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
           const SizedBox(height: 6),
           const Text(
             'Introduce el código de canje o el número de tarjeta del cliente para comenzar.',
-            style: TextStyle(fontSize: 13, color: Colors.grey),
+            style: TextStyle(fontSize: 13, color: Gris.c500),
           ),
           const SizedBox(height: 24),
           const Text('Código de Verificación',
@@ -376,7 +377,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
           const SizedBox(height: 12),
           const Text('CÓDIGO DE CANJE / TARJETA',
               style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
-                  color: Colors.grey, letterSpacing: 0.8)),
+                  color: Gris.c500, letterSpacing: 0.8)),
           const SizedBox(height: 6),
           // ── Code input row ───────────────────────────────────────────────
           Row(children: [
@@ -393,7 +394,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                       letterSpacing: 1, color: Color(0xFF111827)),
                   decoration: const InputDecoration.collapsed(
                       hintText: 'L STR - XXXX - X',
-                      hintStyle: TextStyle(color: Colors.grey,
+                      hintStyle: TextStyle(color: Gris.c500,
                           fontWeight: FontWeight.normal, fontSize: 13, letterSpacing: 0)),
                   onSubmitted: (_) { setState(() {}); _ctrl.previewRedemptionCodeCode(_codeCtrl.text); },
                 ),
@@ -428,7 +429,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
             const SizedBox(height: 16),
             const Text('PIN DE LA TIENDA',
                 style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
-                    color: Colors.grey, letterSpacing: 0.8)),
+                    color: Gris.c500, letterSpacing: 0.8)),
             const SizedBox(height: 6),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -444,14 +445,14 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                     letterSpacing: 3, color: Color(0xFF111827)),
                 decoration: const InputDecoration.collapsed(
                     hintText: '••••',
-                    hintStyle: TextStyle(color: Colors.grey,
+                    hintStyle: TextStyle(color: Gris.c500,
                         fontWeight: FontWeight.normal, fontSize: 13)),
               ),
             ),
             const SizedBox(height: 6),
             const Text(
               'Tu tienda exige PIN para validar en el mostrador. Se cambia en Ajustes.',
-              style: TextStyle(fontSize: 11, color: Colors.grey)),
+              style: TextStyle(fontSize: 11, color: Gris.c500)),
           ],
           const SizedBox(height: 16),
           // ── Acciones de escaneo / pago ────────────────────────────────────
@@ -508,7 +509,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                       crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
                       const Text('Usuario Registrado',
-                          style: TextStyle(fontSize: 11, color: Colors.grey)),
+                          style: TextStyle(fontSize: 11, color: Gris.c500)),
                       const Spacer(),
                       if (redemptionCode.customerBadge?.isNotEmpty == true)
                         Container(
@@ -550,7 +551,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                 const Expanded(
                   child: Text(
                     'Confirmo que he verificado la identidad del cliente y que el producto está listo para ser entregado correctamente o activado digitalmente.',
-                    style: TextStyle(fontSize: 11, color: Colors.grey))),
+                    style: TextStyle(fontSize: 11, color: Gris.c500))),
               ]),
               const SizedBox(height: 16),
             ]);
@@ -565,7 +566,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Text('INSTRUCCIONES RÁPIDAS',
                   style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
-                      color: Colors.grey, letterSpacing: 0.8)),
+                      color: Gris.c500, letterSpacing: 0.8)),
               const SizedBox(height: 12),
               _instruccion(1, 'Verifica que el código coincida con el cupón del cliente.'),
               _instruccion(2, 'Confirma la identidad del cliente con sus datos mostrados.'),
@@ -620,7 +621,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                 const Text(
                   'Los detalles del premio y el titular\naparecerán aquí.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 13, color: Colors.grey)),
+                  style: TextStyle(fontSize: 13, color: Gris.c500)),
               ],
             ),
           ),
@@ -677,14 +678,14 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                 const SizedBox(height: 2),
                 Text(
                     sku.isNotEmpty ? 'SKU: $sku' : 'Premio de la tienda',
-                    style: const TextStyle(fontSize: 11, color: Colors.grey)),
+                    style: const TextStyle(fontSize: 11, color: Gris.c500)),
                 const SizedBox(height: 16),
                 // Cost row
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text('Coste en Pts',
-                        style: TextStyle(fontSize: 13, color: Colors.grey)),
+                        style: TextStyle(fontSize: 13, color: Gris.c500)),
                     Row(children: [
                       Text(_fmtNum(pts),
                           style: const TextStyle(fontSize: 20,
@@ -704,7 +705,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text('Estado:',
-                        style: TextStyle(fontSize: 13, color: Colors.grey)),
+                        style: TextStyle(fontSize: 13, color: Gris.c500)),
                     Text(
                       isAvailable ? 'Listo para entrega'
                           : redemptionCode.isRedeemed ? 'Ya canjeado' : 'Expirado',
@@ -728,7 +729,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                   Text(
                     'El cliente cubrio el pedido entero con ${_fmtNum(pts)} puntos. '
                     'No hay cobro por Stripe.',
-                    style: const TextStyle(fontSize: 11, color: Colors.grey)),
+                    style: const TextStyle(fontSize: 11, color: Gris.c500)),
                 ]
                 else if (payAmt != null && payAmt > 0) ...[
                   const SizedBox(height: 16),
@@ -740,7 +741,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                   const SizedBox(height: 4),
                   const Text(
                     'Se registrará un pago adicional por gestión de envío o tasa de gestión.',
-                    style: TextStyle(fontSize: 11, color: Colors.grey)),
+                    style: TextStyle(fontSize: 11, color: Gris.c500)),
                   const SizedBox(height: 10),
                   Row(children: [
                     Text('${payAmt.toStringAsFixed(2)} €',
@@ -806,27 +807,27 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                   'Al validar, el canje queda en proceso. Los puntos se '
                     'descuentan al entregar, cuando lo confirmen la tienda y el cliente.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 10, color: Colors.grey)),
+                  style: TextStyle(fontSize: 10, color: Gris.c500)),
                 const SizedBox(height: 12),
                 // ── Incidencia / Cancelar ──────────────────────────
                 Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                   GestureDetector(
                     onTap: () => _showIncidentDialog(ctx, redemptionCode),
                     child: const Row(children: [
-                      Icon(Icons.arrow_upward, size: 13, color: Colors.grey),
+                      Icon(Icons.arrow_upward, size: 13, color: Gris.c500),
                       SizedBox(width: 3),
                       Text('Incidencia',
-                          style: TextStyle(fontSize: 12, color: Colors.grey,
+                          style: TextStyle(fontSize: 12, color: Gris.c500,
                               fontWeight: FontWeight.w500)),
                     ])),
                   const SizedBox(width: 20),
                   GestureDetector(
                     onTap: () => _ctrl.clearRedemptionCodePreview(),
                     child: const Row(children: [
-                      Icon(Icons.close, size: 13, color: Colors.grey),
+                      Icon(Icons.close, size: 13, color: Gris.c500),
                       SizedBox(width: 3),
                       Text('Cancelar',
-                          style: TextStyle(fontSize: 12, color: Colors.grey,
+                          style: TextStyle(fontSize: 12, color: Gris.c500,
                               fontWeight: FontWeight.w500)),
                     ])),
                 ]),
@@ -931,7 +932,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                   color: Color(0xFF111827))),
           SizedBox(height: 2),
           Text('Registro completo de canjes, entregas y eventos por tienda.',
-              style: TextStyle(fontSize: 13, color: Colors.grey)),
+              style: TextStyle(fontSize: 13, color: Gris.c500)),
         ]),
       ),
       // Search
@@ -941,8 +942,8 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
           controller: _searchCtrl,
           decoration: InputDecoration(
             hintText: 'Buscar alias, premio o referencia...',
-            hintStyle: TextStyle(fontSize: 12, color: Colors.grey.shade400),
-            prefixIcon: Icon(Icons.search, size: 16, color: Colors.grey.shade400),
+            hintStyle: TextStyle(fontSize: 12, color: Gris.c400),
+            prefixIcon: Icon(Icons.search, size: 16, color: Gris.c400),
             filled: true, fillColor: const Color(0xFFF5F5F5), isDense: true,
             contentPadding: const EdgeInsets.symmetric(vertical: 10),
             border: OutlineInputBorder(
@@ -959,9 +960,9 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
           controller: _dateCtrl,
           decoration: InputDecoration(
             hintText: 'Filtrar por fecha...',
-            hintStyle: TextStyle(fontSize: 12, color: Colors.grey.shade400),
+            hintStyle: TextStyle(fontSize: 12, color: Gris.c400),
             prefixIcon: Icon(Icons.calendar_today_outlined, size: 15,
-                color: Colors.grey.shade400),
+                color: Gris.c400),
             suffixIcon: _dateFilter.isNotEmpty
                 ? IconButton(
                     icon: const Icon(Icons.close, size: 14),
@@ -1033,7 +1034,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                 _search.isNotEmpty || _dateFilter.isNotEmpty
                     ? 'Sin resultados para los filtros aplicados'
                     : 'No hay operaciones en este periodo',
-                style: const TextStyle(color: Colors.grey, fontSize: 14)),
+                style: const TextStyle(color: Gris.c500, fontSize: 14)),
             ])))
         else ...[
           ..._paginated.map(_tableRow),
@@ -1071,7 +1072,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                 Text(labels[i], style: TextStyle(
                     fontSize: 13,
                     fontWeight: sel ? FontWeight.w700 : FontWeight.normal,
-                    color: sel ? _purple : Colors.grey.shade600)),
+                    color: sel ? _purple : Gris.c600)),
                 const SizedBox(width: 6),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
@@ -1080,7 +1081,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                       borderRadius: BorderRadius.circular(12)),
                   child: Text('${counts[i]}',
                       style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
-                          color: sel ? _purple : Colors.grey.shade500))),
+                          color: sel ? _purple : Gris.c500))),
               ]),
             ),
           );
@@ -1092,7 +1093,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
               : 'Mostrando ${(_page - 1) * _pageSize + 1}–'
                 '${((_page * _pageSize).clamp(0, _filtered.length))} '
                 'de ${_filtered.length}',
-          style: const TextStyle(fontSize: 12, color: Colors.grey)),
+          style: const TextStyle(fontSize: 12, color: Gris.c500)),
         const SizedBox(height: 14),
       ]),
     );
@@ -1100,7 +1101,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
 
   Widget _tableHeader() {
     const style = TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
-        color: Colors.grey, letterSpacing: 0.6);
+        color: Gris.c500, letterSpacing: 0.6);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 11),
       decoration: const BoxDecoration(
@@ -1165,7 +1166,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                   style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600,
                       color: Color(0xFF111827))),
               Text(_fmtTime(eventDate.toLocal()),
-                  style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                  style: const TextStyle(fontSize: 10, color: Gris.c500)),
             ])),
 
             // Usuario alias
@@ -1192,7 +1193,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
               Text(
                 pts > 0 ? '${_fmtNum(pts)} Pts' : (isPending ? 'Pendiente' : '—'),
                 style: TextStyle(fontSize: 11,
-                    color: pts > 0 ? const Color(0xFF7C3AED) : Colors.grey,
+                    color: pts > 0 ? const Color(0xFF7C3AED) : Gris.c500,
                     fontWeight: pts > 0 ? FontWeight.w700 : FontWeight.normal)),
             ])),
 
@@ -1223,7 +1224,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
 
             // Chevron
             const SizedBox(width: 32,
-                child: Icon(Icons.chevron_right, size: 18, color: Colors.grey)),
+                child: Icon(Icons.chevron_right, size: 18, color: Gris.c500)),
           ]),
         ),
       ),
@@ -1286,7 +1287,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
       child: Row(children: [
         SizedBox(width: 100,
             child: Text(label,
-                style: const TextStyle(fontSize: 12, color: Colors.grey))),
+                style: const TextStyle(fontSize: 12, color: Gris.c500))),
         Expanded(child: Text(value,
             style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
             overflow: TextOverflow.ellipsis)),
@@ -1301,7 +1302,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
       child: Row(children: [
         const Text('Filas por página:',
-            style: TextStyle(fontSize: 13, color: Colors.grey)),
+            style: TextStyle(fontSize: 13, color: Gris.c500)),
         const SizedBox(width: 8),
         DropdownButton<int>(
           value: _pageSize,
@@ -1318,7 +1319,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
         const SizedBox(width: 4),
         ..._pageNums().map((n) => n == -1
             ? const Padding(padding: EdgeInsets.symmetric(horizontal: 4),
-                child: Text('...', style: TextStyle(color: Colors.grey)))
+                child: Text('...', style: TextStyle(color: Gris.c500)))
             : _pgNum(n, n == _page, () => setState(() => _page = n))),
         const SizedBox(width: 4),
         _pgBtn(Icons.chevron_right,
@@ -1366,7 +1367,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
           const Expanded(child: Text('Canjes por estado',
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700,
                   color: Color(0xFF111827)))),
-          const Icon(Icons.info_outline, size: 16, color: Colors.grey),
+          const Icon(Icons.info_outline, size: 16, color: Gris.c500),
         ]),
         const SizedBox(height: 20),
         // Simple horizontal stacked bar
@@ -1408,7 +1409,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
               fontWeight: FontWeight.w800, color: Color(0xFF111827))),
           const SizedBox(width: 8),
           const Text('Canjes totales',
-              style: TextStyle(fontSize: 13, color: Colors.grey)),
+              style: TextStyle(fontSize: 13, color: Gris.c500)),
         ]),
       ]),
     );
@@ -1433,7 +1434,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
       const SizedBox(width: 10),
       SizedBox(width: 38,
           child: Text(pctStr, textAlign: TextAlign.right,
-              style: const TextStyle(fontSize: 12, color: Colors.grey))),
+              style: const TextStyle(fontSize: 12, color: Gris.c500))),
     ]);
   }
 
@@ -1462,7 +1463,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 24),
               child: Center(child: Text('Sin datos aún',
-                  style: TextStyle(color: Colors.grey))))
+                  style: TextStyle(color: Gris.c500))))
           else
             ...items.map((item) {
               final name    = (item['name'] as String?) ?? '—';
@@ -1481,7 +1482,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                         overflow: TextOverflow.ellipsis)),
                     const SizedBox(width: 8),
                     Text('$count canjes',
-                        style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                        style: const TextStyle(fontSize: 12, color: Gris.c500)),
                   ]),
                   const SizedBox(height: 6),
                   Row(children: [
@@ -1499,7 +1500,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
                     const SizedBox(width: 10),
                     Text('Stock: $stock ud.',
                         style: const TextStyle(fontSize: 10,
-                            color: Colors.grey, fontWeight: FontWeight.w500)),
+                            color: Gris.c500, fontWeight: FontWeight.w500)),
                   ]),
                 ]),
               );
@@ -1525,7 +1526,7 @@ class _RedemptionCodeHistoryViewState extends State<RedemptionCodeHistoryView> {
             border: Border.all(color: const Color(0xFFE5E7EB)),
             borderRadius: BorderRadius.circular(8)),
         child: Icon(icon, size: 18,
-            color: onTap != null ? Colors.black87 : Colors.grey.shade300)),
+            color: onTap != null ? Colors.black87 : Gris.c300)),
     );
   }
 

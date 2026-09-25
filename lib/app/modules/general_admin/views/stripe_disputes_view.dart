@@ -22,7 +22,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
   static const TextStyle _hdrStyle = TextStyle(
       fontSize: 10,
       fontWeight: FontWeight.w700,
-      color: Colors.grey,
+      color: Gris.c500,
       letterSpacing: 0.5);
 
   @override
@@ -65,7 +65,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
             SizedBox(height: 4),
             Text(
                 'Disputas, devoluciones y reembolsos directo con Stripe',
-                style: TextStyle(fontSize: 13, color: Colors.grey)),
+                style: TextStyle(fontSize: 13, color: Gris.c500)),
           ]),
           const SizedBox(height: 24),
           _statsRow(),
@@ -143,7 +143,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
                         color: color)),
                 Text(label,
                     style: const TextStyle(
-                        fontSize: 11, color: Colors.grey)),
+                        fontSize: 11, color: Gris.c500)),
               ]),
         ),
       ]),
@@ -190,7 +190,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
               child: Center(
                   child: Text('Sin disputas activas',
                       style: TextStyle(
-                          fontSize: 13, color: Colors.grey))),
+                          fontSize: 13, color: Gris.c500))),
             );
           }
           return Column(
@@ -222,7 +222,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
                   if (d.userName.isNotEmpty)
                     Text(d.userName,
                         style: const TextStyle(
-                            fontSize: 10, color: Colors.grey)),
+                            fontSize: 10, color: Gris.c500)),
                 ])),
         Expanded(
             flex: 3,
@@ -235,7 +235,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
                   if (d.reason.isNotEmpty)
                     Text(_reasonLabel(d.reason),
                         style: const TextStyle(
-                            fontSize: 10, color: Colors.grey)),
+                            fontSize: 10, color: Gris.c500)),
                 ])),
         Expanded(flex: 2, child: _badge(faseLabel, faseColor, faseBg)),
         SizedBox(
@@ -287,7 +287,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
                       style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
-                          color: Colors.grey)),
+                          color: Gris.c500)),
                   const SizedBox(height: 4),
                   TextField(
                     controller: notesCtrl,
@@ -295,7 +295,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
                     decoration: InputDecoration(
                       hintText: 'Añadir nota interna...',
                       hintStyle: const TextStyle(
-                          fontSize: 12, color: Colors.grey),
+                          fontSize: 12, color: Gris.c500),
                       isDense: true,
                       contentPadding: const EdgeInsets.symmetric(
                           horizontal: 12, vertical: 10),
@@ -381,7 +381,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
           child: Text(label,
               style: const TextStyle(
                   fontSize: 11,
-                  color: Colors.grey,
+                  color: Gris.c500,
                   fontWeight: FontWeight.w600)),
         ),
         Expanded(
@@ -400,7 +400,7 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
       'lost'           => ('Perdida',    _red,    const Color(0xFFFEF2F2)),
       'completed' || 'charge_refunded'
                        => ('Completada', _green,  const Color(0xFFECFDF5)),
-      _                => (fase.isEmpty ? '—' : fase, Colors.grey,
+      _                => (fase.isEmpty ? '—' : fase, Gris.c500,
                            const Color(0xFFF5F5F5)),
     };
   }
@@ -410,9 +410,9 @@ class StripeDisputesView extends GetView<GeneralAdminController> {
       'backoffice' || 'needs_response' => ('Revisar',   _purple),
       'stripe' || 'under_review'       => ('Continuar', _blue),
       'won' || 'completed' || 'charge_refunded'
-                                       => ('Auditar',   Colors.grey.shade600),
+                                       => ('Auditar',   Gris.c600),
       'lost'                           => ('Apelar',    _amber),
-      _                                => ('Ver',       Colors.grey.shade600),
+      _                                => ('Ver',       Gris.c600),
     };
   }
 

@@ -91,10 +91,10 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
             ),
             child: const Row(children: [
               SizedBox(width: 12),
-              Icon(Icons.search, size: 17, color: Colors.grey),
+              Icon(Icons.search, size: 17, color: Gris.c500),
               SizedBox(width: 8),
               Text('Buscar tiendas, comercios...',
-                  style: TextStyle(fontSize: 13, color: Colors.grey)),
+                  style: TextStyle(fontSize: 13, color: Gris.c500)),
             ]),
           ),
         ),
@@ -138,7 +138,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: _dark)),
         SizedBox(height: 4),
         Text('Gestiona tu red: CRM, KYBC y estados',
-            style: TextStyle(fontSize: 13, color: Colors.grey)),
+            style: TextStyle(fontSize: 13, color: Gris.c500)),
       ],
     );
   }
@@ -215,7 +215,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
                     fontSize: 28, fontWeight: FontWeight.w800, color: _dark, height: 1.1)),
             const SizedBox(height: 2),
             Text(def.label,
-                style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                style: const TextStyle(fontSize: 12, color: Gris.c500)),
           ],
         ),
       ]),
@@ -227,7 +227,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
   static const _hdrStyle = TextStyle(
     fontSize: 10,
     fontWeight: FontWeight.w700,
-    color: Colors.grey,
+    color: Gris.c500,
     letterSpacing: 0.5,
   );
 
@@ -271,7 +271,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
                 padding: EdgeInsets.all(32),
                 child: Center(
                   child: Text('Sin tiendas registradas',
-                      style: TextStyle(color: Colors.grey, fontSize: 13)),
+                      style: TextStyle(color: Gris.c500, fontSize: 13)),
                 ),
               );
             }
@@ -329,7 +329,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
                       overflow: TextOverflow.ellipsis),
                   if (store.address.isNotEmpty)
                     Text(store.address,
-                        style: const TextStyle(fontSize: 11, color: Colors.grey),
+                        style: const TextStyle(fontSize: 11, color: Gris.c500),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis),
                 ],
@@ -344,7 +344,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
           flex: 2,
           child: _badge(
             store.isPublished ? 'Activo' : 'Inactivo',
-            store.isPublished ? _green : Colors.grey,
+            store.isPublished ? _green : Gris.c500,
             store.isPublished ? const Color(0xFFECFDF5) : const Color(0xFFF5F5F5),
           ),
         ),
@@ -400,7 +400,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
       case 'pending':    return ('Pendiente',   _purple, _purpleLight);
       case 'suspended':  return ('Suspendido',  _red,    const Color(0xFFFEF2F2));
       case 'notificado': return ('Notificado',  _blue,   const Color(0xFFEFF6FF));
-      default:           return ('Sin KYC',     Colors.grey, const Color(0xFFF5F5F5));
+      default:           return ('Sin KYC',     Gris.c500, const Color(0xFFF5F5F5));
     }
   }
 
@@ -518,7 +518,7 @@ class GeneralAdminView extends GetView<GeneralAdminController> {
               Padding(
                 padding: const EdgeInsets.only(left: 41),
                 child: Text(subtitle,
-                    style: const TextStyle(fontSize: 11, color: Colors.grey)),
+                    style: const TextStyle(fontSize: 11, color: Gris.c500)),
               ),
             ],
             if (actionLabel != null) ...[

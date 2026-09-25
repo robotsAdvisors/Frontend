@@ -89,10 +89,10 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
             ),
             child: const Row(children: [
               SizedBox(width: 12),
-              Icon(Icons.search, size: 17, color: Colors.grey),
+              Icon(Icons.search, size: 17, color: Gris.c500),
               SizedBox(width: 8),
               Text('Buscar políticas, resoluciones...',
-                  style: TextStyle(fontSize: 13, color: Colors.grey)),
+                  style: TextStyle(fontSize: 13, color: Gris.c500)),
             ]),
           ),
         ),
@@ -136,7 +136,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
               style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: _dark)),
           SizedBox(height: 4),
           Text('Administra, centraliza, RGPD, geolocalización y auditoría',
-              style: TextStyle(fontSize: 13, color: Colors.grey)),
+              style: TextStyle(fontSize: 13, color: Gris.c500)),
         ]),
       ),
       const SizedBox(width: 16),
@@ -224,7 +224,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
                     fontSize: 26, fontWeight: FontWeight.w800, color: _dark, height: 1.1)),
             const SizedBox(height: 2),
             Text(def.label,
-                style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                style: const TextStyle(fontSize: 12, color: Gris.c500)),
           ],
         ),
       ]),
@@ -234,7 +234,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
   // ─── POLICIES TABLE ──────────────────────────────────────────────────────────
 
   static const _hdr = TextStyle(
-    fontSize: 10, fontWeight: FontWeight.w700, color: Colors.grey, letterSpacing: 0.5);
+    fontSize: 10, fontWeight: FontWeight.w700, color: Gris.c500, letterSpacing: 0.5);
 
   Widget _policiesTable(BuildContext context) {
     return Container(
@@ -276,7 +276,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
                 padding: EdgeInsets.all(32),
                 child: Center(
                   child: Text('Sin políticas registradas',
-                      style: TextStyle(color: Colors.grey, fontSize: 13)),
+                      style: TextStyle(color: Gris.c500, fontSize: 13)),
                 ),
               );
             }
@@ -308,7 +308,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
                 overflow: TextOverflow.ellipsis),
             if (policy.description.isNotEmpty)
               Text(policy.description,
-                  style: const TextStyle(fontSize: 11, color: Colors.grey),
+                  style: const TextStyle(fontSize: 11, color: Gris.c500),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis),
           ]),
@@ -322,7 +322,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
         Expanded(
           flex: 2,
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            const Icon(Icons.schedule_outlined, size: 13, color: Colors.grey),
+            const Icon(Icons.schedule_outlined, size: 13, color: Gris.c500),
             const SizedBox(width: 4),
             Flexible(
               child: Text(
@@ -363,7 +363,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
                 child: Text('Ver',
                     style: TextStyle(
                         fontSize: 12,
-                        color: Colors.grey.shade600,
+                        color: Gris.c600,
                         fontWeight: FontWeight.w600)),
               ),
           ]),
@@ -378,7 +378,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
       'gdpr' || 'rgpd'          => ('GDPR', _blue, const Color(0xFFEFF6FF)),
       'geolocalizacion'         => ('Geoloc.', _green, const Color(0xFFECFDF5)),
       'auditoria' || 'auditoría'=> ('Auditoría', _amber, const Color(0xFFFFFBEB)),
-      _                         => (cat.isEmpty ? '—' : cat, Colors.grey, const Color(0xFFF5F5F5)),
+      _                         => (cat.isEmpty ? '—' : cat, Gris.c500, const Color(0xFFF5F5F5)),
     };
     return FittedBox(
       fit: BoxFit.scaleDown,
@@ -398,7 +398,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
       'usuario'    => (_green,  const Color(0xFFECFDF5)),
       'informe'    => (_amber,  const Color(0xFFFFFBEB)),
       'global'     => (_purple, _purpleLight),
-      _            => (Colors.grey, const Color(0xFFF5F5F5)),
+      _            => (Gris.c500, const Color(0xFFF5F5F5)),
     };
     return FittedBox(
       fit: BoxFit.scaleDown,
@@ -423,7 +423,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (policy.description.isNotEmpty) ...[
             Text(policy.description,
-                style: const TextStyle(fontSize: 13, color: Colors.grey)),
+                style: const TextStyle(fontSize: 13, color: Gris.c500)),
             const SizedBox(height: 12),
           ],
           _detailRow('Plazo', policy.plazo.isNotEmpty ? policy.plazo : '—'),
@@ -447,7 +447,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
       child: Row(children: [
         SizedBox(width: 80,
             child: Text(label,
-                style: const TextStyle(fontSize: 12, color: Colors.grey))),
+                style: const TextStyle(fontSize: 12, color: Gris.c500))),
         Expanded(
             child: Text(value,
                 style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: _dark))),
@@ -500,7 +500,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
           actions: [
             TextButton(
               onPressed: () => Get.back(),
-              child: const Text('Cancelar', style: TextStyle(color: Colors.grey)),
+              child: const Text('Cancelar', style: TextStyle(color: Gris.c500)),
             ),
             ElevatedButton(
               onPressed: () {
@@ -549,7 +549,7 @@ class SensitivePoliciesView extends GetView<GeneralAdminController> {
         style: const TextStyle(fontSize: 13),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: const TextStyle(color: Colors.grey, fontSize: 13),
+          hintStyle: const TextStyle(color: Gris.c500, fontSize: 13),
           contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),

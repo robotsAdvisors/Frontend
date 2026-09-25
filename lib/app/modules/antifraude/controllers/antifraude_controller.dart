@@ -29,22 +29,41 @@ class AntifraudeController extends GetxController {
     loadQueue();
   }
 
+  /// El fallo, si lo hubo.
+  ///
+  /// Antes un fallo de red se tragaba en silencio ("// silencio: cola vacía") y
+  /// la pantalla acababa diciendo "nada pendiente de revisar". En una cola
+  /// antifraude eso es grave: el moderador se va tranquilo creyendo que no hay
+  /// nada, y lo que hay es el servidor caido con las contribuciones esperando.
+  final error = ''.obs;
+
   /// Aplica un filtro de estado y recarga la cola. `status` vacío = las tres.
   Future<void> loadQueue([String? status]) async {
     if (status != null) statusFilter.value = status;
     if (isLoading.value) return;
     isLoading.value = true;
+    error.value = '';
     try {
       final list = await _repo.fetchModerationQueue(
         status: statusFilter.value.isEmpty ? null : statusFilter.value,
       );
       queue.assignAll(list);
     } on ApiException catch (e) {
-      if (!e.isUnavailable && e.statusCode != 403) {
-        CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
+      queue.clear();
+      // 403 y "no disponible" no son fallos que el moderador pueda arreglar:
+      // son que este panel no es para el, o que el endpoint aun no existe.
+      if (e.isUnavailable) {
+        error.value = 'Esta función todavía no está disponible en el servidor.';
+      } else if (e.statusCode == 403) {
+        error.value = 'No tienes permiso para ver la cola de moderación.';
+      } else {
+        error.value = e.message;
+        CustomSnackBar.showCustomErrorSnackBar(
+            title: 'Error', message: e.message);
       }
-    } catch (_) {
-      // silencio: cola vacía
+    } catch (e) {
+      queue.clear();
+      error.value = e.toString();
     } finally {
       isLoading.value = false;
     }

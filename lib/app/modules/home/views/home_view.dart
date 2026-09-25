@@ -12,6 +12,7 @@ import '../../../data/models/order_model.dart';
 import '../../../data/models/product_model.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/home_controller.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class HomeView extends GetView<HomeController> {
   const HomeView({Key? key}) : super(key: key);
@@ -251,7 +252,7 @@ class HomeView extends GetView<HomeController> {
               return Center(
                 child: Padding(
                   padding: EdgeInsets.all(40.r),
-                  child: CircularProgressIndicator(color: theme.primaryColor),
+                  child: CircularProgressIndicator(),
                 ),
               );
             }

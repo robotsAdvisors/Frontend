@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../data/models/points_admin_models.dart';
 import '../controllers/configuracion_puntos_controller.dart';
 import 'backoffice_sidebar.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 /// Configuración del programa de puntos (ADM-PT-01), cableada a
 /// `GET/PUT /admin/points/config/` (forma real `{settings, rules}`).
@@ -133,7 +134,7 @@ class _ConfigFormState extends State<_ConfigForm> {
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
         const SizedBox(height: 4),
         const Text('Los cambios se auditan (valor anterior/nuevo) y no aplican retroactivamente.',
-            style: TextStyle(fontSize: 13, color: Colors.grey)),
+            style: TextStyle(fontSize: 13, color: Gris.c500)),
         const SizedBox(height: 24),
 
         _sectionTitle('Ajustes generales'),
@@ -240,7 +241,7 @@ class _ConfigFormState extends State<_ConfigForm> {
               const SizedBox(width: 12),
               Column(
                 children: [
-                  const Text('Activa', style: TextStyle(fontSize: 11, color: Colors.grey)),
+                  const Text('Activa', style: TextStyle(fontSize: 11, color: Gris.c500)),
                   Switch(
                     value: _ruleActive[r.action] ?? true,
                     onChanged: (v) => setState(() => _ruleActive[r.action] = v),

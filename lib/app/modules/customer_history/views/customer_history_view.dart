@@ -6,6 +6,7 @@ import 'package:letdem/app/components/custom_snackbar.dart';
 import '../../../data/models/order_model.dart';
 import '../../../data/models/redemption_code_model.dart';
 import '../controllers/customer_history_controller.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class CustomerHistoryView extends GetView<CustomerHistoryController> {
   const CustomerHistoryView({Key? key}) : super(key: key);
@@ -206,12 +207,12 @@ class CustomerHistoryView extends GetView<CustomerHistoryController> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Icon(Icons.storefront_outlined,
-                    size: 15, color: Colors.grey),
+                    size: 15, color: Gris.c500),
                 const SizedBox(width: 4),
                 Text(
                   storeName,
                   style:
-                      const TextStyle(fontSize: 13, color: Colors.grey),
+                      const TextStyle(fontSize: 13, color: Gris.c500),
                 ),
               ],
             ),
@@ -232,7 +233,7 @@ class CustomerHistoryView extends GetView<CustomerHistoryController> {
               'Show this QR code at the physical store\nto claim your reward.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: 13, color: Colors.grey, height: 1.5),
+                  fontSize: 13, color: Gris.c500, height: 1.5),
             ),
           ),
           const SizedBox(height: 22),
@@ -248,7 +249,7 @@ class CustomerHistoryView extends GetView<CustomerHistoryController> {
                       'POINTS SPENT',
                       style: TextStyle(
                           fontSize: 10,
-                          color: Colors.grey,
+                          color: Gris.c500,
                           letterSpacing: 0.8,
                           fontWeight: FontWeight.w600),
                     ),
@@ -268,7 +269,7 @@ class CustomerHistoryView extends GetView<CustomerHistoryController> {
                       'EXPIRATION',
                       style: TextStyle(
                           fontSize: 10,
-                          color: Colors.grey,
+                          color: Gris.c500,
                           letterSpacing: 0.8,
                           fontWeight: FontWeight.w600),
                     ),
@@ -332,7 +333,7 @@ class CustomerHistoryView extends GetView<CustomerHistoryController> {
 
   Widget _statusBadge(RedemptionCodeModel redemptionCode) {
     if (redemptionCode.isRedeemed) {
-      return _badge('Redeemed', Colors.grey.shade500, Icons.check_circle_outline);
+      return _badge('Redeemed', Gris.c500, Icons.check_circle_outline);
     }
     if (redemptionCode.isExpired) {
       return _badge('Expired', Colors.redAccent, Icons.cancel_outlined);
@@ -461,20 +462,20 @@ class CustomerHistoryView extends GetView<CustomerHistoryController> {
           TextButton.icon(
             onPressed: () {},
             icon: const Icon(Icons.help_outline,
-                size: 15, color: Colors.grey),
+                size: 15, color: Gris.c500),
             label: const Text('Need help with redemption?',
-                style: TextStyle(color: Colors.grey, fontSize: 12)),
+                style: TextStyle(color: Gris.c500, fontSize: 12)),
           ),
-          const Text('|', style: TextStyle(color: Colors.grey)),
+          const Text('|', style: TextStyle(color: Gris.c500)),
           TextButton.icon(
             onPressed: () {},
             icon: const Icon(Icons.location_on_outlined,
-                size: 15, color: Colors.grey),
+                size: 15, color: Gris.c500),
             label: Text(
               storeName != null && storeName.isNotEmpty
                   ? 'Find $storeName'
                   : 'Find the Store',
-              style: const TextStyle(color: Colors.grey, fontSize: 12),
+              style: const TextStyle(color: Gris.c500, fontSize: 12),
             ),
           ),
         ],
@@ -507,7 +508,7 @@ class CustomerHistoryView extends GetView<CustomerHistoryController> {
             const SizedBox(height: 8),
             const Text('Canjea puntos en el Marketplace para obtener redemptionCodes.',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 13, color: Colors.grey)),
+                style: TextStyle(fontSize: 13, color: Gris.c500)),
           ],
         ),
       ),
@@ -593,7 +594,7 @@ class CustomerHistoryView extends GetView<CustomerHistoryController> {
                       ? 'Entregado ${_formatDate(redemptionCode.redeemedAt!.toLocal())}'
                       : 'Expirado ${redemptionCode.expiresAt != null ? _formatDate(redemptionCode.expiresAt!.toLocal()) : ''}',
                   style:
-                      const TextStyle(fontSize: 11, color: Colors.grey),
+                      const TextStyle(fontSize: 11, color: Gris.c500),
                 ),
               ],
             ),
@@ -696,7 +697,7 @@ class CustomerHistoryView extends GetView<CustomerHistoryController> {
                 Text(
                   '${order.items.length} artículo${order.items.length != 1 ? 's' : ''} · ${_formatDate(order.createdAt.toLocal())}',
                   style:
-                      const TextStyle(fontSize: 11, color: Colors.grey),
+                      const TextStyle(fontSize: 11, color: Gris.c500),
                 ),
               ],
             ),
@@ -764,7 +765,7 @@ class _DashedLinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = Colors.grey.shade200
+      ..color = Gris.c200
       ..strokeWidth = 1;
     const dashW = 6.0;
     const gapW = 4.0;

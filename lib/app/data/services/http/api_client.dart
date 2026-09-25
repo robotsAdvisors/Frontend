@@ -211,11 +211,51 @@ class ApiException implements Exception {
 /// Toda respuesta del backend con estado >= 400 tiene la misma forma:
 /// `{"error_code": "...", "message": "...", "details": {...}}`. Antes había que
 /// adivinar entre `detail`, `error` y los errores por campo según el endpoint.
+/// Lo que se le dice a alguien cuando la peticion ni siquiera llego.
+///
+/// Sin esto, un fallo de transporte le sale al usuario tal cual lo escribe Dio:
+/// "The connection errored: The XMLHttpRequest onError callback was called.
+/// This typically indicates an error on the network layer...". Eso no es un
+/// mensaje, es un volcado, y ademas es tan largo que se sale de la tarjeta.
+///
+/// Un fallo de transporte no tiene respuesta del servidor, asi que no pasa por
+/// el contrato de `error_code` y hay que traducirlo aqui.
+String _mensajeDeTransporte(DioExceptionType tipo) {
+  switch (tipo) {
+    case DioExceptionType.connectionTimeout:
+    case DioExceptionType.sendTimeout:
+    case DioExceptionType.receiveTimeout:
+      return 'El servidor ha tardado demasiado en responder.';
+    case DioExceptionType.connectionError:
+    case DioExceptionType.unknown:
+      // El caso mas comun con diferencia: no hay red, el servidor esta caido o
+      // el navegador ha bloqueado la peticion.
+      return 'No se ha podido conectar con el servidor. '
+          'Comprueba tu conexión e inténtalo otra vez.';
+    case DioExceptionType.badCertificate:
+      return 'El certificado del servidor no es válido.';
+    case DioExceptionType.cancel:
+      return 'La petición se canceló.';
+    case DioExceptionType.badResponse:
+      return 'El servidor devolvió una respuesta inesperada.';
+  }
+}
+
 ApiException toApiException(Object error) {
   if (error is ApiException) return error;
   if (error is DioException) {
     final data = error.response?.data;
     final status = error.response?.statusCode;
+
+    // Sin respuesta no hubo conversacion con el servidor: es un fallo de
+    // transporte y se cuenta como tal.
+    if (error.response == null) {
+      return ApiException(
+        _mensajeDeTransporte(error.type),
+        statusCode: null,
+      );
+    }
+
     String message = error.message ?? 'Error de red';
 
     if (data is Map && data['error_code'] != null) {

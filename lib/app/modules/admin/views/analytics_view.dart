@@ -54,7 +54,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
                 SvgPicture.asset(Constants.logo, height: 24),
                 const SizedBox(height: 4),
                 const Text('Shop Management',
-                    style: TextStyle(fontSize: 11, color: Colors.grey)),
+                    style: TextStyle(fontSize: 11, color: Gris.c500)),
               ],
             ),
           ),
@@ -109,13 +109,13 @@ class _AnalyticsViewState extends State<AnalyticsView> {
                       ),
                       Text(
                         AuthService.isStoreAdmin ? 'Store Admin' : 'Store Viewer',
-                        style: const TextStyle(fontSize: 10, color: Colors.grey),
+                        style: const TextStyle(fontSize: 10, color: Gris.c500),
                       ),
                     ],
                   ),
                 ),
                 IconButton(
-                  icon: const Icon(Icons.logout, size: 18, color: Colors.grey),
+                  icon: const Icon(Icons.logout, size: 18, color: Gris.c500),
                   tooltip: 'Sign out',
                   onPressed: () async {
                     await AuthService.signOut();
@@ -141,13 +141,13 @@ class _AnalyticsViewState extends State<AnalyticsView> {
       child: ListTile(
         dense: true,
         leading: Icon(icon,
-            size: 18, color: selected ? _purple : Colors.grey.shade600),
+            size: 18, color: selected ? _purple : Gris.c600),
         title: Text(
           label,
           style: TextStyle(
             fontSize: 13,
             fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-            color: selected ? _purple : Colors.grey.shade800,
+            color: selected ? _purple : Gris.c800,
           ),
         ),
         onTap: onTap,
@@ -200,7 +200,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
           hasRealData
               ? 'Datos de los últimos 30 días (backend)'
               : 'Datos de ${_ctrl.redemptionCodes.length} canjes cargados',
-          style: const TextStyle(fontSize: 12, color: Colors.grey),
+          style: const TextStyle(fontSize: 12, color: Gris.c500),
         ),
       ],
     );
@@ -300,7 +300,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
             _weekMode
                 ? 'Canjes por día esta semana'
                 : 'Canjes por semana este mes',
-            style: const TextStyle(fontSize: 12, color: Colors.grey),
+            style: const TextStyle(fontSize: 12, color: Gris.c500),
           ),
           const SizedBox(height: 20),
           SizedBox(
@@ -342,7 +342,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w600,
-            color: active ? Colors.white : Colors.grey.shade600,
+            color: active ? Colors.white : Gris.c600,
           ),
         ),
       ),
@@ -443,12 +443,12 @@ class _AnalyticsViewState extends State<AnalyticsView> {
           const SizedBox(height: 4),
           const Text(
             'Por número de productos',
-            style: TextStyle(fontSize: 11, color: Colors.grey),
+            style: TextStyle(fontSize: 11, color: Gris.c500),
           ),
           const SizedBox(height: 16),
           if (top.isEmpty)
             const Text('Sin datos',
-                style: TextStyle(color: Colors.grey, fontSize: 13))
+                style: TextStyle(color: Gris.c500, fontSize: 13))
           else
             ...top.asMap().entries.map((e) {
               final rank = e.key + 1;
@@ -488,7 +488,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
           const SizedBox(height: 4),
           const Text(
             'Basado en canjes cargados',
-            style: TextStyle(fontSize: 11, color: Colors.grey),
+            style: TextStyle(fontSize: 11, color: Gris.c500),
           ),
           const SizedBox(height: 16),
           _tableHeader(),
@@ -498,7 +498,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
               padding: EdgeInsets.symmetric(vertical: 24),
               child: Center(
                 child: Text('Sin productos',
-                    style: TextStyle(color: Colors.grey, fontSize: 13)),
+                    style: TextStyle(color: Gris.c500, fontSize: 13)),
               ),
             )
           else
@@ -510,7 +510,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
 
   Widget _tableHeader() {
     const style = TextStyle(
-        fontSize: 12, fontWeight: FontWeight.w600, color: Colors.grey);
+        fontSize: 12, fontWeight: FontWeight.w600, color: Gris.c500);
     return const Row(
       children: [
         Expanded(flex: 3, child: Text('Producto', style: style)),
@@ -551,7 +551,7 @@ class _AnalyticsViewState extends State<AnalyticsView> {
         : (recentRedeemed < olderRedeemed ? '↓' : '→');
     final trendColor = recentRedeemed > olderRedeemed
         ? Colors.green
-        : (recentRedeemed < olderRedeemed ? Colors.red : Colors.grey);
+        : (recentRedeemed < olderRedeemed ? Colors.red : Gris.c500);
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -690,11 +690,11 @@ class _StatCard extends StatelessWidget {
                 style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: Colors.grey)),
+                    color: Gris.c500)),
             const SizedBox(height: 2),
             Text(sub,
                 style:
-                    const TextStyle(fontSize: 11, color: Colors.grey)),
+                    const TextStyle(fontSize: 11, color: Gris.c500)),
           ],
         ),
       ),
@@ -745,7 +745,7 @@ class _CategoryRow extends StatelessWidget {
               ),
               Text('$count',
                   style:
-                      const TextStyle(fontSize: 12, color: Colors.grey)),
+                      const TextStyle(fontSize: 12, color: Gris.c500)),
             ],
           ),
           const SizedBox(height: 4),
@@ -852,7 +852,7 @@ class _BarChartPainter extends CustomPainter {
       final ltp = TextPainter(
         text: TextSpan(
           text: labels[i],
-          style: const TextStyle(fontSize: 11, color: Colors.grey),
+          style: const TextStyle(fontSize: 11, color: Gris.c500),
         ),
         textDirection: TextDirection.ltr,
       )..layout();

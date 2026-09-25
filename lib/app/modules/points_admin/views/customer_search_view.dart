@@ -36,7 +36,7 @@ class CustomerSearchView extends GetView<CustomerSearchController> {
                               fontSize: 20, fontWeight: FontWeight.w800)),
                       SizedBox(height: 4),
                       Text('Busca un cliente por email para ver y ajustar sus puntos.',
-                          style: TextStyle(fontSize: 13, color: Colors.grey)),
+                          style: TextStyle(fontSize: 13, color: Gris.c500)),
                     ],
                   ),
                 ),
@@ -129,7 +129,7 @@ class CustomerSearchView extends GetView<CustomerSearchController> {
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Text(text,
-              style: const TextStyle(color: Colors.grey), textAlign: TextAlign.center),
+              style: const TextStyle(color: Gris.c500), textAlign: TextAlign.center),
         ),
       );
 }

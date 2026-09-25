@@ -38,7 +38,7 @@ class StoreConfigView extends GetView<GeneralAdminController> {
             child: Obx(() {
               if (controller.isLoadingStore.value) {
                 return const Center(
-                    child: CircularProgressIndicator(color: _purple));
+                    child: CircularProgressIndicator());
               }
               return _StoreFormBody(
                 storeId: storeId ?? '',
@@ -298,11 +298,11 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(Icons.add_photo_alternate_outlined,
-                        size: 32, color: Colors.grey.shade400),
+                        size: 32, color: Gris.c400),
                     const SizedBox(height: 8),
                     Text('Subir banner',
                         style: TextStyle(
-                            fontSize: 12, color: Colors.grey.shade500)),
+                            fontSize: 12, color: Gris.c500)),
                   ],
                 )
               else
@@ -317,10 +317,10 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         const Icon(Icons.broken_image_outlined,
-                            color: Colors.grey),
+                            color: Gris.c500),
                         const SizedBox(height: 4),
                         const Text('No se pudo cargar la imagen',
-                            style: TextStyle(fontSize: 10, color: Colors.grey)),
+                            style: TextStyle(fontSize: 10, color: Gris.c500)),
                         const SizedBox(height: 4),
                         Text(bannerUrl,
                             maxLines: 3,
@@ -376,7 +376,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                 : null,
           ),
           child: logoUrl.isEmpty
-              ? Icon(Icons.store, size: 28, color: Colors.grey.shade400)
+              ? Icon(Icons.store, size: 28, color: Gris.c400)
               : null,
         ),
       );
@@ -519,7 +519,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
           ),
           child: Center(
             child: Text('Introduce coordenadas para ver el mapa',
-                style: TextStyle(fontSize: 12, color: Colors.grey.shade500)),
+                style: TextStyle(fontSize: 12, color: Gris.c500)),
           ),
         );
       }
@@ -602,7 +602,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                   padding: const EdgeInsets.symmetric(vertical: 24),
                   child: Text('Sin usuarios asignados',
                       style: TextStyle(
-                          fontSize: 13, color: Colors.grey.shade500)),
+                          fontSize: 13, color: Gris.c500)),
                 ),
               );
             }
@@ -700,7 +700,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                   shape: BoxShape.circle,
                   color: user.isActive
                       ? const Color(0xFF10B981)
-                      : Colors.grey.shade400,
+                      : Gris.c400,
                 ),
               ),
               const SizedBox(width: 6),
@@ -710,7 +710,7 @@ class _StoreFormBodyState extends State<_StoreFormBody> {
                     fontSize: 12,
                     color: user.isActive
                         ? const Color(0xFF10B981)
-                        : Colors.grey.shade500),
+                        : Gris.c500),
               ),
             ],
           ),

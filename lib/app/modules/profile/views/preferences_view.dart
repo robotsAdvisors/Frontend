@@ -111,7 +111,7 @@ class _PreferencesViewState extends State<PreferencesView> {
             Expanded(
               child: _loading
                   ? const Center(
-                      child: CircularProgressIndicator(color: _purple))
+                      child: CircularProgressIndicator())
                   : SingleChildScrollView(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 16, vertical: 12),

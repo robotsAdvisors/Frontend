@@ -135,7 +135,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
             'No hay usuarios para mostrar.\n'
             'Busca por email/ID arriba o crea usuarios en el backend.',
             textAlign: TextAlign.center,
-            style: TextStyle(color: Colors.grey),
+            style: TextStyle(color: Gris.c500),
           ),
         ),
       );
@@ -160,31 +160,20 @@ class UserDetailView extends GetView<GeneralAdminController> {
               style: const TextStyle(
                   fontWeight: FontWeight.w600, fontSize: 14)),
           subtitle: Text(email,
-              style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+              style: TextStyle(color: Gris.c600, fontSize: 12)),
           trailing: u.isSuspended
-              ? _statusChip('Suspendido', Colors.red)
+              ? _statusChip('Suspendido', TonoEstado.error)
               : (u.isActive
-                  ? _statusChip('Activo', Colors.green)
-                  : _statusChip('Inactivo', Colors.grey)),
+                  ? _statusChip('Activo', TonoEstado.exito)
+                  : _statusChip('Inactivo', TonoEstado.neutro)),
           onTap: () => controller.selectUser(u.id),
         );
       },
     );
   }
 
-  Widget _statusChip(String label, MaterialColor color) {
-    // Se conserva la firma para no tocar las cuatro llamadas, pero el color de
-    // Material solo sirve ya para saber QUE significa: el tono lo pone el
-    // sistema, que es el mismo en todas las pantallas.
-    final tono = switch (color) {
-      Colors.green || Colors.teal => TonoEstado.exito,
-      Colors.orange || Colors.amber => TonoEstado.aviso,
-      Colors.red => TonoEstado.error,
-      Colors.blue || Colors.indigo => TonoEstado.info,
-      _ => TonoEstado.neutro,
-    };
-    return EtiquetaEstado(texto: label, tono: tono);
-  }
+  Widget _statusChip(String label, TonoEstado tono) =>
+      EtiquetaEstado(texto: label, tono: tono);
 
   // ─── TOP BAR ─────────────────────────────────────────────────────────────────
 
@@ -250,7 +239,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                             fontSize: 12, fontWeight: FontWeight.w700),
                       ),
                       const Text('Letdem Tienda',
-                          style: TextStyle(fontSize: 10, color: Colors.grey)),
+                          style: TextStyle(fontSize: 10, color: Gris.c500)),
                     ],
                   ),
                 ],
@@ -275,7 +264,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                       color: Color(0xFF111827))),
               const SizedBox(height: 4),
               const Text('Gestión centralizada de perfil, cumplimiento y estado de cuenta',
-                  style: TextStyle(fontSize: 12, color: Colors.grey)),
+                  style: TextStyle(fontSize: 12, color: Gris.c500)),
             ],
           ),
         ),
@@ -352,10 +341,10 @@ class UserDetailView extends GetView<GeneralAdminController> {
                     const SizedBox(height: 4),
                     Row(
                       children: [
-                        const Icon(Icons.tag, size: 13, color: Colors.grey),
+                        const Icon(Icons.tag, size: 13, color: Gris.c500),
                         const SizedBox(width: 2),
                         Text(user.id,
-                            style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                            style: const TextStyle(fontSize: 12, color: Gris.c500)),
                       ],
                     ),
                   ],
@@ -407,7 +396,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
         Text(label,
             style: const TextStyle(
                 fontSize: 10, fontWeight: FontWeight.w700,
-                color: Colors.grey, letterSpacing: 0.6)),
+                color: Gris.c500, letterSpacing: 0.6)),
         const SizedBox(height: 4),
         Text(value,
             style: const TextStyle(fontSize: 13, color: Color(0xFF374151))),
@@ -422,7 +411,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
         Text(user.documentType.toUpperCase(),
             style: const TextStyle(
                 fontSize: 10, fontWeight: FontWeight.w700,
-                color: Colors.grey, letterSpacing: 0.6)),
+                color: Gris.c500, letterSpacing: 0.6)),
         const SizedBox(height: 4),
         Row(
           children: [
@@ -480,7 +469,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(label,
-              style: const TextStyle(fontSize: 12, color: Colors.grey)),
+              style: const TextStyle(fontSize: 12, color: Gris.c500)),
           Text(value,
               style: const TextStyle(
                   fontSize: 12, fontWeight: FontWeight.w600,
@@ -516,7 +505,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                             fontSize: 16, fontWeight: FontWeight.w700, color: _purple)),
                     const SizedBox(height: 4),
                     Text(user.subscriptionStatus.toUpperCase(),
-                        style: const TextStyle(fontSize: 11, color: Colors.grey)),
+                        style: const TextStyle(fontSize: 11, color: Gris.c500)),
                   ],
                 ),
                 Container(
@@ -599,7 +588,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
             const SizedBox(height: 16),
             if (user.benefits.isEmpty)
               const Text('Sin beneficios activos',
-                  style: TextStyle(fontSize: 12, color: Colors.grey))
+                  style: TextStyle(fontSize: 12, color: Gris.c500))
             else
               Wrap(
                 spacing: 8,
@@ -658,7 +647,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 padding: EdgeInsets.all(24),
                 child: Center(
                   child: Text('Sin transacciones.',
-                      style: TextStyle(color: Colors.grey)),
+                      style: TextStyle(color: Gris.c500)),
                 ),
               );
             }
@@ -674,7 +663,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
   Widget _transactionTableHeader() {
     const style = TextStyle(
         fontSize: 10, fontWeight: FontWeight.w700,
-        color: Colors.grey, letterSpacing: 0.4);
+        color: Gris.c500, letterSpacing: 0.4);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       color: _t.colorScheme.surfaceContainerLow,
@@ -728,7 +717,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
               ),
               Expanded(
                 child: Text(method,
-                    style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                    style: const TextStyle(fontSize: 12, color: Gris.c500)),
               ),
               SizedBox(
                 width: 90,
@@ -804,7 +793,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Text('Motivo Rechazo',
-                        style: TextStyle(fontSize: 12, color: Colors.grey)),
+                        style: TextStyle(fontSize: 12, color: Gris.c500)),
                     const Spacer(),
                     SizedBox(
                       width: 200,
@@ -870,7 +859,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
       case 'pending':
         return const Color(0xFFF59E0B);
       default:
-        return Colors.grey;
+        return Gris.c500;
     }
   }
 
@@ -936,7 +925,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
               const SizedBox(height: 12),
               const Text(
                   'Desactivación temporal: Oculta la cuenta del usuario sin eliminar datos.',
-                  style: TextStyle(fontSize: 11, color: Colors.grey)),
+                  style: TextStyle(fontSize: 11, color: Gris.c500)),
               const SizedBox(height: 12),
               OutlinedButton(
                 onPressed: () => _showDeactivationConfirmDialog(context),
@@ -975,7 +964,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text('Consentimiento',
-                      style: TextStyle(fontSize: 12, color: Colors.grey)),
+                      style: TextStyle(fontSize: 12, color: Gris.c500)),
                   Text('${user.consentPercent}%',
                       style: const TextStyle(
                           fontSize: 12, fontWeight: FontWeight.w700,
@@ -1016,7 +1005,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
           const SizedBox(width: 8),
           Expanded(
             child: Text(label,
-                style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                style: const TextStyle(fontSize: 12, color: Gris.c500)),
           ),
           Text(
             ok ? okText : nokText,
@@ -1057,7 +1046,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                   fontSize: 22, fontWeight: FontWeight.w800, color: _purple)),
           const SizedBox(height: 4),
           Text(label,
-              style: const TextStyle(fontSize: 10, color: Colors.grey,
+              style: const TextStyle(fontSize: 10, color: Gris.c500,
                   fontWeight: FontWeight.w600, letterSpacing: 0.4),
               textAlign: TextAlign.center),
         ],
@@ -1098,7 +1087,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 padding: EdgeInsets.all(24),
                 child: Center(
                   child: Text('Sin registros de auditoría.',
-                      style: TextStyle(color: Colors.grey)),
+                      style: TextStyle(color: Gris.c500)),
                 ),
               );
             }
@@ -1114,7 +1103,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
   Widget _auditTableHeader() {
     const style = TextStyle(
         fontSize: 10, fontWeight: FontWeight.w700,
-        color: Colors.grey, letterSpacing: 0.4);
+        color: Gris.c500, letterSpacing: 0.4);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
       color: _t.colorScheme.surfaceContainerLow,
@@ -1154,21 +1143,21 @@ class UserDetailView extends GetView<GeneralAdminController> {
               Expanded(
                 flex: 2,
                 child: Text(entry.adminUser,
-                    style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                    style: const TextStyle(fontSize: 12, color: Gris.c500)),
               ),
               Expanded(
                 flex: 3,
                 child: Text(entry.reason,
-                    style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                    style: const TextStyle(fontSize: 12, color: Gris.c500)),
               ),
               SizedBox(
                 width: 80,
                 child: OutlinedButton(
                   onPressed: () => _showAuditDialog(Get.context!, entry),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: statusDone ? Colors.grey : _purple,
+                    foregroundColor: statusDone ? Gris.c500 : _purple,
                     side: BorderSide(
-                        color: statusDone ? Colors.grey.shade300 : _purple),
+                        color: statusDone ? Gris.c300 : _purple),
                     padding: const EdgeInsets.symmetric(
                         horizontal: 10, vertical: 5),
                     minimumSize: Size.zero,
@@ -1494,7 +1483,7 @@ class UserDetailView extends GetView<GeneralAdminController> {
                 style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
             const SizedBox(height: 4),
             Text(entry.reason,
-                style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                style: const TextStyle(fontSize: 12, color: Gris.c500)),
             const SizedBox(height: 16),
             TextField(
               controller: notesCtrl,

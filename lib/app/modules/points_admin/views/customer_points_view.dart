@@ -68,7 +68,7 @@ class CustomerPointsView extends GetView<CustomerPointsController> {
                         fontSize: 18, fontWeight: FontWeight.w800)),
                 if (controller.name.isNotEmpty)
                   Text(controller.name,
-                      style: const TextStyle(fontSize: 13, color: Colors.grey)),
+                      style: const TextStyle(fontSize: 13, color: Gris.c500)),
               ],
             ),
           ),
@@ -116,10 +116,10 @@ class CustomerPointsView extends GetView<CustomerPointsController> {
             ),
             const SizedBox(height: 20),
             Text('Total histórico: ${b.totalHistorico} puntos',
-                style: const TextStyle(color: Colors.grey)),
+                style: const TextStyle(color: Gris.c500)),
             if (b.actualizadoEn != null)
               Text('Actualizado: ${_fmt(b.actualizadoEn!)}',
-                  style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                  style: const TextStyle(color: Gris.c500, fontSize: 12)),
           ],
         ),
       );
@@ -141,7 +141,7 @@ class CustomerPointsView extends GetView<CustomerPointsController> {
           Row(children: [
             Icon(Icons.stars, size: 18, color: color),
             const SizedBox(width: 8),
-            Text(label, style: const TextStyle(color: Colors.grey)),
+            Text(label, style: const TextStyle(color: Gris.c500)),
           ]),
           const SizedBox(height: 10),
           Text('$value',
@@ -258,7 +258,7 @@ class CustomerPointsView extends GetView<CustomerPointsController> {
   Widget _empty(String text) => Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Text(text, style: const TextStyle(color: Colors.grey)),
+          child: Text(text, style: const TextStyle(color: Gris.c500)),
         ),
       );
 
@@ -338,13 +338,13 @@ class _AdjustDialogState extends State<_AdjustDialog> {
             Text('Referencia: ${_ticket.text.trim()}'),
             const SizedBox(height: 12),
             const Text('Esta acción queda registrada en la auditoría y no se puede deshacer sin una reversión.',
-                style: TextStyle(fontSize: 12, color: Colors.grey)),
+                style: TextStyle(fontSize: 12, color: Gris.c500)),
           ],
         ),
         actions: [
           TextButton(
               onPressed: () => Get.back(result: false),
-              style: TextButton.styleFrom(foregroundColor: Colors.grey.shade700),
+              style: TextButton.styleFrom(foregroundColor: Gris.c700),
               child: const Text('Volver')),
           FilledButton(
             style: FilledButton.styleFrom(
@@ -382,7 +382,7 @@ class _AdjustDialogState extends State<_AdjustDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Cliente: ${widget.controller.email}',
-                style: const TextStyle(color: Colors.grey, fontSize: 12)),
+                style: const TextStyle(color: Gris.c500, fontSize: 12)),
             const SizedBox(height: 12),
             TextField(
               controller: _amount,
@@ -410,7 +410,7 @@ class _AdjustDialogState extends State<_AdjustDialog> {
             ),
             const SizedBox(height: 6),
             const Text('Solo afecta al bucket "disponible". El saldo no puede quedar negativo.',
-                style: TextStyle(fontSize: 11, color: Colors.grey)),
+                style: TextStyle(fontSize: 11, color: Gris.c500)),
             if (_error != null) ...[
               const SizedBox(height: 8),
               Text(_error!, style: const TextStyle(color: Colors.red, fontSize: 12)),
@@ -421,7 +421,7 @@ class _AdjustDialogState extends State<_AdjustDialog> {
       actions: [
         TextButton(
             onPressed: () => Get.back(),
-            style: TextButton.styleFrom(foregroundColor: Colors.grey.shade700),
+            style: TextButton.styleFrom(foregroundColor: Gris.c700),
             child: const Text('Cancelar')),
         Obx(() => FilledButton(
               style: FilledButton.styleFrom(

@@ -29,7 +29,7 @@ class _InventarioViewState extends State<InventarioView> {
 
   static const TextStyle _hdrStyle = TextStyle(
       fontSize: 10, fontWeight: FontWeight.w700,
-      color: Colors.grey, letterSpacing: 0.5);
+      color: Gris.c500, letterSpacing: 0.5);
 
   late final AdminController _ctrl;
   final _searchCtrl = TextEditingController();
@@ -112,7 +112,7 @@ class _InventarioViewState extends State<InventarioView> {
             const SizedBox(width: 10),
             const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('LetDem', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: _dark)),
-              Text('Admin Tienda', style: TextStyle(fontSize: 10, color: Colors.grey)),
+              Text('Admin Tienda', style: TextStyle(fontSize: 10, color: Gris.c500)),
             ]),
           ]),
         ),
@@ -135,8 +135,8 @@ class _InventarioViewState extends State<InventarioView> {
         Container(height: 1, color: _border),
         ListTile(
           dense: true,
-          leading: const Icon(Icons.logout, size: 18, color: Colors.grey),
-          title: const Text('Cerrar Sesión', style: TextStyle(fontSize: 13, color: Colors.grey)),
+          leading: const Icon(Icons.logout, size: 18, color: Gris.c500),
+          title: const Text('Cerrar Sesión', style: TextStyle(fontSize: 13, color: Gris.c500)),
           onTap: () async {
             await AuthService.signOut();
             Get.offAllNamed(Routes.LOGIN);
@@ -163,12 +163,12 @@ class _InventarioViewState extends State<InventarioView> {
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(children: [
-          Icon(icon, size: 17, color: selected ? _purple : Colors.grey.shade500),
+          Icon(icon, size: 17, color: selected ? _purple : Gris.c500),
           const SizedBox(width: 10),
           Text(label, style: TextStyle(
             fontSize: 13,
             fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-            color: selected ? _purple : Colors.grey.shade700,
+            color: selected ? _purple : Gris.c700,
           )),
         ]),
       ),
@@ -215,7 +215,7 @@ class _InventarioViewState extends State<InventarioView> {
           const SizedBox(height: 4),
           const Text(
               'Escanea y controla, crea y publica usando el panel de productos de la tienda',
-              style: TextStyle(fontSize: 13, color: Colors.grey)),
+              style: TextStyle(fontSize: 13, color: Gris.c500)),
         ]),
       ),
       const SizedBox(width: 16),
@@ -288,7 +288,7 @@ class _InventarioViewState extends State<InventarioView> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(value, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: color)),
-            Text(label, style: const TextStyle(fontSize: 11, color: Colors.grey)),
+            Text(label, style: const TextStyle(fontSize: 11, color: Gris.c500)),
           ],
         )),
       ]),
@@ -305,8 +305,8 @@ class _InventarioViewState extends State<InventarioView> {
           onChanged: _onSearch,
           decoration: InputDecoration(
             hintText: 'Buscar producto...',
-            hintStyle: const TextStyle(fontSize: 13, color: Colors.grey),
-            prefixIcon: const Icon(Icons.search, size: 18, color: Colors.grey),
+            hintStyle: const TextStyle(fontSize: 13, color: Gris.c500),
+            prefixIcon: const Icon(Icons.search, size: 18, color: Gris.c500),
             isDense: true,
             contentPadding: const EdgeInsets.symmetric(vertical: 10),
             filled: true,
@@ -350,7 +350,7 @@ class _InventarioViewState extends State<InventarioView> {
         child: Text(label, style: TextStyle(
             fontSize: 12,
             fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-            color: selected ? Colors.white : Colors.grey.shade700)),
+            color: selected ? Colors.white : Gris.c700)),
       ),
     );
   }
@@ -366,7 +366,7 @@ class _InventarioViewState extends State<InventarioView> {
         child: DropdownButton<String>(
           value: _sortOrder,
           isDense: true,
-          style: const TextStyle(fontSize: 12, color: Colors.grey),
+          style: const TextStyle(fontSize: 12, color: Gris.c500),
           items: const [
             DropdownMenuItem(value: 'name',   child: Text('Nombre A-Z')),
             DropdownMenuItem(value: '-name',  child: Text('Nombre Z-A')),
@@ -436,7 +436,7 @@ class _InventarioViewState extends State<InventarioView> {
             return const Padding(
               padding: EdgeInsets.all(40),
               child: Center(child: Text('Sin productos',
-                  style: TextStyle(fontSize: 13, color: Colors.grey))),
+                  style: TextStyle(fontSize: 13, color: Gris.c500))),
             );
           }
           return Column(
@@ -472,7 +472,7 @@ class _InventarioViewState extends State<InventarioView> {
                 style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                 overflow: TextOverflow.ellipsis),
             if (p.sku.isNotEmpty)
-              Text(p.sku, style: const TextStyle(fontSize: 10, color: Colors.grey)),
+              Text(p.sku, style: const TextStyle(fontSize: 10, color: Gris.c500)),
           ],
         )),
         // TIPO — campo `type` del backend
@@ -519,7 +519,7 @@ class _InventarioViewState extends State<InventarioView> {
     Color color;
     Color bg;
     if (stock == 0) {
-      color = Colors.grey.shade600; bg = const Color(0xFFF5F5F5);
+      color = Gris.c600; bg = const Color(0xFFF5F5F5);
     } else if (stock < 5) {
       color = _red; bg = const Color(0xFFFEF2F2);
     } else if (stock < 20) {
@@ -540,7 +540,7 @@ class _InventarioViewState extends State<InventarioView> {
   }
 
   (String, Color, Color) _statusBadge(ProductModel p) {
-    if (p.stock == 0) return ('Sin stock', Colors.grey.shade600, const Color(0xFFF5F5F5));
+    if (p.stock == 0) return ('Sin stock', Gris.c600, const Color(0xFFF5F5F5));
     if (!p.isPublished) return ('Pausado', _amber, const Color(0xFFFFFBEB));
     return ('Activo', _green, const Color(0xFFECFDF5));
   }
@@ -589,7 +589,7 @@ class _InventarioViewState extends State<InventarioView> {
               : null,
         ),
         Text('Página $current de ${meta.lastPage}',
-            style: const TextStyle(fontSize: 13, color: Colors.grey)),
+            style: const TextStyle(fontSize: 13, color: Gris.c500)),
         IconButton(
           icon: const Icon(Icons.chevron_right),
           onPressed: current < meta.lastPage

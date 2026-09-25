@@ -93,7 +93,7 @@ class _AdminViewState extends State<AdminView> {
                         return Text(
                           sub.isNotEmpty ? sub : 'Gestión de Tienda',
                           style: const TextStyle(
-                              fontSize: 10, color: Colors.grey),
+                              fontSize: 10, color: Gris.c500),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         );
@@ -169,9 +169,9 @@ class _AdminViewState extends State<AdminView> {
           ListTile(
             dense: true,
             leading:
-                const Icon(Icons.logout, size: 18, color: Colors.grey),
+                const Icon(Icons.logout, size: 18, color: Gris.c500),
             title: const Text('Cerrar Sesión',
-                style: TextStyle(fontSize: 13, color: Colors.grey)),
+                style: TextStyle(fontSize: 13, color: Gris.c500)),
             onTap: () => _confirmLogout(context),
           ),
           const SizedBox(height: 8),
@@ -200,14 +200,14 @@ class _AdminViewState extends State<AdminView> {
           children: [
             Icon(icon,
                 size: 18,
-                color: selected ? _purple : Colors.grey.shade500),
+                color: selected ? _purple : Gris.c500),
             const SizedBox(width: 10),
             Text(label,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight:
                       selected ? FontWeight.w600 : FontWeight.normal,
-                  color: selected ? _purple : Colors.grey.shade700,
+                  color: selected ? _purple : Gris.c700,
                 )),
           ],
         ),
@@ -292,9 +292,9 @@ class _AdminViewState extends State<AdminView> {
                 decoration: InputDecoration(
                   hintText: 'Buscar canje por ID o cliente...',
                   hintStyle:
-                      TextStyle(fontSize: 13, color: Colors.grey.shade400),
+                      TextStyle(fontSize: 13, color: Gris.c400),
                   prefixIcon: Icon(Icons.search,
-                      size: 18, color: Colors.grey.shade400),
+                      size: 18, color: Gris.c400),
                   filled: true,
                   fillColor: const Color(0xFFF5F5F5),
                   isDense: true,
@@ -383,7 +383,7 @@ class _AdminViewState extends State<AdminView> {
                       Text(
                         _ctrl.currentStore.name,
                         style: const TextStyle(
-                            fontSize: 10, color: Colors.grey),
+                            fontSize: 10, color: Gris.c500),
                       ),
                     ],
                   ),
@@ -625,7 +625,7 @@ class _AdminViewState extends State<AdminView> {
                           color: Color(0xFF111827))),
                   SizedBox(height: 2),
                   Text('Últimas transacciones realizadas hoy',
-                      style: TextStyle(fontSize: 12, color: Colors.grey)),
+                      style: TextStyle(fontSize: 12, color: Gris.c500)),
                 ],
               ),
               const Spacer(),
@@ -659,7 +659,7 @@ class _AdminViewState extends State<AdminView> {
                 padding: EdgeInsets.symmetric(vertical: 32),
                 child: Center(
                   child: Text('No hay canjes recientes.',
-                      style: TextStyle(color: Colors.grey)),
+                      style: TextStyle(color: Gris.c500)),
                 ),
               );
             }
@@ -676,7 +676,7 @@ class _AdminViewState extends State<AdminView> {
     const style = TextStyle(
         fontSize: 11,
         fontWeight: FontWeight.w700,
-        color: Colors.grey,
+        color: Gris.c500,
         letterSpacing: 0.3);
     return const Padding(
       padding: EdgeInsets.symmetric(vertical: 10),
@@ -753,7 +753,7 @@ class _AdminViewState extends State<AdminView> {
                         style: const TextStyle(fontSize: 13)),
                     Text(dateStr,
                         style: const TextStyle(
-                            fontSize: 11, color: Colors.grey)),
+                            fontSize: 11, color: Gris.c500)),
                   ],
                 ),
               ),
@@ -851,7 +851,7 @@ class _AdminViewState extends State<AdminView> {
             final feed = _ctrl.activityFeed;
             if (feed.isEmpty) {
               return const Text('Sin actividad reciente.',
-                  style: TextStyle(fontSize: 12, color: Colors.grey));
+                  style: TextStyle(fontSize: 12, color: Gris.c500));
             }
             return Column(
               children: feed.map(_activityItem).toList(),
@@ -904,7 +904,7 @@ class _AdminViewState extends State<AdminView> {
                 const SizedBox(height: 2),
                 Text(item['body'] as String? ?? '',
                     style: const TextStyle(
-                        fontSize: 12, color: Colors.grey)),
+                        fontSize: 12, color: Gris.c500)),
                 if (actionLabel.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   GestureDetector(
@@ -941,7 +941,7 @@ class _AdminViewState extends State<AdminView> {
       case 'orange':
         return Colors.orange;
       case 'grey':
-        return Colors.grey;
+        return Gris.c500;
       default:
         return _purple;
     }
@@ -971,7 +971,7 @@ class _AdminViewState extends State<AdminView> {
               'queda en proceso; los puntos se descuentan al entregar.',
               style: TextStyle(
                   fontSize: 13, height: 1.4, fontWeight: FontWeight.w400,
-                  color: Colors.grey.shade600),
+                  color: Gris.c600),
             ),
           ],
         ),
@@ -989,7 +989,7 @@ class _AdminViewState extends State<AdminView> {
                 Text('CÓDIGO DE CANJE',
                     style: TextStyle(
                         fontSize: 11, fontWeight: FontWeight.w700,
-                        letterSpacing: 0.8, color: Colors.grey.shade600)),
+                        letterSpacing: 0.8, color: Gris.c600)),
                 const SizedBox(height: 6),
                 TextField(
                   controller: codeCtrl,
@@ -1009,7 +1009,7 @@ class _AdminViewState extends State<AdminView> {
                   Text('PIN DE LA TIENDA',
                       style: TextStyle(
                           fontSize: 11, fontWeight: FontWeight.w700,
-                          letterSpacing: 0.8, color: Colors.grey.shade600)),
+                          letterSpacing: 0.8, color: Gris.c600)),
                   const SizedBox(height: 6),
                   TextField(
                     controller: pinCtrl,
@@ -1025,7 +1025,7 @@ class _AdminViewState extends State<AdminView> {
                   const SizedBox(height: 6),
                   Text('Tu tienda exige PIN para validar en el mostrador.',
                       style: TextStyle(
-                          fontSize: 11, color: Colors.grey.shade600)),
+                          fontSize: 11, color: Gris.c600)),
                 ],
                 if (error != null) ...[
                   const SizedBox(height: 14),
@@ -1155,7 +1155,7 @@ class _AdminViewState extends State<AdminView> {
                   child: Text(store.description,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
-                          fontSize: 13, color: Colors.grey))),
+                          fontSize: 13, color: Gris.c500))),
               const SizedBox(height: 24),
               _sheetRow('ID fiscal', store.fiscalId),
               _sheetRow('Email facturación', store.billingEmail),
@@ -1183,7 +1183,7 @@ class _AdminViewState extends State<AdminView> {
                       fontSize: 13, fontWeight: FontWeight.w600))),
           Expanded(
               child: Text(value,
-                  style: const TextStyle(fontSize: 13, color: Colors.grey))),
+                  style: const TextStyle(fontSize: 13, color: Gris.c500))),
         ],
       ),
     );
@@ -1280,7 +1280,7 @@ class _AdminViewState extends State<AdminView> {
                 '${(percent * 100).toStringAsFixed(0)}% · ${_fmtNumLong(current)}/${_fmtNumLong(target)} Pts',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 11, color: Colors.grey),
+                style: const TextStyle(fontSize: 11, color: Gris.c500),
               ),
             ),
             const SizedBox(width: 10),

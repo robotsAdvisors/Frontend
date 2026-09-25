@@ -354,6 +354,9 @@ class VacioPanel extends StatelessWidget {
 
     return Padding(
       padding: EdgeInsets.symmetric(vertical: Hueco.xxl, horizontal: Hueco.lg),
+      // Con un ancho maximo. El mensaje de un fallo puede ser largo, y sin
+      // techo se estira de lado a lado hasta meterse por debajo de la barra
+      // lateral: una linea de 1.300 px no se lee.
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -370,17 +373,25 @@ class VacioPanel extends StatelessWidget {
             ),
           ),
           SizedBox(height: Hueco.md),
-          Text(
-            mensaje,
-            style: tema.textTheme.headlineSmall,
-            textAlign: TextAlign.center,
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Text(
+              mensaje,
+              style: tema.textTheme.headlineSmall,
+              textAlign: TextAlign.center,
+            ),
           ),
           if (detalle != null) ...[
             SizedBox(height: Hueco.xxs),
-            Text(
-              detalle!,
-              style: tema.textTheme.bodySmall,
-              textAlign: TextAlign.center,
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Text(
+                detalle!,
+                style: tema.textTheme.bodySmall,
+                textAlign: TextAlign.center,
+                maxLines: 4,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ],
           if (accion != null) ...[

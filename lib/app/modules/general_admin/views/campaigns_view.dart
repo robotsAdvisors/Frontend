@@ -10,6 +10,7 @@ import '../../../data/models/campaign_model.dart';
 import '../controllers/general_admin_controller.dart';
 import 'backoffice_sidebar.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 /// Campañas promocionales del superadmin, cableada al backend
 /// (`/admin/campaigns/`). Mismo layout de backoffice que Tiendas: sidebar +
@@ -82,7 +83,7 @@ class CampaignsView extends GetView<GeneralAdminController> {
             if (controller.isLoadingCampaigns.value &&
                 controller.campaigns.isEmpty) {
               return const Center(
-                  child: CircularProgressIndicator(color: _purple));
+                  child: CircularProgressIndicator());
             }
             if (controller.campaigns.isEmpty) return _emptyState();
             return RefreshIndicator(
@@ -239,7 +240,7 @@ class CampaignsView extends GetView<GeneralAdminController> {
                     ),
                     IconButton(
                       tooltip: 'Eliminar',
-                      color: Colors.red.shade400,
+                      color: Estado.error,
                       onPressed: () => _confirmDelete(c),
                       icon: const Icon(Icons.delete_outline),
                     ),
@@ -268,7 +269,7 @@ class CampaignsView extends GetView<GeneralAdminController> {
       );
 
   Widget _statusBadge(bool active) {
-    final c = active ? const Color(0xFF16A34A) : Colors.grey;
+    final c = active ? Estado.exito : Gris.c500;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
@@ -349,7 +350,8 @@ class CampaignsView extends GetView<GeneralAdminController> {
             minHeight: 7,
             backgroundColor: _purpleLight,
             valueColor:
-                AlwaysStoppedAnimation(b.exhausted ? Colors.red : _purple),
+                AlwaysStoppedAnimation(
+                    b.exhausted ? Estado.error : _purple),
           ),
         ),
       ],
@@ -378,7 +380,10 @@ class CampaignsView extends GetView<GeneralAdminController> {
       actions: [
         TextButton(onPressed: Get.back, child: const Text('Cancelar')),
         FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: Colors.red),
+          // El rojo del sistema, no el de Material: este es el boton que
+          // borra una campaña y tiene que leerse igual que cualquier otra
+          // accion destructiva del panel.
+          style: FilledButton.styleFrom(backgroundColor: Estado.error),
           onPressed: () {
             Get.back();
             controller.removeCampaign(c.id);

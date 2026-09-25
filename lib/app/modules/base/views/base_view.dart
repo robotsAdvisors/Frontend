@@ -11,6 +11,7 @@ import '../../category/views/category_view.dart';
 import '../../profile/views/profile_view.dart';
 import '../controllers/base_controller.dart';
 import '../../home/views/home_view.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class BaseView extends GetView<BaseController> {
   const BaseView({Key? key}) : super(key: key);
@@ -270,10 +271,10 @@ class BaseView extends GetView<BaseController> {
       label: label,
       icon: SvgPicture.asset(icon,
             colorFilter: ColorFilter.mode(
-                Get.theme.iconTheme.color ?? Colors.grey, BlendMode.srcIn)),
+                Get.theme.iconTheme.color ?? Gris.c500, BlendMode.srcIn)),
       activeIcon: SvgPicture.asset(icon,
             colorFilter: ColorFilter.mode(
-                Get.theme.appBarTheme.iconTheme?.color ?? Colors.grey,
+                Get.theme.appBarTheme.iconTheme?.color ?? Gris.c500,
                 BlendMode.srcIn)),
     );
   }

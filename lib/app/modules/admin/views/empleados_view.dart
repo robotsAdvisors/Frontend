@@ -93,7 +93,7 @@ class _EmpleadosViewState extends State<EmpleadosView> {
               Text('LetDem',
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: _dark)),
               Text('Admin Tienda',
-                  style: TextStyle(fontSize: 10, color: Colors.grey)),
+                  style: TextStyle(fontSize: 10, color: Gris.c500)),
             ]),
           ]),
         ),
@@ -116,9 +116,9 @@ class _EmpleadosViewState extends State<EmpleadosView> {
         Container(height: 1, color: _border),
         ListTile(
           dense: true,
-          leading: const Icon(Icons.logout, size: 18, color: Colors.grey),
+          leading: const Icon(Icons.logout, size: 18, color: Gris.c500),
           title: const Text('Cerrar Sesión',
-              style: TextStyle(fontSize: 13, color: Colors.grey)),
+              style: TextStyle(fontSize: 13, color: Gris.c500)),
           onTap: () async {
             await AuthService.signOut();
             Get.offAllNamed(Routes.LOGIN);
@@ -145,12 +145,12 @@ class _EmpleadosViewState extends State<EmpleadosView> {
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(children: [
-          Icon(icon, size: 17, color: selected ? _purple : Colors.grey.shade500),
+          Icon(icon, size: 17, color: selected ? _purple : Gris.c500),
           const SizedBox(width: 10),
           Text(label, style: TextStyle(
             fontSize: 13,
             fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-            color: selected ? _purple : Colors.grey.shade700,
+            color: selected ? _purple : Gris.c700,
           )),
         ]),
       ),
@@ -195,7 +195,7 @@ class _EmpleadosViewState extends State<EmpleadosView> {
         const SizedBox(height: 4),
         const Text(
             'Gestiona los roles, permisos y el acceso de las diferentes funciones de tu tienda',
-            style: TextStyle(fontSize: 13, color: Colors.grey)),
+            style: TextStyle(fontSize: 13, color: Gris.c500)),
       ])),
       const SizedBox(width: 16),
       ElevatedButton.icon(
@@ -253,7 +253,7 @@ class _EmpleadosViewState extends State<EmpleadosView> {
             return const Padding(
               padding: EdgeInsets.all(32),
               child: Center(child: Text('Sin usuarios registrados',
-                  style: TextStyle(fontSize: 13, color: Colors.grey))),
+                  style: TextStyle(fontSize: 13, color: Gris.c500))),
             );
           }
           return Column(
@@ -295,7 +295,7 @@ class _EmpleadosViewState extends State<EmpleadosView> {
                 child: Container(
                   width: 11, height: 11,
                   decoration: BoxDecoration(
-                    color: user.isOnline ? _green : Colors.grey.shade400,
+                    color: user.isOnline ? _green : Gris.c400,
                     shape: BoxShape.circle,
                     border: Border.all(color: Colors.white, width: 2),
                   ),
@@ -315,7 +315,7 @@ class _EmpleadosViewState extends State<EmpleadosView> {
                       color: isSelected ? _purple : _dark),
                   overflow: TextOverflow.ellipsis),
               Text(user.presenceLabel,
-                  style: TextStyle(fontSize: 11, color: Colors.grey.shade500)),
+                  style: TextStyle(fontSize: 11, color: Gris.c500)),
             ],
           )),
           const SizedBox(width: 8),
@@ -330,12 +330,12 @@ class _EmpleadosViewState extends State<EmpleadosView> {
                 style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w600,
-                    color: user.isAdmin ? _purple : Colors.grey.shade600)),
+                    color: user.isAdmin ? _purple : Gris.c600)),
           ),
           if (user.canBeRemoved) ...[
             const SizedBox(width: 8),
             PopupMenuButton<String>(
-              icon: Icon(Icons.more_vert, size: 18, color: Colors.grey.shade400),
+              icon: Icon(Icons.more_vert, size: 18, color: Gris.c400),
               itemBuilder: (_) => [
                 const PopupMenuItem(value: 'role', child: Text('Cambiar rol')),
                 const PopupMenuItem(
@@ -373,7 +373,7 @@ class _EmpleadosViewState extends State<EmpleadosView> {
               _selectedUser != null
                   ? _selectedUser!.roleLabel
                   : 'Selecciona un usuario',
-              style: const TextStyle(fontSize: 12, color: Colors.grey),
+              style: const TextStyle(fontSize: 12, color: Gris.c500),
             ),
           ]),
         ),
@@ -387,7 +387,7 @@ class _EmpleadosViewState extends State<EmpleadosView> {
                   child: Center(
                     child: Text('Selecciona un usuario para\nver sus permisos',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 13, color: Colors.grey)),
+                        style: TextStyle(fontSize: 13, color: Gris.c500)),
                   ),
                 ),
         ),
@@ -427,19 +427,19 @@ class _EmpleadosViewState extends State<EmpleadosView> {
             ),
             child: Row(children: [
               Icon(_iconFor(slug), size: 18,
-                  color: hasAccess ? _purple : Colors.grey.shade400),
+                  color: hasAccess ? _purple : Gris.c400),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(RolePermissionSlug.toLabel(slug),
                     style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: hasAccess ? _purple : Colors.grey.shade500)),
+                        color: hasAccess ? _purple : Gris.c500)),
               ),
               Icon(
                 hasAccess ? Icons.check_circle : Icons.cancel_outlined,
                 size: 16,
-                color: hasAccess ? _purple : Colors.grey.shade400,
+                color: hasAccess ? _purple : Gris.c400,
               ),
             ]),
           );

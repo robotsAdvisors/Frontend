@@ -109,7 +109,7 @@ class _IncidenciasViewState extends State<IncidenciasView> {
               Text('LetDem',
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: _dark)),
               Text('Admin Tienda',
-                  style: TextStyle(fontSize: 10, color: Colors.grey)),
+                  style: TextStyle(fontSize: 10, color: Gris.c500)),
             ]),
           ]),
         ),
@@ -129,9 +129,9 @@ class _IncidenciasViewState extends State<IncidenciasView> {
         Container(height: 1, color: _border),
         ListTile(
           dense: true,
-          leading: const Icon(Icons.logout, size: 18, color: Colors.grey),
+          leading: const Icon(Icons.logout, size: 18, color: Gris.c500),
           title: const Text('Cerrar Sesión',
-              style: TextStyle(fontSize: 13, color: Colors.grey)),
+              style: TextStyle(fontSize: 13, color: Gris.c500)),
           onTap: () async {
             await AuthService.signOut();
             Get.offAllNamed(Routes.LOGIN);
@@ -158,12 +158,12 @@ class _IncidenciasViewState extends State<IncidenciasView> {
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(children: [
-          Icon(icon, size: 17, color: selected ? _purple : Colors.grey.shade500),
+          Icon(icon, size: 17, color: selected ? _purple : Gris.c500),
           const SizedBox(width: 10),
           Text(label, style: TextStyle(
             fontSize: 13,
             fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-            color: selected ? _purple : Colors.grey.shade700,
+            color: selected ? _purple : Gris.c700,
           )),
         ]),
       ),
@@ -214,7 +214,7 @@ class _IncidenciasViewState extends State<IncidenciasView> {
       const SizedBox(height: 4),
       const Text(
           'Revisa y gestiona problemas en canjes. Abre un ticket de soporte para el equipo de LetDem.',
-          style: TextStyle(fontSize: 13, color: Colors.grey)),
+          style: TextStyle(fontSize: 13, color: Gris.c500)),
     ]);
   }
 
@@ -254,7 +254,7 @@ class _IncidenciasViewState extends State<IncidenciasView> {
               style: const TextStyle(fontSize: 13),
               decoration: InputDecoration(
                 hintText: 'Ej: LB-2024-003401',
-                hintStyle: const TextStyle(fontSize: 13, color: Colors.grey),
+                hintStyle: const TextStyle(fontSize: 13, color: Gris.c500),
                 contentPadding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                 border: OutlineInputBorder(
@@ -350,7 +350,7 @@ class _IncidenciasViewState extends State<IncidenciasView> {
           style: const TextStyle(fontSize: 13),
           decoration: InputDecoration(
             hintText: 'Describe el problema con el mayor detalle posible...',
-            hintStyle: const TextStyle(fontSize: 13, color: Colors.grey),
+            hintStyle: const TextStyle(fontSize: 13, color: Gris.c500),
             contentPadding: const EdgeInsets.all(12),
             border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
@@ -372,8 +372,8 @@ class _IncidenciasViewState extends State<IncidenciasView> {
             width: double.infinity,
             child: ElevatedButton.icon(
               style: ElevatedButton.styleFrom(
-                backgroundColor: hasRedemptionCode ? _purple : Colors.grey.shade200,
-                foregroundColor: hasRedemptionCode ? Colors.white : Colors.grey,
+                backgroundColor: hasRedemptionCode ? _purple : Gris.c200,
+                foregroundColor: hasRedemptionCode ? Colors.white : Gris.c500,
                 padding: const EdgeInsets.symmetric(vertical: 14),
                 elevation: 0,
               ),
@@ -445,7 +445,7 @@ class _IncidenciasViewState extends State<IncidenciasView> {
         SizedBox(
           width: 64,
           child: Text(label,
-              style: const TextStyle(fontSize: 12, color: Colors.grey)),
+              style: const TextStyle(fontSize: 12, color: Gris.c500)),
         ),
         Expanded(
           child: Text(value,
@@ -485,7 +485,7 @@ class _IncidenciasViewState extends State<IncidenciasView> {
         const SizedBox(height: 16),
         const Text(
           'Puedes iniciar una incidencia cuando hay un problema con un canje. Nuestro equipo revisará el caso y tomará las acciones necesarias.',
-          style: TextStyle(fontSize: 13, color: Colors.grey, height: 1.5),
+          style: TextStyle(fontSize: 13, color: Gris.c500, height: 1.5),
         ),
         const SizedBox(height: 20),
         _criteriaItem(
@@ -561,7 +561,7 @@ class _IncidenciasViewState extends State<IncidenciasView> {
           const SizedBox(height: 2),
           Text(desc,
               style: const TextStyle(
-                  fontSize: 12, color: Colors.grey, height: 1.4)),
+                  fontSize: 12, color: Gris.c500, height: 1.4)),
         ]),
       ),
     ]);
@@ -600,7 +600,7 @@ class _IncidenciasViewState extends State<IncidenciasView> {
         // ⚠️ MISSING ENDPOINT: backend needs GET /marketplace/stores/{id}/incidents/
         // Currently showing only tickets submitted in this session
         const Text('Tickets enviados a soporte desde esta sesión',
-            style: TextStyle(fontSize: 12, color: Colors.grey)),
+            style: TextStyle(fontSize: 12, color: Gris.c500)),
         const SizedBox(height: 16),
         if (_sessionIncidents.isEmpty)
           Padding(
@@ -613,14 +613,14 @@ class _IncidenciasViewState extends State<IncidenciasView> {
                       color: const Color(0xFFF5F5F5),
                       borderRadius: BorderRadius.circular(12)),
                   child: const Icon(Icons.inbox_outlined,
-                      size: 24, color: Colors.grey),
+                      size: 24, color: Gris.c500),
                 ),
                 const SizedBox(height: 12),
                 const Text('No hay incidencias en esta sesión',
-                    style: TextStyle(fontSize: 13, color: Colors.grey)),
+                    style: TextStyle(fontSize: 13, color: Gris.c500)),
                 const SizedBox(height: 4),
                 const Text('Los tickets aparecerán aquí tras enviarlos',
-                    style: TextStyle(fontSize: 12, color: Colors.grey)),
+                    style: TextStyle(fontSize: 12, color: Gris.c500)),
               ]),
             ),
           )
@@ -653,7 +653,7 @@ class _IncidenciasViewState extends State<IncidenciasView> {
                 style: const TextStyle(
                     fontSize: 13, fontWeight: FontWeight.w600, color: _dark)),
             Text('$reason${code.isNotEmpty ? ' · $code' : ''}',
-                style: const TextStyle(fontSize: 12, color: Colors.grey),
+                style: const TextStyle(fontSize: 12, color: Gris.c500),
                 maxLines: 1, overflow: TextOverflow.ellipsis),
           ]),
         ),

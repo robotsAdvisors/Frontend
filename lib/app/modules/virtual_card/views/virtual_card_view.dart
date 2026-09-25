@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../data/models/virtual_card_model.dart';
 import '../controllers/virtual_card_controller.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class VirtualCardView extends GetView<VirtualCardController> {
   const VirtualCardView({super.key});
@@ -74,7 +75,7 @@ class VirtualCardView extends GetView<VirtualCardController> {
     return Obx(() {
       if (controller.isLoading.value && controller.card.value == null) {
         return const Center(
-            child: CircularProgressIndicator(color: _purple));
+            child: CircularProgressIndicator());
       }
       final card = controller.card.value;
       if (card == null) return _errorState();
@@ -589,7 +590,7 @@ class VirtualCardView extends GetView<VirtualCardController> {
               width: 36.w,
               height: 4.h,
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: Gris.c300,
                 borderRadius: BorderRadius.circular(2.r),
               ),
             ),
@@ -615,7 +616,7 @@ class VirtualCardView extends GetView<VirtualCardController> {
               decoration: BoxDecoration(
                 color: Colors.white,
                 border:
-                    Border.all(color: Colors.grey.shade200, width: 1.5),
+                    Border.all(color: Gris.c200, width: 1.5),
                 borderRadius: BorderRadius.circular(16.r),
               ),
               child: Column(

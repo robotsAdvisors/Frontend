@@ -125,7 +125,7 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                 style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
-                    color: Colors.grey.shade700),
+                    color: Gris.c700),
               ),
             ),
             const SizedBox(height: 8),
@@ -137,9 +137,9 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
               decoration: InputDecoration(
                 hintText: 'name@example.com',
                 hintStyle: TextStyle(
-                    fontSize: 14, color: Colors.grey.shade400),
+                    fontSize: 14, color: Gris.c400),
                 prefixIcon: Icon(Icons.chat_bubble_outline_rounded,
-                    size: 20, color: Colors.grey.shade400),
+                    size: 20, color: Gris.c400),
                 filled: true,
                 fillColor: Colors.white,
                 contentPadding: const EdgeInsets.symmetric(
@@ -170,9 +170,9 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
                 onPressed: (_sending || _sent) ? null : _send,
                 style: ElevatedButton.styleFrom(
                   backgroundColor:
-                      _sent ? Colors.grey.shade400 : _purple,
+                      _sent ? Gris.c400 : _purple,
                   disabledBackgroundColor:
-                      _sent ? Colors.grey.shade300 : _purple.withValues(alpha: 0.5),
+                      _sent ? Gris.c300 : _purple.withValues(alpha: 0.5),
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(

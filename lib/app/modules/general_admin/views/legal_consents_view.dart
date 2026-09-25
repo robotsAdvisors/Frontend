@@ -24,7 +24,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
   static const TextStyle _hdrStyle = TextStyle(
       fontSize: 10,
       fontWeight: FontWeight.w700,
-      color: Colors.grey,
+      color: Gris.c500,
       letterSpacing: 0.5);
 
   @override
@@ -68,7 +68,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
                           fontSize: 22, fontWeight: FontWeight.w800, color: _dark)),
                   SizedBox(height: 4),
                   Text('Trazabilidad, RGPD, consentimientos y versiones legales',
-                      style: TextStyle(fontSize: 13, color: Colors.grey)),
+                      style: TextStyle(fontSize: 13, color: Gris.c500)),
                 ],
               ),
             ),
@@ -177,7 +177,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
             Text(value,
                 style: TextStyle(
                     fontSize: 22, fontWeight: FontWeight.w800, color: color)),
-            Text(label, style: const TextStyle(fontSize: 11, color: Colors.grey)),
+            Text(label, style: const TextStyle(fontSize: 11, color: Gris.c500)),
           ]),
         ),
       ]),
@@ -216,7 +216,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
               padding: EdgeInsets.all(32),
               child: Center(
                   child: Text('Sin consentimientos registrados',
-                      style: TextStyle(fontSize: 13, color: Colors.grey))),
+                      style: TextStyle(fontSize: 13, color: Gris.c500))),
             );
           }
           return Column(
@@ -242,7 +242,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
               Text(c.userName.isNotEmpty ? c.userName : '—',
                   style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
               Text(c.userEmail,
-                  style: const TextStyle(fontSize: 11, color: Colors.grey)),
+                  style: const TextStyle(fontSize: 11, color: Gris.c500)),
             ])),
         Expanded(
             flex: 3,
@@ -250,7 +250,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
               Text(_shortDocType(c.documentType),
                   style: const TextStyle(fontSize: 12)),
               Text('v${c.version}',
-                  style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                  style: const TextStyle(fontSize: 10, color: Gris.c500)),
             ])),
         Expanded(flex: 2, child: _badge(label, color, bg)),
         SizedBox(
@@ -258,7 +258,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
           child: Center(
             child: _actionBtn(
               estaActivo ? 'Gestionar' : 'Historial',
-              estaActivo ? _purple : Colors.grey.shade600,
+              estaActivo ? _purple : Gris.c600,
               () => _showConsentDialog(context, c),
             ),
           ),
@@ -300,7 +300,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
               padding: EdgeInsets.all(32),
               child: Center(
                   child: Text('Sin solicitudes RGPD activas',
-                      style: TextStyle(fontSize: 13, color: Colors.grey))),
+                      style: TextStyle(fontSize: 13, color: Gris.c500))),
             );
           }
           return Column(
@@ -317,7 +317,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
     final (label, color, bg) = _statusBadge(r.status);
     final daysLeft = r.dueAt?.difference(DateTime.now()).inDays;
     final urgentColor =
-        daysLeft != null && daysLeft <= 5 ? _red : Colors.grey.shade600;
+        daysLeft != null && daysLeft <= 5 ? _red : Gris.c600;
     return Container(
       color: even ? Colors.white : const Color(0xFFFAFAFB),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -328,7 +328,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
               Text(r.userName.isNotEmpty ? r.userName : '—',
                   style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
               Text(r.userEmail,
-                  style: const TextStyle(fontSize: 11, color: Colors.grey)),
+                  style: const TextStyle(fontSize: 11, color: Gris.c500)),
             ])),
         Expanded(
             flex: 2,
@@ -370,7 +370,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
           ),
           child: const Center(
               child: Text('Sin documentos legales',
-                  style: TextStyle(fontSize: 13, color: Colors.grey))),
+                  style: TextStyle(fontSize: 13, color: Gris.c500))),
         );
       }
       return Wrap(
@@ -415,11 +415,11 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
           ]),
           const SizedBox(height: 4),
           Text('v${v.currentVersion}',
-              style: const TextStyle(fontSize: 10, color: Colors.grey)),
+              style: const TextStyle(fontSize: 10, color: Gris.c500)),
           if (v.summary.isNotEmpty) ...[
             const SizedBox(height: 6),
             Text(v.summary,
-                style: const TextStyle(fontSize: 11, color: Colors.grey),
+                style: const TextStyle(fontSize: 11, color: Gris.c500),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis),
           ],
@@ -493,14 +493,14 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
                   ),
                   _badge(
                     'v${v.currentVersion}',
-                    Colors.grey.shade700,
+                    Gris.c700,
                     const Color(0xFFF3F4F6),
                   ),
                 ]),
                 const SizedBox(height: 4),
                 const Text(
                   'Markdown. Es lo que lee el usuario en la app.',
-                  style: TextStyle(fontSize: 11, color: Colors.grey),
+                  style: TextStyle(fontSize: 11, color: Gris.c500),
                 ),
                 const SizedBox(height: 12),
                 Expanded(
@@ -774,7 +774,7 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
           child: Text(label,
               style: const TextStyle(
                   fontSize: 11,
-                  color: Colors.grey,
+                  color: Gris.c500,
                   fontWeight: FontWeight.w600)),
         ),
         Expanded(child: Text(value, style: const TextStyle(fontSize: 12))),
@@ -791,14 +791,14 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
             style: const TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: Colors.grey)),
+                color: Gris.c500)),
         const SizedBox(height: 4),
         TextField(
           controller: ctrl,
           maxLines: maxLines,
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: const TextStyle(fontSize: 12, color: Colors.grey),
+            hintStyle: const TextStyle(fontSize: 12, color: Gris.c500),
             isDense: true,
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -816,12 +816,12 @@ class LegalConsentsView extends GetView<GeneralAdminController> {
       'withdrawn'   => ('Retirado',   _red,    const Color(0xFFFEF2F2)),
       'accepted'    => ('Aceptado',   _green,  const Color(0xFFECFDF5)),
       'rejected'    => ('Rechazado',  _red,    const Color(0xFFFEF2F2)),
-      'expired'     => ('Expirado',   Colors.grey, const Color(0xFFF5F5F5)),
+      'expired'     => ('Expirado',   Gris.c500, const Color(0xFFF5F5F5)),
       'pending'     => ('Pendiente',  _amber,  const Color(0xFFFFFBEB)),
       'in_progress' => ('En proceso', _blue,   const Color(0xFFEFF6FF)),
       'completed'   => ('Completado', _green,  const Color(0xFFECFDF5)),
       _             => (status.isEmpty ? '—' : status,
-                        Colors.grey, const Color(0xFFF5F5F5)),
+                        Gris.c500, const Color(0xFFF5F5F5)),
     };
   }
 

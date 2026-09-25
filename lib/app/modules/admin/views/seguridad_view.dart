@@ -81,7 +81,7 @@ class _SeguridadViewState extends State<SeguridadView> {
               Text('LetDem',
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: _dark)),
               Text('Admin Tienda',
-                  style: TextStyle(fontSize: 10, color: Colors.grey)),
+                  style: TextStyle(fontSize: 10, color: Gris.c500)),
             ]),
           ]),
         ),
@@ -104,9 +104,9 @@ class _SeguridadViewState extends State<SeguridadView> {
         Container(height: 1, color: _border),
         ListTile(
           dense: true,
-          leading: const Icon(Icons.logout, size: 18, color: Colors.grey),
+          leading: const Icon(Icons.logout, size: 18, color: Gris.c500),
           title: const Text('Cerrar Sesión',
-              style: TextStyle(fontSize: 13, color: Colors.grey)),
+              style: TextStyle(fontSize: 13, color: Gris.c500)),
           onTap: () async {
             await AuthService.signOut();
             Get.offAllNamed(Routes.LOGIN);
@@ -133,12 +133,12 @@ class _SeguridadViewState extends State<SeguridadView> {
           borderRadius: BorderRadius.circular(10),
         ),
         child: Row(children: [
-          Icon(icon, size: 17, color: selected ? _purple : Colors.grey.shade500),
+          Icon(icon, size: 17, color: selected ? _purple : Gris.c500),
           const SizedBox(width: 10),
           Text(label, style: TextStyle(
             fontSize: 13,
             fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-            color: selected ? _purple : Colors.grey.shade700,
+            color: selected ? _purple : Gris.c700,
           )),
         ]),
       ),
@@ -189,7 +189,7 @@ class _SeguridadViewState extends State<SeguridadView> {
       const SizedBox(height: 4),
       const Text(
           'Protege y controla variables de identidad de tu tienda, configura accesos del comando',
-          style: TextStyle(fontSize: 13, color: Colors.grey)),
+          style: TextStyle(fontSize: 13, color: Gris.c500)),
     ]);
   }
 
@@ -218,7 +218,7 @@ class _SeguridadViewState extends State<SeguridadView> {
         const SizedBox(height: 16),
         const Text(
           'Con él, tus clientes podrán canjear o usar uno de sus vales de canjes en el establecimiento',
-          style: TextStyle(fontSize: 13, color: Colors.grey, height: 1.5),
+          style: TextStyle(fontSize: 13, color: Gris.c500, height: 1.5),
         ),
         const SizedBox(height: 24),
         Obx(() {
@@ -261,7 +261,7 @@ class _SeguridadViewState extends State<SeguridadView> {
                         : _showRegenerateConfirmDialog,
                     child: Text(
                       _ctrl.regeneratedPin.value.isNotEmpty ? 'Ocultar PIN' : 'Regenerar',
-                      style: const TextStyle(fontSize: 12, color: Colors.grey),
+                      style: const TextStyle(fontSize: 12, color: Gris.c500),
                     ),
                   ),
                 ],
@@ -294,12 +294,12 @@ class _SeguridadViewState extends State<SeguridadView> {
           const SizedBox(width: 12),
           GestureDetector(
             onTap: () => Clipboard.setData(ClipboardData(text: pin)),
-            child: const Icon(Icons.copy_outlined, size: 18, color: Colors.grey),
+            child: const Icon(Icons.copy_outlined, size: 18, color: Gris.c500),
           ),
         ]),
         const SizedBox(height: 6),
         const Text('Este PIN no volverá a mostrarse.',
-            style: TextStyle(fontSize: 11, color: Colors.grey)),
+            style: TextStyle(fontSize: 11, color: Gris.c500)),
       ]),
     );
   }
@@ -340,7 +340,7 @@ class _SeguridadViewState extends State<SeguridadView> {
                 style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: enabled ? _green : Colors.grey),
+                    color: enabled ? _green : Gris.c500),
               ),
               const SizedBox(width: 8),
               Transform.scale(
@@ -384,7 +384,7 @@ class _SeguridadViewState extends State<SeguridadView> {
 
   Widget _infoRow({required String label, required Widget trailing}) {
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-      Text(label, style: const TextStyle(fontSize: 13, color: Colors.grey)),
+      Text(label, style: const TextStyle(fontSize: 13, color: Gris.c500)),
       trailing,
     ]);
   }
@@ -406,7 +406,7 @@ class _SeguridadViewState extends State<SeguridadView> {
         ]),
         const SizedBox(height: 4),
         const Text('Eventos recientes registrados para esta tienda',
-            style: TextStyle(fontSize: 12, color: Colors.grey)),
+            style: TextStyle(fontSize: 12, color: Gris.c500)),
         const SizedBox(height: 16),
         Obx(() {
           final log = _ctrl.securityLog;
@@ -415,7 +415,7 @@ class _SeguridadViewState extends State<SeguridadView> {
               padding: EdgeInsets.symmetric(vertical: 24),
               child: Center(
                 child: Text('Sin eventos registrados',
-                    style: TextStyle(fontSize: 13, color: Colors.grey)),
+                    style: TextStyle(fontSize: 13, color: Gris.c500)),
               ),
             );
           }
@@ -445,7 +445,7 @@ class _SeguridadViewState extends State<SeguridadView> {
       'two_factor_enabled'   => (Icons.verified_user_outlined,   _blue,                    const Color(0xFFEFF6FF)),
       'two_factor_disabled'  => (Icons.no_encryption_outlined,   const Color(0xFFF59E0B),  const Color(0xFFFFFBEB)),
       'two_factor_verified'  => (Icons.key_outlined,             _green,                   const Color(0xFFECFDF5)),
-      _                      => (Icons.security_outlined,        Colors.grey,              const Color(0xFFF5F5F5)),
+      _                      => (Icons.security_outlined,        Gris.c500,              const Color(0xFFF5F5F5)),
     };
 
     return Padding(
@@ -465,11 +465,11 @@ class _SeguridadViewState extends State<SeguridadView> {
                     fontSize: 13, fontWeight: FontWeight.w500, color: _dark)),
             if (desc.isNotEmpty)
               Text(desc,
-                  style: const TextStyle(fontSize: 11, color: Colors.grey),
+                  style: const TextStyle(fontSize: 11, color: Gris.c500),
                   maxLines: 1, overflow: TextOverflow.ellipsis),
           ]),
         ),
-        Text(time, style: const TextStyle(fontSize: 11, color: Colors.grey)),
+        Text(time, style: const TextStyle(fontSize: 11, color: Gris.c500)),
       ]),
     );
   }
@@ -544,7 +544,7 @@ class _SeguridadViewState extends State<SeguridadView> {
                 'El PIN autoriza la validación de canjes en el mostrador.',
                 style: TextStyle(
                     fontSize: 13, height: 1.4, fontWeight: FontWeight.w400,
-                    color: Colors.grey.shade600),
+                    color: Gris.c600),
               ),
             ],
           ),
@@ -567,7 +567,7 @@ class _SeguridadViewState extends State<SeguridadView> {
                   labelText: 'PIN actual',
                   labelStyle: TextStyle(
                       fontSize: 13, fontWeight: FontWeight.w500,
-                      color: Colors.grey.shade600),
+                      color: Gris.c600),
                   isDense: true,
                   contentPadding: const EdgeInsets.symmetric(
                       horizontal: 14, vertical: 16),
@@ -594,7 +594,7 @@ class _SeguridadViewState extends State<SeguridadView> {
                   labelText: 'PIN nuevo',
                   labelStyle: TextStyle(
                       fontSize: 13, fontWeight: FontWeight.w500,
-                      color: Colors.grey.shade600),
+                      color: Gris.c600),
                   isDense: true,
                   contentPadding: const EdgeInsets.symmetric(
                       horizontal: 14, vertical: 16),
@@ -615,7 +615,7 @@ class _SeguridadViewState extends State<SeguridadView> {
                   labelText: 'Confirmar PIN nuevo',
                   labelStyle: TextStyle(
                       fontSize: 13, fontWeight: FontWeight.w500,
-                      color: Colors.grey.shade600),
+                      color: Gris.c600),
                   isDense: true,
                   contentPadding: const EdgeInsets.symmetric(
                       horizontal: 14, vertical: 16),
@@ -673,13 +673,13 @@ class _SeguridadViewState extends State<SeguridadView> {
             style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
         content: const Text(
           'Se generará un nuevo PIN aleatorio. El PIN anterior quedará inutilizado de inmediato.',
-          style: TextStyle(fontSize: 13, color: Colors.grey),
+          style: TextStyle(fontSize: 13, color: Gris.c500),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: const Text('Cancelar',
-                style: TextStyle(color: Colors.grey)),
+                style: TextStyle(color: Gris.c500)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(

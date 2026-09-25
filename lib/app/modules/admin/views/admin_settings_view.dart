@@ -114,7 +114,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                       _ctrl.currentStore.subtitle.isNotEmpty
                           ? _ctrl.currentStore.subtitle
                           : 'Gestión de Tienda',
-                      style: const TextStyle(fontSize: 10, color: Colors.grey),
+                      style: const TextStyle(fontSize: 10, color: Gris.c500),
                       maxLines: 1, overflow: TextOverflow.ellipsis),
                   ]);
               }),
@@ -140,9 +140,9 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
         const Divider(height: 1),
         ListTile(
           dense: true,
-          leading: const Icon(Icons.logout, size: 18, color: Colors.grey),
+          leading: const Icon(Icons.logout, size: 18, color: Gris.c500),
           title: const Text('Cerrar Sesión',
-              style: TextStyle(fontSize: 13, color: Colors.grey)),
+              style: TextStyle(fontSize: 13, color: Gris.c500)),
           onTap: () async {
             await AuthService.signOut();
             Get.offAllNamed(Routes.LOGIN);
@@ -164,12 +164,12 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
           borderRadius: BorderRadius.circular(10)),
         child: Row(children: [
           Icon(icon, size: 18,
-              color: selected ? _purple : Colors.grey.shade500),
+              color: selected ? _purple : Gris.c500),
           const SizedBox(width: 10),
           Text(label, style: TextStyle(
             fontSize: 13,
             fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-            color: selected ? _purple : Colors.grey.shade700)),
+            color: selected ? _purple : Gris.c700)),
         ]),
       ),
     );
@@ -225,8 +225,8 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
           child: TextField(
             decoration: InputDecoration(
               hintText: 'Buscar ajuste...',
-              hintStyle: TextStyle(fontSize: 13, color: Colors.grey.shade400),
-              prefixIcon: Icon(Icons.search, size: 18, color: Colors.grey.shade400),
+              hintStyle: TextStyle(fontSize: 13, color: Gris.c400),
+              prefixIcon: Icon(Icons.search, size: 18, color: Gris.c400),
               filled: true, fillColor: const Color(0xFFF5F5F5), isDense: true,
               contentPadding: const EdgeInsets.symmetric(vertical: 9),
               border: OutlineInputBorder(
@@ -346,7 +346,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                   color: _purple)),
           const Text('Formato PNG a SVG\n1200×200px',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 10, color: Colors.grey)),
+              style: TextStyle(fontSize: 10, color: Gris.c500)),
         ]),
       ),
     ]);
@@ -410,7 +410,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
           padding: const EdgeInsets.only(top: 22),
           child: Text(
             '$_equivalenciaEnPuntos · lo cambia el Super Admin',
-            style: const TextStyle(fontSize: 12, color: Colors.grey),
+            style: const TextStyle(fontSize: 12, color: Gris.c500),
           ),
         )),
       ]),
@@ -473,7 +473,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                   onTap: () => _resolveAddress(lat, lng),
                   child: Text('Lectura y copiar coordenadas físicas',
                       style: TextStyle(fontSize: 9,
-                          color: Colors.grey.shade600,
+                          color: Gris.c600,
                           decoration: TextDecoration.underline)))),
           ]),
         ),
@@ -535,7 +535,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
               return const Padding(
                 padding: EdgeInsets.symmetric(vertical: 28),
                 child: Center(child: Text('Sin usuarios registrados.',
-                    style: TextStyle(color: Colors.grey))));
+                    style: TextStyle(color: Gris.c500))));
             }
             return Column(
                 children: _ctrl.storeUsers
@@ -548,7 +548,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
 
   Widget _usersHeader() {
     const style = TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
-        color: Colors.grey, letterSpacing: 0.4);
+        color: Gris.c500, letterSpacing: 0.4);
     return const Padding(
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
       child: Row(children: [
@@ -581,7 +581,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                       fontWeight: FontWeight.w600),
                   overflow: TextOverflow.ellipsis),
               Text(user.email,
-                  style: const TextStyle(fontSize: 11, color: Colors.grey),
+                  style: const TextStyle(fontSize: 11, color: Gris.c500),
                   overflow: TextOverflow.ellipsis),
             ])),
           ])),
@@ -592,12 +592,12 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
               borderRadius: BorderRadius.circular(20)),
             child: Text(user.roleLabel,
                 style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600,
-                    color: isPriv ? _purple : Colors.grey.shade700),
+                    color: isPriv ? _purple : Gris.c700),
                 textAlign: TextAlign.center))),
           Expanded(child: Row(children: [
             Container(width: 8, height: 8,
                 decoration: BoxDecoration(
-                    color: user.isOnline ? Colors.green : Colors.grey,
+                    color: user.isOnline ? Colors.green : Gris.c500,
                     shape: BoxShape.circle)),
             const SizedBox(width: 6),
             Text(user.isOnline ? 'Activo' : 'Inactivo',
@@ -606,7 +606,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
           SizedBox(width: 60, child: user.isOwner
               ? const SizedBox.shrink()
               : PopupMenuButton<String>(
-                  icon: const Icon(Icons.more_vert, size: 18, color: Colors.grey),
+                  icon: const Icon(Icons.more_vert, size: 18, color: Gris.c500),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),
                   onSelected: (v) => _handleUserAction(context, user, v),
@@ -649,7 +649,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
               const SizedBox(height: 2),
               const Text('Requerido para autorizar canjes manuales',
-                  style: TextStyle(fontSize: 12, color: Colors.grey)),
+                  style: TextStyle(fontSize: 12, color: Gris.c500)),
             ])),
             OutlinedButton(
               onPressed: () => _showChangePinDialog(context),
@@ -673,7 +673,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
               const SizedBox(height: 2),
               const Text('Confirmación vía App móvil para cambios críticos',
-                  style: TextStyle(fontSize: 12, color: Colors.grey)),
+                  style: TextStyle(fontSize: 12, color: Gris.c500)),
             ])),
             Switch(
               value: _twoFactorEnabled,
@@ -728,7 +728,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap)),
               const SizedBox(width: 8),
               const Text('Usar la misma dirección que la tienda física',
-                  style: TextStyle(fontSize: 12, color: Colors.grey)),
+                  style: TextStyle(fontSize: 12, color: Gris.c500)),
             ]),
           ),
         ]),
@@ -748,7 +748,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
         TextButton(
           onPressed: () => setState(() => _populateForm()),
           style: TextButton.styleFrom(
-            foregroundColor: Colors.grey.shade700,
+            foregroundColor: Gris.c700,
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12)),
           child: const Text('Descartar',
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600))),
@@ -825,13 +825,13 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
           value: (value != null && items.contains(value)) ? value : null,
           isExpanded: true,
           hint: const Text('Seleccionar',
-              style: TextStyle(fontSize: 13, color: Colors.grey)),
+              style: TextStyle(fontSize: 13, color: Gris.c500)),
           items: items.map((e) =>
               DropdownMenuItem(value: e, child: Text(e,
                   style: const TextStyle(fontSize: 13,
                       color: Color(0xFF374151))))).toList(),
           onChanged: onChanged,
-          icon: const Icon(Icons.keyboard_arrow_down, size: 18, color: Colors.grey),
+          icon: const Icon(Icons.keyboard_arrow_down, size: 18, color: Gris.c500),
           style: const TextStyle(fontSize: 13, color: Color(0xFF374151)))));
   }
 
@@ -897,7 +897,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                       crossAxisAlignment: CrossAxisAlignment.start, children: [
                     const Text('Coordenadas encontradas:',
                         style: TextStyle(fontSize: 11,
-                            fontWeight: FontWeight.w600, color: Colors.grey)),
+                            fontWeight: FontWeight.w600, color: Gris.c500)),
                     const SizedBox(height: 4),
                     Text(
                       'Lat: ${previewLat!.toStringAsFixed(6)}  '
@@ -908,7 +908,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                       const SizedBox(height: 4),
                       Text(previewAddress!,
                           style: const TextStyle(
-                              fontSize: 11, color: Colors.grey)),
+                              fontSize: 11, color: Gris.c500)),
                     ],
                   ])),
               ],
@@ -1001,7 +1001,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
               'El PIN autoriza la validación de canjes en el mostrador. '
               'Son 4 a 6 dígitos.',
               style: TextStyle(
-                  fontSize: 13, height: 1.4, color: Colors.grey.shade600,
+                  fontSize: 13, height: 1.4, color: Gris.c600,
                   fontWeight: FontWeight.w400),
             ),
           ],
@@ -1082,7 +1082,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
             style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: Colors.grey.shade600)),
+                color: Gris.c600)),
         const SizedBox(height: 6),
         TextField(
           controller: ctrl,
@@ -1095,7 +1095,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
             counterText: '',
             hintText: '••••',
             hintStyle: TextStyle(
-                color: Colors.grey.shade400,
+                color: Gris.c400,
                 letterSpacing: 4,
                 fontWeight: FontWeight.w400),
             isDense: true,
@@ -1157,7 +1157,7 @@ class _AdminSettingsViewState extends State<AdminSettingsView> {
                               style: const TextStyle(fontSize: 13)))).toList(),
                   onChanged: (v) { if (v != null) set(() => role = v); },
                   icon: const Icon(Icons.keyboard_arrow_down,
-                      size: 18, color: Colors.grey)))),
+                      size: 18, color: Gris.c500)))),
           ]),
           actions: [
             TextButton(onPressed: () => Navigator.of(ctx).pop(),

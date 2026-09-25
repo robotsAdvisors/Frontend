@@ -6,6 +6,7 @@ import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
 import '../controllers/reviews_controller.dart';
+import '../../../../config/theme/app_tokens.dart';
 
 class ReviewsView extends StatefulWidget {
   const ReviewsView({Key? key}) : super(key: key);
@@ -69,7 +70,7 @@ class _ReviewsViewState extends State<ReviewsView> {
                         maxLines: 1, overflow: TextOverflow.ellipsis),
                     Text(_admin.currentStore.subtitle.isNotEmpty
                         ? _admin.currentStore.subtitle : 'Gestión de Tienda',
-                        style: const TextStyle(fontSize: 10, color: Colors.grey),
+                        style: const TextStyle(fontSize: 10, color: Gris.c500),
                         maxLines: 1, overflow: TextOverflow.ellipsis),
                   ]);
                 }),
@@ -115,9 +116,9 @@ class _ReviewsViewState extends State<ReviewsView> {
           ),
           ListTile(
             dense: true,
-            leading: const Icon(Icons.logout, size: 18, color: Colors.grey),
+            leading: const Icon(Icons.logout, size: 18, color: Gris.c500),
             title: const Text('Cerrar Sesión',
-                style: TextStyle(fontSize: 13, color: Colors.grey)),
+                style: TextStyle(fontSize: 13, color: Gris.c500)),
             onTap: () async {
               await AuthService.signOut();
               Get.offAllNamed(Routes.LOGIN);
@@ -141,12 +142,12 @@ class _ReviewsViewState extends State<ReviewsView> {
           borderRadius: BorderRadius.circular(10)),
         child: Row(children: [
           Icon(icon, size: 18,
-              color: selected ? _purple : Colors.grey.shade500),
+              color: selected ? _purple : Gris.c500),
           const SizedBox(width: 10),
           Text(label, style: TextStyle(
             fontSize: 13,
             fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
-            color: selected ? _purple : Colors.grey.shade700)),
+            color: selected ? _purple : Gris.c700)),
         ]),
       ),
     );
@@ -199,8 +200,8 @@ class _ReviewsViewState extends State<ReviewsView> {
             child: TextField(
               decoration: InputDecoration(
                 hintText: 'Buscar en mis Reseñas...',
-                hintStyle: TextStyle(fontSize: 13, color: Colors.grey.shade400),
-                prefixIcon: Icon(Icons.search, size: 18, color: Colors.grey.shade400),
+                hintStyle: TextStyle(fontSize: 13, color: Gris.c400),
+                prefixIcon: Icon(Icons.search, size: 18, color: Gris.c400),
                 filled: true, fillColor: const Color(0xFFF5F5F5), isDense: true,
                 contentPadding: const EdgeInsets.symmetric(vertical: 10),
                 border: OutlineInputBorder(
@@ -258,7 +259,7 @@ class _ReviewsViewState extends State<ReviewsView> {
               children: [
                 const Text('MI CALIFICACIÓN PROMEDIO',
                     style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
-                        color: Colors.grey, letterSpacing: 0.5)),
+                        color: Gris.c500, letterSpacing: 0.5)),
                 const SizedBox(height: 12),
                 Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                   Text(s.avgRating.toStringAsFixed(1),
@@ -268,14 +269,14 @@ class _ReviewsViewState extends State<ReviewsView> {
                   const Padding(
                     padding: EdgeInsets.only(bottom: 6, left: 2),
                     child: Text('/ 5.0',
-                        style: TextStyle(fontSize: 14, color: Colors.grey))),
+                        style: TextStyle(fontSize: 14, color: Gris.c500))),
                 ]),
                 const SizedBox(height: 8),
                 _starRow(s.avgRating),
                 const SizedBox(height: 8),
                 Text(
                   'Basado en ${_fmtNum(s.totalReviews)} reseñas los últimos dos años.',
-                  style: const TextStyle(fontSize: 11, color: Colors.grey)),
+                  style: const TextStyle(fontSize: 11, color: Gris.c500)),
               ],
             ),
           ),
@@ -367,7 +368,7 @@ class _ReviewsViewState extends State<ReviewsView> {
                 color: Color(0xFF111827), height: 1)),
         const SizedBox(height: 4),
         Text(label,
-            style: const TextStyle(fontSize: 11, color: Colors.grey)),
+            style: const TextStyle(fontSize: 11, color: Gris.c500)),
       ]),
     );
   }
@@ -457,7 +458,7 @@ class _ReviewsViewState extends State<ReviewsView> {
           child: Text(label,
               style: TextStyle(
                 fontSize: 12, fontWeight: FontWeight.w600,
-                color: sel ? Colors.white : Colors.grey.shade700))),
+                color: sel ? Colors.white : Gris.c700))),
       );
     });
   }
@@ -476,7 +477,7 @@ class _ReviewsViewState extends State<ReviewsView> {
         items: options.entries.map((e) =>
             DropdownMenuItem(value: e.key, child: Text(e.value))).toList(),
         onChanged: (v) { if (v != null) _ctrl.setSort(v); },
-        icon: const Icon(Icons.keyboard_arrow_down, size: 16, color: Colors.grey)),
+        icon: const Icon(Icons.keyboard_arrow_down, size: 16, color: Gris.c500)),
     ));
   }
 
@@ -498,7 +499,7 @@ class _ReviewsViewState extends State<ReviewsView> {
               border: Border.all(color: const Color(0xFFE5E7EB))),
           child: const Center(
             child: Text('No hay reseñas en esta categoría.',
-                style: TextStyle(color: Colors.grey))));
+                style: TextStyle(color: Gris.c500))));
       }
       return Column(
         children: _ctrl.reviews
@@ -522,9 +523,9 @@ class _ReviewsViewState extends State<ReviewsView> {
               ? Container(
                   width: 40, height: 40,
                   decoration: BoxDecoration(
-                      color: Colors.grey.shade100, shape: BoxShape.circle),
+                      color: Gris.c100, shape: BoxShape.circle),
                   child: Icon(Icons.person_outline,
-                      size: 22, color: Colors.grey.shade400))
+                      size: 22, color: Gris.c400))
               : CircleAvatar(
                   radius: 20,
                   backgroundColor: _avatarColor(r.authorName),
@@ -545,7 +546,7 @@ class _ReviewsViewState extends State<ReviewsView> {
                         fontWeight: FontWeight.w700)),
                 const Spacer(),
                 Text(_relTime(r.createdAt),
-                    style: const TextStyle(fontSize: 11, color: Colors.grey)),
+                    style: const TextStyle(fontSize: 11, color: Gris.c500)),
                 if (r.badge?.isNotEmpty == true) ...[
                   const SizedBox(width: 8),
                   Container(
@@ -574,7 +575,7 @@ class _ReviewsViewState extends State<ReviewsView> {
         if (r.referenceCode?.isNotEmpty == true) ...[
           const SizedBox(height: 6),
           Text('Código: ${r.referenceCode}',
-              style: const TextStyle(fontSize: 11, color: Colors.grey)),
+              style: const TextStyle(fontSize: 11, color: Gris.c500)),
         ],
         // In-review badge
         if (r.isInReview) ...[
@@ -642,11 +643,11 @@ class _ReviewsViewState extends State<ReviewsView> {
             GestureDetector(
               onTap: () => _showReportDialog(context, r),
               child: Row(children: [
-                Icon(Icons.flag_outlined, size: 14, color: Colors.grey.shade500),
+                Icon(Icons.flag_outlined, size: 14, color: Gris.c500),
                 const SizedBox(width: 4),
                 Text('Reportar Incidencia',
                     style: TextStyle(fontSize: 12,
-                        color: Colors.grey.shade500,
+                        color: Gris.c500,
                         fontWeight: FontWeight.w500)),
               ])),
           ]),
@@ -672,7 +673,7 @@ class _ReviewsViewState extends State<ReviewsView> {
           ..._pageNums(page, lastPage).map((n) => n == -1
               ? const Padding(
                   padding: EdgeInsets.symmetric(horizontal: 4),
-                  child: Text('...', style: TextStyle(color: Colors.grey)))
+                  child: Text('...', style: TextStyle(color: Gris.c500)))
               : _pgNum(n, n == page, () => _ctrl.loadReviews(page: n))),
           const SizedBox(width: 4),
           _pgBtn(Icons.chevron_right,
@@ -699,7 +700,7 @@ class _ReviewsViewState extends State<ReviewsView> {
             borderRadius: BorderRadius.circular(8),
             color: Colors.white),
         child: Icon(icon, size: 18,
-            color: onTap != null ? Colors.black87 : Colors.grey.shade300)));
+            color: onTap != null ? Colors.black87 : Gris.c300)));
   }
 
   Widget _pgNum(int n, bool current, VoidCallback onTap) {
@@ -723,7 +724,7 @@ class _ReviewsViewState extends State<ReviewsView> {
     return const Text(
       '© Letdem Almacén. Todos los derechos reservados. '
       'Todo escrito en reporte genera un expediente auditado por el equipo central.',
-      style: TextStyle(fontSize: 10, color: Colors.grey),
+      style: TextStyle(fontSize: 10, color: Gris.c500),
       textAlign: TextAlign.center);
   }
 
@@ -737,7 +738,7 @@ class _ReviewsViewState extends State<ReviewsView> {
         title: Text('Responder a ${r.authorName}'),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
           Text('"${r.text}"',
-              style: const TextStyle(fontSize: 12, color: Colors.grey,
+              style: const TextStyle(fontSize: 12, color: Gris.c500,
                   fontStyle: FontStyle.italic)),
           const SizedBox(height: 16),
           TextField(

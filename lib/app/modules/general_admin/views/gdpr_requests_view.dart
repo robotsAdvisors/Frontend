@@ -71,9 +71,9 @@ class GdprRequestsView extends StatelessWidget {
               decoration: InputDecoration(
                 hintText: 'Buscar solicitudes GDPR...',
                 hintStyle:
-                    TextStyle(fontSize: 13, color: Colors.grey.shade400),
+                    TextStyle(fontSize: 13, color: Gris.c400),
                 prefixIcon:
-                    Icon(Icons.search, size: 18, color: Colors.grey.shade400),
+                    Icon(Icons.search, size: 18, color: Gris.c400),
                 filled: true, fillColor: const Color(0xFFF5F5F5), isDense: true,
                 contentPadding: const EdgeInsets.symmetric(vertical: 10),
                 border: OutlineInputBorder(
@@ -120,7 +120,7 @@ class GdprRequestsView extends StatelessWidget {
             const SizedBox(height: 4),
             const Text(
               'Gestión de privacidad, derechos de acceso y borrado de datos.',
-              style: TextStyle(fontSize: 13, color: Colors.grey),
+              style: TextStyle(fontSize: 13, color: Gris.c500),
             ),
           ]),
         ),
@@ -172,7 +172,7 @@ class GdprRequestsView extends StatelessWidget {
               : 'Sin cambio',
           subColor: s.pendingChangePct < 0 ? Colors.green : Colors.orange,
           icon: Icons.hourglass_empty_outlined,
-          iconColor: Colors.grey.shade600,
+          iconColor: Gris.c600,
           iconBg: const Color(0xFFF3F4F6),
         )),
         const SizedBox(width: 12),
@@ -255,7 +255,7 @@ class GdprRequestsView extends StatelessWidget {
             style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800,
                 color: Color(0xFF111827), height: 1)),
         const SizedBox(height: 4),
-        Text(label, style: const TextStyle(fontSize: 11, color: Colors.grey,
+        Text(label, style: const TextStyle(fontSize: 11, color: Gris.c500,
             fontWeight: FontWeight.w600, letterSpacing: 0.4)),
         const SizedBox(height: 4),
         Text(sub, style: TextStyle(fontSize: 12, color: subColor,
@@ -291,7 +291,7 @@ class GdprRequestsView extends StatelessWidget {
           _typeDropdown(ctrl),
           const Spacer(),
           Text('Mostrando $shown de $total',
-              style: const TextStyle(fontSize: 12, color: Colors.grey)),
+              style: const TextStyle(fontSize: 12, color: Gris.c500)),
         ]),
       );
     });
@@ -314,7 +314,7 @@ class GdprRequestsView extends StatelessWidget {
           child: Text(label,
               style: TextStyle(
                 fontSize: 12, fontWeight: FontWeight.w600,
-                color: selected ? Colors.white : Colors.grey.shade700)),
+                color: selected ? Colors.white : Gris.c700)),
         ),
       );
     });
@@ -338,7 +338,7 @@ class GdprRequestsView extends StatelessWidget {
         items: typeOptions.entries.map((e) =>
             DropdownMenuItem(value: e.key, child: Text(e.value))).toList(),
         onChanged: (v) { if (v != null) ctrl.setType(v); },
-        icon: const Icon(Icons.keyboard_arrow_down, size: 16, color: Colors.grey),
+        icon: const Icon(Icons.keyboard_arrow_down, size: 16, color: Gris.c500),
       ),
     ));
   }
@@ -364,7 +364,7 @@ class GdprRequestsView extends StatelessWidget {
             return const Padding(
               padding: EdgeInsets.symmetric(vertical: 48),
               child: Center(child: Text('Sin solicitudes registradas.',
-                  style: TextStyle(color: Colors.grey))),
+                  style: TextStyle(color: Gris.c500))),
             );
           }
           return Column(children:
@@ -378,7 +378,7 @@ class GdprRequestsView extends StatelessWidget {
 
   Widget _tableHeader() {
     const style = TextStyle(fontSize: 10, fontWeight: FontWeight.w700,
-        color: Colors.grey, letterSpacing: 0.5);
+        color: Gris.c500, letterSpacing: 0.5);
     return Container(
       color: const Color(0xFFF9FAFB),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
@@ -415,7 +415,7 @@ class GdprRequestsView extends StatelessWidget {
                     fontSize: 13, fontWeight: FontWeight.w600),
                     overflow: TextOverflow.ellipsis),
                 Text(r.userEmail, style: const TextStyle(
-                    fontSize: 11, color: Colors.grey),
+                    fontSize: 11, color: Gris.c500),
                     overflow: TextOverflow.ellipsis),
               ])),
             ])),
@@ -454,7 +454,7 @@ class GdprRequestsView extends StatelessWidget {
       case 'in_process':     bg = _purpleLight;             fg = _purple;                break;
       case 'resolved':       bg = const Color(0xFFD1FAE5); fg = const Color(0xFF059669); break;
       case 'overdue':        bg = const Color(0xFFFEE2E2); fg = const Color(0xFFDC2626); break;
-      default:               bg = const Color(0xFFF3F4F6); fg = Colors.grey;
+      default:               bg = const Color(0xFFF3F4F6); fg = Gris.c500;
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
@@ -468,10 +468,10 @@ class GdprRequestsView extends StatelessWidget {
 
   Widget _deadlineBadge(GdprRequestModel r) {
     if (r.isResolved) {
-      return const Text('—', style: TextStyle(color: Colors.grey));
+      return const Text('—', style: TextStyle(color: Gris.c500));
     }
     final days = r.daysLeft;
-    if (days == null) return const Text('—', style: TextStyle(color: Colors.grey));
+    if (days == null) return const Text('—', style: TextStyle(color: Gris.c500));
 
     if (days < 0) {
       return Container(
@@ -504,7 +504,7 @@ class GdprRequestsView extends StatelessWidget {
                 color: Color(0xFFD97706))));
     }
     return Text('$days días',
-        style: const TextStyle(fontSize: 12, color: Colors.grey));
+        style: const TextStyle(fontSize: 12, color: Gris.c500));
   }
 
   Color _typeColor(String type) {
@@ -514,7 +514,7 @@ class GdprRequestsView extends StatelessWidget {
       case 'access':        return const Color(0xFF059669);
       case 'rectification': return const Color(0xFFD97706);
       case 'objection':     return _purple;
-      default:              return Colors.grey;
+      default:              return Gris.c500;
     }
   }
 
@@ -529,7 +529,7 @@ class GdprRequestsView extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         child: Row(children: [
           Text('Página $page de $total',
-              style: const TextStyle(fontSize: 12, color: Colors.grey)),
+              style: const TextStyle(fontSize: 12, color: Gris.c500)),
           const Spacer(),
           _pgBtn(Icons.chevron_left,
               page > 1 ? () => ctrl.loadRequests(page: page - 1) : null),
@@ -549,7 +549,7 @@ class GdprRequestsView extends StatelessWidget {
             border: Border.all(color: const Color(0xFFE5E7EB)),
             borderRadius: BorderRadius.circular(8)),
         child: Icon(icon, size: 18,
-            color: onTap != null ? Colors.black87 : Colors.grey.shade300)),
+            color: onTap != null ? Colors.black87 : Gris.c300)),
     );
   }
 
@@ -620,7 +620,7 @@ class GdprRequestsView extends StatelessWidget {
                         fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(f.description,
-                    style: const TextStyle(fontSize: 12, color: Colors.grey)),
+                    style: const TextStyle(fontSize: 12, color: Gris.c500)),
               ],
             ),
           ),
@@ -628,7 +628,7 @@ class GdprRequestsView extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              const Text('Plazo', style: TextStyle(fontSize: 10, color: Colors.grey)),
+              const Text('Plazo', style: TextStyle(fontSize: 10, color: Gris.c500)),
               Text('${f.deadlineDays} días',
                   style: const TextStyle(fontSize: 12,
                       fontWeight: FontWeight.w700, color: _purple)),
@@ -663,7 +663,7 @@ class GdprRequestsView extends StatelessWidget {
             ]),
             const SizedBox(height: 4),
             Text('${r.userName}  ·  ${r.userEmail}',
-                style: const TextStyle(fontSize: 13, color: Colors.grey)),
+                style: const TextStyle(fontSize: 13, color: Gris.c500)),
             const SizedBox(height: 16),
             const Divider(height: 1),
             const SizedBox(height: 16),
@@ -712,7 +712,7 @@ class GdprRequestsView extends StatelessWidget {
           style: const TextStyle(fontSize: 13),
           decoration: InputDecoration(
             hintText: 'Email del staff asignado',
-            hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 13),
+            hintStyle: TextStyle(color: Gris.c400, fontSize: 13),
             prefixIcon: const Icon(Icons.person_outline, size: 18),
             border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
             contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -742,7 +742,7 @@ class GdprRequestsView extends StatelessWidget {
 
   Widget _sheetInfo(String label, String value) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(label, style: const TextStyle(fontSize: 11, color: Colors.grey,
+      Text(label, style: const TextStyle(fontSize: 11, color: Gris.c500,
           fontWeight: FontWeight.w600)),
       const SizedBox(height: 2),
       Text(value, style: const TextStyle(fontSize: 13,
@@ -761,7 +761,7 @@ class GdprRequestsView extends StatelessWidget {
           style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600,
               color: Colors.white)),
       style: ElevatedButton.styleFrom(
-        backgroundColor: onTap != null ? color : Colors.grey.shade300,
+        backgroundColor: onTap != null ? color : Gris.c300,
         elevation: 0,
         padding: const EdgeInsets.symmetric(vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

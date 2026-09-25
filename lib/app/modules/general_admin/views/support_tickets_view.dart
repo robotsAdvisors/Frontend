@@ -108,8 +108,8 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
               onChanged: _onSearch,
               decoration: InputDecoration(
                 hintText: 'Buscar tickets, usuario...',
-                hintStyle: TextStyle(fontSize: 12, color: Colors.grey.shade400),
-                prefixIcon: Icon(Icons.search, size: 16, color: Colors.grey.shade400),
+                hintStyle: TextStyle(fontSize: 12, color: Gris.c400),
+                prefixIcon: Icon(Icons.search, size: 16, color: Gris.c400),
                 filled: true, fillColor: const Color(0xFFF5F5F5), isDense: true,
                 contentPadding: const EdgeInsets.symmetric(vertical: 8),
                 border: OutlineInputBorder(
@@ -196,7 +196,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Icon(Icons.calendar_today_outlined, size: 13,
                       color: _ctrl.dateFilter.value.isNotEmpty
-                          ? _purple : Colors.grey.shade500),
+                          ? _purple : Gris.c500),
                   const SizedBox(width: 4),
                   Text(
                     _ctrl.dateFilter.value.isNotEmpty
@@ -204,7 +204,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                         : 'Fecha',
                     style: TextStyle(fontSize: 11,
                         color: _ctrl.dateFilter.value.isNotEmpty
-                            ? _purple : Colors.grey.shade600)),
+                            ? _purple : Gris.c600)),
                   if (_ctrl.dateFilter.value.isNotEmpty) ...[
                     const SizedBox(width: 4),
                     GestureDetector(
@@ -230,13 +230,13 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
           child: const Row(children: [
             Expanded(flex: 4, child: Text('TICKET',
                 style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700,
-                    color: Colors.grey, letterSpacing: 0.6))),
+                    color: Gris.c500, letterSpacing: 0.6))),
             Expanded(flex: 3, child: Text('USUARIO',
                 style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700,
-                    color: Colors.grey, letterSpacing: 0.6))),
+                    color: Gris.c500, letterSpacing: 0.6))),
             SizedBox(width: 72, child: Text('CATEGORÍA',
                 style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700,
-                    color: Colors.grey, letterSpacing: 0.6))),
+                    color: Gris.c500, letterSpacing: 0.6))),
           ]),
         ),
         // Ticket rows
@@ -250,7 +250,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
               return const Center(child: Padding(
                 padding: EdgeInsets.all(24),
                 child: Text('No hay tickets que coincidan.',
-                    style: TextStyle(color: Colors.grey))));
+                    style: TextStyle(color: Gris.c500))));
             }
             return ListView.separated(
               itemCount: items.length,
@@ -283,7 +283,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700,
                       color: isSelected ? _purple : const Color(0xFF374151))),
               const SizedBox(height: 2),
-              Text(t.title, style: const TextStyle(fontSize: 11, color: Colors.grey),
+              Text(t.title, style: const TextStyle(fontSize: 11, color: Gris.c500),
                   maxLines: 2, overflow: TextOverflow.ellipsis),
             ])),
             Expanded(flex: 3, child: Row(children: [
@@ -319,7 +319,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
         child: DropdownButton<T>(
           value: value, isDense: true, isExpanded: true,
           style: const TextStyle(fontSize: 11, color: Color(0xFF374151)),
-          icon: const Icon(Icons.keyboard_arrow_down, size: 14, color: Colors.grey),
+          icon: const Icon(Icons.keyboard_arrow_down, size: 14, color: Gris.c500),
           borderRadius: BorderRadius.circular(10),
           items: items.entries.map((e) => DropdownMenuItem<T>(
             value: e.key,
@@ -361,7 +361,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                   color: Color(0xFF9CA3AF))),
           SizedBox(height: 6),
           Text('Haz clic en cualquier ticket de la lista.',
-              style: TextStyle(fontSize: 12, color: Colors.grey)),
+              style: TextStyle(fontSize: 12, color: Gris.c500)),
         ],
       )),
     );
@@ -406,18 +406,18 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
             style: const TextStyle(fontSize: 13, color: Color(0xFF374151))),
         const SizedBox(height: 6),
         Row(children: [
-          const Icon(Icons.person_outline, size: 14, color: Colors.grey),
+          const Icon(Icons.person_outline, size: 14, color: Gris.c500),
           const SizedBox(width: 4),
           Text(
             ticket.userExternalId.isNotEmpty
                 ? '${ticket.userName} (ID: ${ticket.userExternalId})'
                 : ticket.userName,
-            style: const TextStyle(fontSize: 12, color: Colors.grey)),
+            style: const TextStyle(fontSize: 12, color: Gris.c500)),
           const SizedBox(width: 16),
-          const Icon(Icons.schedule_outlined, size: 14, color: Colors.grey),
+          const Icon(Icons.schedule_outlined, size: 14, color: Gris.c500),
           const SizedBox(width: 4),
           Text('Ticket creado el ${_fmtDateTime(ticket.createdAt)}',
-              style: const TextStyle(fontSize: 12, color: Colors.grey)),
+              style: const TextStyle(fontSize: 12, color: Gris.c500)),
         ]),
       ]),
     );
@@ -505,7 +505,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                           color: Color(0xFF6B7280)))),
               const Spacer(),
               Text(_fmtTime(msg.createdAt),
-                  style: const TextStyle(fontSize: 10, color: Colors.grey)),
+                  style: const TextStyle(fontSize: 10, color: Gris.c500)),
             ]),
             const SizedBox(height: 6),
             Container(
@@ -565,7 +565,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                 hintText: isClosed
                     ? 'Ticket cerrado'
                     : 'Escribe tu respuesta...',
-                hintStyle: TextStyle(fontSize: 12, color: Colors.grey.shade400),
+                hintStyle: TextStyle(fontSize: 12, color: Gris.c400),
                 contentPadding: const EdgeInsets.all(12),
                 border: InputBorder.none),
             ),
@@ -579,7 +579,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                       ? const SizedBox(width: 18, height: 18,
                           child: CircularProgressIndicator(strokeWidth: 2))
                       : Icon(Icons.send_rounded, size: 18,
-                          color: isClosed ? Colors.grey : _purple),
+                          color: isClosed ? Gris.c500 : _purple),
                   onPressed: isClosed || _ctrl.isSending.value ? null : () async {
                     final body = _composeCtrl.text.trim();
                     if (body.isEmpty) return;
@@ -618,7 +618,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                 style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700,
                     color: Colors.white)),
             style: ElevatedButton.styleFrom(
-              backgroundColor: isClosed ? Colors.grey.shade300 : _purple,
+              backgroundColor: isClosed ? Gris.c300 : _purple,
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               shape: RoundedRectangleBorder(
@@ -639,7 +639,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
           borderRadius: BorderRadius.circular(6)),
         child: Text(label, style: TextStyle(
             fontSize: 11, fontWeight: FontWeight.w600,
-            color: active ? Colors.white : Colors.grey.shade600))),
+            color: active ? Colors.white : Gris.c600))),
     );
   }
 
@@ -667,7 +667,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
 
     InputDecoration deco(String hint) => InputDecoration(
           hintText: hint,
-          hintStyle: TextStyle(fontSize: 13, color: Colors.grey.shade400),
+          hintStyle: TextStyle(fontSize: 13, color: Gris.c400),
           filled: true,
           fillColor: const Color(0xFFF9FAFB),
           isDense: true,
@@ -870,7 +870,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
               mainAxisSize: MainAxisSize.min, children: [
             if (_ctrl.agents.isEmpty)
               const Text('Sin agentes disponibles.',
-                  style: TextStyle(color: Colors.grey))
+                  style: TextStyle(color: Gris.c500))
             else
               DropdownButtonFormField<AgentModel>(
                 initialValue: selected,
@@ -889,7 +889,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
                         if (a.fullName.isNotEmpty)
                           Text(a.email,
                               style: const TextStyle(fontSize: 10,
-                                  color: Colors.grey)),
+                                  color: Gris.c500)),
                       ],
                     ))).toList(),
                 onChanged: (v) => setDlgState(() => selected = v),
@@ -964,7 +964,7 @@ class _SupportTicketsViewState extends State<SupportTicketsView> {
       case 'closed':
         bg = const Color(0xFFF3F4F6); fg = const Color(0xFF6B7280); label = 'Cerrado'; break;
       default:
-        bg = const Color(0xFFF3F4F6); fg = Colors.grey;             label = status; break;
+        bg = const Color(0xFFF3F4F6); fg = Gris.c500;             label = status; break;
     }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),

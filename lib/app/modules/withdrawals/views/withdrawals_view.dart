@@ -34,7 +34,7 @@ class WithdrawalsView extends GetView<WithdrawalsController> {
               child: Obx(() {
                 if (controller.isLoading.value) {
                   return const Center(
-                    child: CircularProgressIndicator(color: _purple),
+                    child: CircularProgressIndicator(),
                   );
                 }
                 return RefreshIndicator(
@@ -417,7 +417,7 @@ class WithdrawalsView extends GetView<WithdrawalsController> {
                 child: Icon(
                   Icons.account_balance_rounded,
                   size: 18,
-                  color: selected ? _purple : Colors.grey.shade500,
+                  color: selected ? _purple : Gris.c500,
                 ),
               ),
               SizedBox(width: 12.w),
@@ -489,7 +489,7 @@ class WithdrawalsView extends GetView<WithdrawalsController> {
                     ? Icons.check_circle_rounded
                     : Icons.radio_button_unchecked_rounded,
                 size: 18,
-                color: selected ? _purple : Colors.grey.shade300,
+                color: selected ? _purple : Gris.c300,
               ),
             ],
           ),
@@ -1056,7 +1056,7 @@ class _WithdrawAmountSheetState extends State<_WithdrawAmountSheet> {
                       color: all ? _purple : Colors.transparent,
                       borderRadius: BorderRadius.circular(6.r),
                       border: Border.all(
-                          color: all ? _purple : Colors.grey.shade300,
+                          color: all ? _purple : Gris.c300,
                           width: 1.5),
                     ),
                     child: all

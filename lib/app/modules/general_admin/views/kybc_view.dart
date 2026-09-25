@@ -5,6 +5,7 @@ import '../../../data/models/admin_user_model.dart';
 import '../controllers/general_admin_controller.dart';
 import 'backoffice_sidebar.dart';
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/panel_ui.dart';
 
 class KybcView extends GetView<GeneralAdminController> {
   const KybcView({super.key});
@@ -238,16 +239,17 @@ class KybcView extends GetView<GeneralAdminController> {
               return const Padding(
                 padding: EdgeInsets.all(32),
                 child: Center(
-                    child: CircularProgressIndicator(color: _purple)),
+                    child: CircularProgressIndicator()),
               );
             }
             if (controller.kycQueue.isEmpty) {
               return Padding(
-                padding: const EdgeInsets.all(32),
-                child: Center(
-                  child: Text('No hay usuarios en cola',
-                      style: TextStyle(
-                          color: Colors.grey.shade500, fontSize: 13)),
+                padding: EdgeInsets.zero,
+                child: const VacioPanel(
+                  mensaje: 'Nadie en cola',
+                  detalle:
+                      'No hay verificaciones de identidad pendientes de revisar.',
+                  icono: Icons.verified_user_outlined,
                 ),
               );
             }
@@ -465,9 +467,7 @@ class KybcView extends GetView<GeneralAdminController> {
               child: Container(
                 width: 14, height: 14,
                 decoration: BoxDecoration(
-                  color: user.isActive
-                      ? const Color(0xFF10B981)
-                      : Colors.grey,
+                  color: user.isActive ? Estado.exito : Gris.c500,
                   shape: BoxShape.circle,
                   border: Border.all(color: Colors.white, width: 2),
                 ),
@@ -617,7 +617,7 @@ class KybcView extends GetView<GeneralAdminController> {
           if (history is! List || history.isEmpty) {
             return Text('Sin historial disponible',
                 style: TextStyle(
-                    fontSize: 12, color: Colors.grey.shade500));
+                    fontSize: 12, color: Gris.c500));
           }
           return Column(
             children: history.map((item) {
@@ -874,7 +874,7 @@ class KybcView extends GetView<GeneralAdminController> {
                   child: Text('Sin sanciones registradas',
                       style: TextStyle(
                           fontSize: 12,
-                          color: Colors.grey.shade500)),
+                          color: Gris.c500)),
                 ),
               );
             }

@@ -736,7 +736,7 @@ class ProfileView extends GetView<ProfileController> {
                             ?.copyWith(fontWeight: FontWeight.w600)),
                   ),
                   const Icon(Icons.chevron_right,
-                      size: 18, color: Colors.grey),
+                      size: 18, color: Gris.c500),
                 ],
               ),
             ),
