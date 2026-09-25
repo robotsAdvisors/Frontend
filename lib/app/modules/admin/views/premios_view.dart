@@ -11,6 +11,7 @@ import '../../../data/models/product_model.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
 import '../../../../config/theme/app_tokens.dart';
+import 'store_sidebar.dart';
 
 class PremiosView extends StatefulWidget {
   const PremiosView({Key? key}) : super(key: key);
@@ -18,6 +19,16 @@ class PremiosView extends StatefulWidget {
   @override
   State<PremiosView> createState() => _PremiosViewState();
 }
+
+/// Los tres modos del backend, con su texto. Un si/no no los distingue: un
+/// producto en descuento parcial no es lo mismo que uno de canje total.
+const Map<String, String> _MODOS_PUNTOS = {
+  'FULL': 'Canje total con puntos',
+  'PARTIAL': 'Descuento parcial',
+  'NONE': 'No admite puntos',
+};
+
+String _rotuloModo(String modo) => _MODOS_PUNTOS[modo] ?? _MODOS_PUNTOS['PARTIAL']!;
 
 class _PremiosViewState extends State<PremiosView> {
   static const Color _purple = Violeta.c600;
@@ -41,7 +52,9 @@ class _PremiosViewState extends State<PremiosView> {
   final _priceCtrl = TextEditingController(text: '0.00');
   final _imageUrlCtrl = TextEditingController();
   String? _panelCategory;
-  bool _isCanjeable = true;
+  /// FULL | PARTIAL | NONE. Era un interruptor de si/no sobre un campo de tres
+  /// estados que ademas no se mandaba: cambiarlo no hacia nada.
+  String _modoPuntos = 'PARTIAL';
   bool _isSavingPanel = false;
   XFile? _selectedImage;
   Uint8List? _selectedImageBytes;
@@ -89,7 +102,7 @@ class _PremiosViewState extends State<PremiosView> {
     _priceCtrl.text = '0.00';
     _imageUrlCtrl.clear();
     _panelCategory = null;
-    _isCanjeable = true;
+    _modoPuntos = 'PARTIAL';
     _selectedImage = null;
     _selectedImageBytes = null;
     setState(() => _showPanel = true);
@@ -105,7 +118,7 @@ class _PremiosViewState extends State<PremiosView> {
     _priceCtrl.text = p.monetaryPrice.toStringAsFixed(2);
     _imageUrlCtrl.text = p.image;
     _panelCategory = p.category.isNotEmpty ? p.category : null;
-    _isCanjeable = p.isRedeemable;
+    _modoPuntos = p.redemptionMode;
     _selectedImage = null;
     _selectedImageBytes = null;
     setState(() => _showPanel = true);
@@ -165,6 +178,9 @@ class _PremiosViewState extends State<PremiosView> {
           'points_required': pts,
           if (price > 0) 'price': price,
           if (imageUrl.isNotEmpty) 'image_url': imageUrl,
+          'redemption_mode': _modoPuntos,
+          if (_ctrl.idDeCategoria(_panelCategory ?? '') != null)
+            'category_id': _ctrl.idDeCategoria(_panelCategory ?? ''),
         };
         await _ctrl.updateProduct(_editingProduct!.id, payload);
       } else {
@@ -180,7 +196,8 @@ class _PremiosViewState extends State<PremiosView> {
           discountPrice: price,
           storeId: _ctrl.storeId.value,
           pointsRequired: pts,
-          isRedeemable: _isCanjeable,
+          redemptionMode: _modoPuntos,
+          categoryId: _ctrl.idDeCategoria(_panelCategory ?? ''),
           monetaryPrice: price,
         );
         await _ctrl.addProduct(product);
@@ -203,7 +220,7 @@ class _PremiosViewState extends State<PremiosView> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _sidebar(context),
+                const StoreSidebar(actual: 'premios'),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -317,142 +334,6 @@ class _PremiosViewState extends State<PremiosView> {
 
   // ─── SIDEBAR ─────────────────────────────────────────────────────────────────
 
-  Widget _sidebar(BuildContext context) {
-    return Container(
-      width: 220,
-      color: Colors.white,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 24, 16, 20),
-            child: Row(children: [
-              Container(
-                width: 40, height: 40,
-                decoration: BoxDecoration(
-                  color: _purple, borderRadius: BorderRadius.circular(10)),
-                child: const Icon(Icons.store, color: Colors.white, size: 22),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Obx(() {
-                  _ctrl.storeId.value;
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(_ctrl.currentStore.name,
-                          style: const TextStyle(fontSize: 13,
-                              fontWeight: FontWeight.w800,
-                              color: Gris.c900),
-                          maxLines: 1, overflow: TextOverflow.ellipsis),
-                      Text(
-                        _ctrl.currentStore.subtitle.isNotEmpty
-                            ? _ctrl.currentStore.subtitle
-                            : 'Gestión de Tienda',
-                        style: const TextStyle(fontSize: 10, color: Gris.c500),
-                        maxLines: 1, overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  );
-                }),
-              ),
-            ]),
-          ),
-          const Divider(height: 1),
-          const SizedBox(height: 8),
-          _navItem(icon: Icons.home_outlined, label: 'Inicio',
-              onTap: () => Get.offNamed(Routes.ADMIN)),
-          _navItem(icon: Icons.swap_horiz_rounded, label: 'Canjes',
-              onTap: () => Get.offNamed(Routes.REDEMPTION_CODE_HISTORY)),
-          _navItem(icon: Icons.card_giftcard_outlined,
-              label: 'Canjes y Beneficios', selected: true),
-          _navItem(icon: Icons.history_outlined, label: 'Historial',
-              onTap: () => Get.offNamed(Routes.REDEMPTION_CODE_HISTORY)),
-          _navItem(icon: Icons.bar_chart_outlined, label: 'Estadísticas',
-              onTap: () => Get.offNamed(Routes.ANALYTICS)),
-          const Spacer(),
-          const Divider(height: 1),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-            child: Obx(() {
-              _ctrl.storeId.value;
-              return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('Admin LetDem',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700,
-                        color: Gris.c900)),
-                Text(_ctrl.currentStore.subtitle.isNotEmpty
-                    ? _ctrl.currentStore.subtitle : 'Gestión de Tienda',
-                    style: const TextStyle(fontSize: 10, color: Gris.c500)),
-              ]);
-            }),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
-            child: SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: _openCreatePanel,
-                icon: const Icon(Icons.add, size: 16, color: Colors.white),
-                label: const Text('+ Nuevo Canje',
-                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600,
-                        color: Colors.white)),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _purple,
-                  padding: const EdgeInsets.symmetric(vertical: 13),
-                ),
-              ),
-            ),
-          ),
-          ListTile(
-            dense: true,
-            leading: const Icon(Icons.logout, size: 18, color: Gris.c500),
-            title: const Text('Cerrar Sesión',
-                style: TextStyle(fontSize: 13, color: Gris.c500)),
-            onTap: () => _confirmLogout(context),
-          ),
-          const SizedBox(height: 8),
-        ],
-      ),
-    );
-  }
-
-  Widget _navItem({
-    required IconData icon,
-    required String label,
-    bool selected = false,
-    VoidCallback? onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-        padding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: selected ? _purpleLight : Colors.transparent,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Row(
-          children: [
-            Icon(icon,
-                size: 18,
-                color: selected ? _purple : Gris.c500),
-            const SizedBox(width: 10),
-            Text(label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight:
-                      selected ? FontWeight.w600 : FontWeight.normal,
-                  color: selected
-                      ? _purple
-                      : Gris.c700,
-                )),
-          ],
-        ),
-      ),
-    );
-  }
-
   // ─── MAIN CONTENT ─────────────────────────────────────────────────────────────
 
   Widget _mainContent(BuildContext context) {
@@ -520,6 +401,17 @@ class _PremiosViewState extends State<PremiosView> {
                   page: 1, search: _search),
             ),
           ),
+          const SizedBox(width: 12),
+          // El panel de alta existia y no habia forma de abrirlo: desde esta
+          // pantalla no se podia dar de alta ningun premio.
+          SizedBox(
+            height: 38,
+            child: FilledButton.icon(
+              onPressed: _openCreatePanel,
+              icon: const Icon(Icons.add, size: 18),
+              label: const Text('Nuevo premio'),
+            ),
+          ),
         ],
       ),
     );
@@ -546,12 +438,38 @@ class _PremiosViewState extends State<PremiosView> {
                       child: CircularProgressIndicator());
                 }
                 final items = _ctrl.inventoryProducts;
+                final fallo = _ctrl.inventarioError.value;
                 if (items.isEmpty) {
-                  return const Center(
+                  // Un fallo del servidor no es un catalogo vacio: decirlo
+                  // "no se encontraron premios" mandaba al tendero a buscar
+                  // un problema que no existe.
+                  return Center(
                     child: Padding(
-                      padding: EdgeInsets.all(32),
-                      child: Text('No se encontraron premios.',
-                          style: TextStyle(color: Gris.c500)),
+                      padding: const EdgeInsets.all(32),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            fallo.isEmpty
+                                ? 'No se encontraron premios.'
+                                : fallo,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                                color: fallo.isEmpty
+                                    ? Gris.c500
+                                    : Estado.error),
+                          ),
+                          if (fallo.isNotEmpty) ...[
+                            const SizedBox(height: 12),
+                            OutlinedButton.icon(
+                              onPressed: () =>
+                                  _ctrl.loadInventoryPage(page: 1),
+                              icon: const Icon(Icons.refresh, size: 16),
+                              label: const Text('Reintentar'),
+                            ),
+                          ],
+                        ],
+                      ),
                     ),
                   );
                 }
@@ -586,7 +504,11 @@ class _PremiosViewState extends State<PremiosView> {
         children: [
           SizedBox(width: 60, child: Text('IMAGEN', style: style)),
           Expanded(
-              flex: 3, child: Text('NOMBRE', style: style)),
+              flex: 3,
+              child: Padding(
+                padding: EdgeInsets.only(left: 4, right: 16),
+                child: Text('NOMBRE', style: style),
+              )),
           Expanded(
               flex: 2, child: Text('CATEGORÍA', style: style)),
           SizedBox(
@@ -639,32 +561,41 @@ class _PremiosViewState extends State<PremiosView> {
           // Name
           Expanded(
             flex: 3,
-            child: Text(p.name,
-                style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: Gris.c900),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis),
+            child: Padding(
+              // Sin esto el nombre arrancaba pegado a la miniatura.
+              padding: const EdgeInsets.only(left: 4, right: 16),
+              child: Text(p.name,
+                  style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Gris.c900),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis),
+            ),
           ),
           // Category
           Expanded(
             flex: 2,
             child: p.category.isNotEmpty
-                ? Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: _catColor(p.category)
-                          .withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(20),
+                // La pildora iba suelta dentro del `Expanded`, asi que se
+                // estiraba toda la columna y se metia debajo de STOCK.
+                ? Align(
+                    alignment: Alignment.centerLeft,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: _catColor(p.category)
+                            .withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(p.category,
+                          style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: _catColor(p.category)),
+                          overflow: TextOverflow.ellipsis),
                     ),
-                    child: Text(p.category,
-                        style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                            color: _catColor(p.category)),
-                        overflow: TextOverflow.ellipsis),
                   )
                 : const Text('—',
                     style: TextStyle(color: Gris.c500)),
@@ -1160,27 +1091,21 @@ class _PremiosViewState extends State<PremiosView> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-              const Text('Configuración de Puntos',
-                  style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: _purple)),
-              const Spacer(),
-              const Text('Compatible',
-                  style: TextStyle(
-                      fontSize: 12, color: Gris.c700)),
-              const SizedBox(width: 8),
-              Switch(
-                value: _isCanjeable,
-                onChanged: (v) =>
-                    setState(() => _isCanjeable = v),
-                activeColor: _purple,
-                materialTapTargetSize:
-                    MaterialTapTargetSize.shrinkWrap,
-              ),
-            ],
+          const Text('Configuración de Puntos',
+              style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: _purple)),
+          const SizedBox(height: 10),
+          // A lo ancho: al lado del titulo se salia del panel.
+          _panelDropdown(
+            value: _rotuloModo(_modoPuntos),
+            items: _MODOS_PUNTOS.values.toList(),
+            hint: 'Uso de puntos',
+            onChanged: (v) => setState(() => _modoPuntos = _MODOS_PUNTOS.entries
+                .firstWhere((e) => e.value == v,
+                    orElse: () => const MapEntry('PARTIAL', ''))
+                .key),
           ),
           const SizedBox(height: 12),
           const Text('Coste en puntos',

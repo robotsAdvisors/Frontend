@@ -452,11 +452,16 @@ class MarketplaceRepository {
     return null;
   }
 
-  /// PUT /marketplace/admin/products/<id>/
+  /// PATCH /marketplace/admin/products/<id>/
+  ///
+  /// Era PUT, que en DRF reemplaza el objeto entero y exige todos los campos
+  /// obligatorios. Las pantallas mandan solo lo que ha cambiado, asi que cada
+  /// guardado respondia 400 ("store_id es requerido") y no se podia editar
+  /// ningun premio.
   Future<Map<String, dynamic>?> adminUpdateProduct(
       String productId, Map<String, dynamic> payload) async {
     try {
-      final response = await _dio.put(
+      final response = await _dio.patch(
         '${ApiConfig.adminProducts}$productId/',
         data: payload,
       );

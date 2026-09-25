@@ -119,8 +119,10 @@ class _AddProductViewState extends State<AddProductView> {
         'price': originalPrice,
         'discount': discount,
         'stock': _stock,
-        if (_selectedCategory != null && _selectedCategory!.isNotEmpty)
-          'category': _selectedCategory,
+        // El backend escribe la categoria por id (`category`, el nombre, es de
+        // solo lectura y se descartaba sin avisar).
+        if (_ctrl.idDeCategoria(_selectedCategory ?? '') != null)
+          'category_id': _ctrl.idDeCategoria(_selectedCategory ?? ''),
         // Solo se conserva la imagen actual si NO se eligió una nueva (que se
         // sube aparte con el product_id más abajo).
         if (_selectedImage == null && _imageUrlCtrl.text.trim().isNotEmpty)

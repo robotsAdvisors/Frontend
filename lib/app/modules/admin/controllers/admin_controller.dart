@@ -22,8 +22,10 @@ class AdminController extends GetxController {
 
   final RxList<ProductModel> products = <ProductModel>[].obs;
   final RxList<StoreUserModel> storeUsers = <StoreUserModel>[].obs;
-  final RxList<RoleDefinitionModel> roleDefinitions = <RoleDefinitionModel>[].obs;
-  final RxList<RedemptionCodeModel> redemptionCodes = <RedemptionCodeModel>[].obs;
+  final RxList<RoleDefinitionModel> roleDefinitions =
+      <RoleDefinitionModel>[].obs;
+  final RxList<RedemptionCodeModel> redemptionCodes =
+      <RedemptionCodeModel>[].obs;
   final RxList<CategoryModel> categories = <CategoryModel>[].obs;
   final RxSet<String> favoriteRedemptionCodeIds = <String>{}.obs;
   late StoreModel currentStore;
@@ -49,13 +51,17 @@ class AdminController extends GetxController {
   final RxString errorDeCarga = ''.obs;
   final RxBool isLoadingMoreRedemptionCodes = false.obs;
   final Rx<PageMeta> redemptionCodesMeta = const PageMeta().obs;
-  final RxList<Map<String, dynamic>> dailyRedemptionCodes = <Map<String, dynamic>>[].obs;
-  final Rx<Map<String, dynamic>> analyticsSummary = Rx<Map<String, dynamic>>({});
-  final RxList<Map<String, dynamic>> remoteActivity = <Map<String, dynamic>>[].obs;
+  final RxList<Map<String, dynamic>> dailyRedemptionCodes =
+      <Map<String, dynamic>>[].obs;
+  final Rx<Map<String, dynamic>> analyticsSummary =
+      Rx<Map<String, dynamic>>({});
+  final RxList<Map<String, dynamic>> remoteActivity =
+      <Map<String, dynamic>>[].obs;
   final Rx<Map<String, dynamic>> monthlyGoal = Rx<Map<String, dynamic>>({});
 
   // Validación de canjes
-  final Rx<RedemptionCodeModel?> previewedRedemptionCode = Rx<RedemptionCodeModel?>(null);
+  final Rx<RedemptionCodeModel?> previewedRedemptionCode =
+      Rx<RedemptionCodeModel?>(null);
   final RxBool isPreviewingRedemptionCode = false.obs;
   final RxString previewError = ''.obs;
   final Rx<Map<String, dynamic>> storePinData = Rx<Map<String, dynamic>>({});
@@ -68,6 +74,8 @@ class AdminController extends GetxController {
   final Rx<PageMeta> inventoryMeta = const PageMeta().obs;
   final RxInt inventoryCurrentPage = 1.obs;
   final RxBool isLoadingInventory = false.obs;
+  /// Lo que ha fallado al cargar el catálogo. Vacío = no ha fallado nada.
+  final RxString inventarioError = ''.obs;
 
   // Store settings (thresholds)
   final RxInt lowStockThreshold = 10.obs;
@@ -83,7 +91,8 @@ class AdminController extends GetxController {
       <Map<String, dynamic>>[].obs;
 
   // Date-filtered redemptionCodes for the historial panel
-  final RxList<RedemptionCodeModel> dateFilteredRedemptionCodes = <RedemptionCodeModel>[].obs;
+  final RxList<RedemptionCodeModel> dateFilteredRedemptionCodes =
+      <RedemptionCodeModel>[].obs;
   final RxBool isLoadingDateFilter = false.obs;
 
   // Store orders (tab Ventas)
@@ -95,12 +104,28 @@ class AdminController extends GetxController {
 
   final _repo = MarketplaceRepository.instance;
 
+  /// El arranque, para poder esperarlo. Las pantallas piden sus datos un frame
+  /// despues de montarse, cuando `storeId` todavia no se ha resuelto: sin esto
+  /// la peticion se descartaba en silencio y la lista se quedaba vacia para
+  /// siempre, porque nadie la reintentaba.
+  Future<void>? _arranque;
+
   @override
   void onInit() {
     super.onInit();
     _bootstrapFromDummy();
-    _loadFromBackend();
+    _arranque = _loadFromBackend();
   }
+
+  /// Espera a que se sepa de que tienda estamos hablando.
+  Future<bool> tiendaResuelta() async {
+    if (_tiendaLista) return true;
+    await _arranque;
+    return _tiendaLista;
+  }
+
+  bool get _tiendaLista =>
+      storeId.value.isNotEmpty && !storeId.value.startsWith('store_');
 
   // Muestra datos dummy instantáneamente mientras carga el backend.
   void _bootstrapFromDummy() {
@@ -122,10 +147,14 @@ class AdminController extends GetxController {
       DummyHelper.products.where((p) => p.storeId == currentStore.id).toList(),
     );
     storeUsers.assignAll(
-      DummyHelper.storeUsers.where((u) => u.storeId == currentStore.id).toList(),
+      DummyHelper.storeUsers
+          .where((u) => u.storeId == currentStore.id)
+          .toList(),
     );
     redemptionCodes.assignAll(
-      DummyHelper.redemptionCodes.where((v) => v.storeId == currentStore.id).toList(),
+      DummyHelper.redemptionCodes
+          .where((v) => v.storeId == currentStore.id)
+          .toList(),
     );
     _calculateStoreMetrics();
   }
@@ -163,46 +192,59 @@ class AdminController extends GetxController {
       // 2. Cargar productos, redemptionCodes, categorias, analytics, actividad y meta mensual en paralelo.
       final results = await Future.wait<dynamic>([
         _repo.fetchProducts(storeId: storeId.value),
-        _repo.fetchRedemptionCodesPage(page: 1, pageSize: _redemptionCodesPageSize),
+        _repo.fetchRedemptionCodesPage(
+            page: 1, pageSize: _redemptionCodesPageSize),
         _repo.fetchCategories().catchError((_) => <CategoryModel>[]),
-        _repo.fetchAnalyticsRedemptionCodesDaily(storeId.value)
+        _repo
+            .fetchAnalyticsRedemptionCodesDaily(storeId.value)
             .catchError((_) => <Map<String, dynamic>>[]),
-        _repo.fetchAnalyticsSummary(storeId.value)
+        _repo
+            .fetchAnalyticsSummary(storeId.value)
             .catchError((_) => <String, dynamic>{}),
-        _repo.fetchStoreActivity(storeId.value)
+        _repo
+            .fetchStoreActivity(storeId.value)
             .catchError((_) => <Map<String, dynamic>>[]),
-        _repo.fetchMonthlyGoal(storeId.value)
+        _repo
+            .fetchMonthlyGoal(storeId.value)
             .catchError((_) => <String, dynamic>{}),
-        _repo.fetchStorePIN(storeId.value)
+        _repo
+            .fetchStorePIN(storeId.value)
             .catchError((_) => <String, dynamic>{}),
-        _repo.fetchSecurityLog(storeId.value)
+        _repo
+            .fetchSecurityLog(storeId.value)
             .catchError((_) => <Map<String, dynamic>>[]),
-        _repo.fetchStoreSettings(storeId.value)
+        _repo
+            .fetchStoreSettings(storeId.value)
             .catchError((_) => <String, dynamic>{}),
-        _repo.fetchInventoryStats(storeId.value)
+        _repo
+            .fetchInventoryStats(storeId.value)
             .catchError((_) => <String, dynamic>{}),
-        _repo.fetchRedemptionCodesByStatus(storeId.value)
+        _repo
+            .fetchRedemptionCodesByStatus(storeId.value)
             .catchError((_) => <String, dynamic>{}),
-        _repo.fetchTopRedeemedProducts(storeId.value)
+        _repo
+            .fetchTopRedeemedProducts(storeId.value)
             .catchError((_) => <Map<String, dynamic>>[]),
-        _repo.fetchStoreUsers(storeId.value)
+        _repo
+            .fetchStoreUsers(storeId.value)
             .catchError((_) => <StoreUserModel>[]),
       ]);
 
-      final remoteProducts      = results[0]  as List<ProductModel>;
-      final redemptionCodesPage        = results[1]  as Paginated<RedemptionCodeModel>;
-      final remoteCategories    = results[2]  as List<CategoryModel>;
-      final remoteDailyRedemptionCodes = results[3]  as List<Map<String, dynamic>>;
-      final remoteSummary       = results[4]  as Map<String, dynamic>;
-      final remoteActivityList  = results[5]  as List<Map<String, dynamic>>;
-      final remoteMonthlyGoal   = results[6]  as Map<String, dynamic>;
-      final remotePinData       = results[7]  as Map<String, dynamic>;
-      final remoteSecurityLog   = results[8]  as List<Map<String, dynamic>>;
-      final remoteSettings      = results[9]  as Map<String, dynamic>;
-      final remoteInvStats      = results[10] as Map<String, dynamic>;
+      final remoteProducts = results[0] as List<ProductModel>;
+      final redemptionCodesPage = results[1] as Paginated<RedemptionCodeModel>;
+      final remoteCategories = results[2] as List<CategoryModel>;
+      final remoteDailyRedemptionCodes =
+          results[3] as List<Map<String, dynamic>>;
+      final remoteSummary = results[4] as Map<String, dynamic>;
+      final remoteActivityList = results[5] as List<Map<String, dynamic>>;
+      final remoteMonthlyGoal = results[6] as Map<String, dynamic>;
+      final remotePinData = results[7] as Map<String, dynamic>;
+      final remoteSecurityLog = results[8] as List<Map<String, dynamic>>;
+      final remoteSettings = results[9] as Map<String, dynamic>;
+      final remoteInvStats = results[10] as Map<String, dynamic>;
       final remoteRedemptionCodeStatus = results[11] as Map<String, dynamic>;
-      final remoteTopRedeemed   = results[12] as List<Map<String, dynamic>>;
-      final remoteStoreUsers    = results[13] as List<StoreUserModel>;
+      final remoteTopRedeemed = results[12] as List<Map<String, dynamic>>;
+      final remoteStoreUsers = results[13] as List<StoreUserModel>;
 
       products.assignAll(remoteProducts);
 
@@ -213,23 +255,28 @@ class AdminController extends GetxController {
       redemptionCodes.assignAll(redemptionCodesPage.data);
 
       if (remoteCategories.isNotEmpty) categories.assignAll(remoteCategories);
-      if (remoteDailyRedemptionCodes.isNotEmpty) dailyRedemptionCodes.assignAll(remoteDailyRedemptionCodes);
+      if (remoteDailyRedemptionCodes.isNotEmpty)
+        dailyRedemptionCodes.assignAll(remoteDailyRedemptionCodes);
       if (remoteSummary.isNotEmpty) analyticsSummary.value = remoteSummary;
-      if (remoteActivityList.isNotEmpty) remoteActivity.assignAll(remoteActivityList);
+      if (remoteActivityList.isNotEmpty)
+        remoteActivity.assignAll(remoteActivityList);
       if (remoteMonthlyGoal.isNotEmpty) monthlyGoal.value = remoteMonthlyGoal;
       if (remotePinData.isNotEmpty) storePinData.value = remotePinData;
-      if (remoteSecurityLog.isNotEmpty) securityLog.assignAll(remoteSecurityLog);
+      if (remoteSecurityLog.isNotEmpty)
+        securityLog.assignAll(remoteSecurityLog);
 
       if (remoteSettings.isNotEmpty) {
         final threshold = remoteSettings['low_stock_threshold'];
-        final days      = remoteSettings['expiry_warning_days'];
+        final days = remoteSettings['expiry_warning_days'];
         if (threshold is int) lowStockThreshold.value = threshold;
-        if (days      is int) expiryWarningDays.value = days;
+        if (days is int) expiryWarningDays.value = days;
       }
-      if (remoteInvStats.isNotEmpty)      inventoryStats.value  = remoteInvStats;
-      if (remoteRedemptionCodeStatus.isNotEmpty) redemptionCodesByStatus.value = remoteRedemptionCodeStatus;
-      if (remoteTopRedeemed.isNotEmpty)   topRedeemedProducts.assignAll(remoteTopRedeemed);
-      if (remoteStoreUsers.isNotEmpty)    storeUsers.assignAll(remoteStoreUsers);
+      if (remoteInvStats.isNotEmpty) inventoryStats.value = remoteInvStats;
+      if (remoteRedemptionCodeStatus.isNotEmpty)
+        redemptionCodesByStatus.value = remoteRedemptionCodeStatus;
+      if (remoteTopRedeemed.isNotEmpty)
+        topRedeemedProducts.assignAll(remoteTopRedeemed);
+      if (remoteStoreUsers.isNotEmpty) storeUsers.assignAll(remoteStoreUsers);
 
       _calculateStoreMetrics();
     } on ApiException catch (e) {
@@ -265,7 +312,8 @@ class AdminController extends GetxController {
   }
 
   Future<void> loadMoreRedemptionCodes() async {
-    if (isLoadingMoreRedemptionCodes.value || !redemptionCodesMeta.value.hasMore) return;
+    if (isLoadingMoreRedemptionCodes.value ||
+        !redemptionCodesMeta.value.hasMore) return;
     isLoadingMoreRedemptionCodes.value = true;
     try {
       final next = redemptionCodesMeta.value.page + 1;
@@ -318,10 +366,15 @@ class AdminController extends GetxController {
     String? category,
     String ordering = 'name',
   }) async {
-    if (storeId.value.isEmpty || storeId.value.startsWith('store_')) return;
     if (isLoadingInventory.value) return;
     isLoadingInventory.value = true;
+    inventarioError.value = '';
     try {
+      if (!await tiendaResuelta()) {
+        inventarioError.value =
+            'No hemos podido identificar tu tienda. Vuelve a intentarlo.';
+        return;
+      }
       final result = await _repo.fetchProductsPage(
         storeId: storeId.value,
         page: page,
@@ -333,31 +386,56 @@ class AdminController extends GetxController {
       inventoryProducts.assignAll(result.data);
       inventoryMeta.value = result.meta;
       inventoryCurrentPage.value = page;
+    } on ApiException catch (e) {
+      // Antes se caia a los productos en memoria sin decir nada: con la lista
+      // vacia la pantalla ponia "No se encontraron premios", que es mentira
+      // cuando lo que ha pasado es que el servidor ha fallado.
+      inventarioError.value = e.message;
+      _inventarioDeMemoria(search, category, page);
     } catch (_) {
-      // Si falla, usar los productos ya cargados en memoria
-      final all = products.where((p) {
-        if (search.isNotEmpty &&
-            !p.name.toLowerCase().contains(search.toLowerCase()) &&
-            !p.sku.toLowerCase().contains(search.toLowerCase())) {
-          return false;
-        }
-        if (category != null && category.isNotEmpty && p.category != category) {
-          return false;
-        }
-        return true;
-      }).toList();
-      final start = (page - 1) * 10;
-      final end = (start + 10).clamp(0, all.length);
-      inventoryProducts.assignAll(
-          start < all.length ? all.sublist(start, end) : []);
-      inventoryMeta.value = PageMeta(
-          total: all.length,
-          page: page,
-          lastPage: (all.length / 10).ceil().clamp(1, 9999));
-      inventoryCurrentPage.value = page;
+      inventarioError.value = 'No hemos podido cargar el catálogo.';
+      _inventarioDeMemoria(search, category, page);
     } finally {
       isLoadingInventory.value = false;
     }
+  }
+
+  /// Lo que ya estaba cargado, para no dejar la tabla en blanco cuando el
+  /// servidor falla. El aviso de error va aparte.
+  void _inventarioDeMemoria(String search, String? category, int page) {
+    final all = products.where((p) {
+      if (search.isNotEmpty &&
+          !p.name.toLowerCase().contains(search.toLowerCase()) &&
+          !p.sku.toLowerCase().contains(search.toLowerCase())) {
+        return false;
+      }
+      if (category != null && category.isNotEmpty && p.category != category) {
+        return false;
+      }
+      return true;
+    }).toList();
+    final start = (page - 1) * 10;
+    final end = (start + 10).clamp(0, all.length);
+    inventoryProducts
+        .assignAll(start < all.length ? all.sublist(start, end) : []);
+    inventoryMeta.value = PageMeta(
+        total: all.length,
+        page: page,
+        lastPage: (all.length / 10).ceil().clamp(1, 9999));
+    inventoryCurrentPage.value = page;
+  }
+
+  /// El desplegable de categoria trabaja con nombres y el backend con ids.
+  int? idDeCategoria(String nombre) {
+    if (nombre.isEmpty) return null;
+    final buscado = nombre.trim().toLowerCase();
+    for (final c in categories) {
+      if (c.title.trim().toLowerCase() == buscado ||
+          (c.displayName ?? '').trim().toLowerCase() == buscado) {
+        return c.id;
+      }
+    }
+    return null;
   }
 
   /// Crea el producto en el backend y devuelve el modelo creado (con su id),
@@ -367,8 +445,12 @@ class AdminController extends GetxController {
     _calculateStoreMetrics();
 
     try {
+      // Los nombres son los del contrato de administracion. Mandaba `store`,
+      // `category`, `is_redeemable` y `monetary_price`: el primero es de solo
+      // lectura, asi que el alta respondia 400 ("store_id es requerido"), y los
+      // otros tres no existen y se descartaban en silencio.
       final payload = <String, dynamic>{
-        'store': storeId.value.isEmpty ? null : storeId.value,
+        'store_id': storeId.value.isEmpty ? null : storeId.value,
         'name': product.name,
         'description': product.description,
         'image_url': product.image.startsWith('http') ? product.image : null,
@@ -376,9 +458,8 @@ class AdminController extends GetxController {
         'discount': product.discountPercent,
         'stock': product.stock > 0 ? product.stock : product.quantity,
         'points_required': product.pointsRequired,
-        'is_redeemable': product.isRedeemable,
-        if (product.monetaryPrice > 0) 'monetary_price': product.monetaryPrice,
-        if (product.category.isNotEmpty) 'category': product.category,
+        'redemption_mode': product.redemptionMode,
+        'category_id': product.categoryId ?? idDeCategoria(product.category),
       }..removeWhere((_, v) => v == null);
 
       final created = await _repo.adminCreateProduct(payload);
@@ -420,14 +501,22 @@ class AdminController extends GetxController {
         message: 'El producto fue eliminado correctamente.',
       );
     } on ApiException catch (e) {
-      if (index != -1) { products.insert(index, product); } else { products.add(product); }
+      if (index != -1) {
+        products.insert(index, product);
+      } else {
+        products.add(product);
+      }
       _calculateStoreMetrics();
       CustomSnackBar.showCustomErrorSnackBar(
         title: 'Error al eliminar',
         message: e.message,
       );
     } catch (_) {
-      if (index != -1) { products.insert(index, product); } else { products.add(product); }
+      if (index != -1) {
+        products.insert(index, product);
+      } else {
+        products.add(product);
+      }
       _calculateStoreMetrics();
     }
   }
@@ -499,7 +588,9 @@ class AdminController extends GetxController {
     }
     final now = DateTime.now();
     final dayStart = DateTime(now.year, now.month, now.day);
-    return redemptionCodes.where((v) => v.isRedeemed && v.issuedAt.isAfter(dayStart)).length;
+    return redemptionCodes
+        .where((v) => v.isRedeemed && v.issuedAt.isAfter(dayStart))
+        .length;
   }
 
   int get completedMonthCount {
@@ -508,10 +599,13 @@ class AdminController extends GetxController {
       return (summary['completed_this_month'] as num).toInt();
     }
     final monthStart = DateTime(DateTime.now().year, DateTime.now().month, 1);
-    return redemptionCodes.where((v) => v.isRedeemed && v.issuedAt.isAfter(monthStart)).length;
+    return redemptionCodes
+        .where((v) => v.isRedeemed && v.issuedAt.isAfter(monthStart))
+        .length;
   }
 
-  int get expiredCount => redemptionCodes.where((v) => v.isExpired && !v.isRedeemed).length;
+  int get expiredCount =>
+      redemptionCodes.where((v) => v.isExpired && !v.isRedeemed).length;
 
   int get activePrizesCount {
     final summary = analyticsSummary.value;
@@ -572,7 +666,8 @@ class AdminController extends GetxController {
     // El backend manda `time`. Buscando solo `timestamp` o `created_at` -que
     // no existen en su contrato- la hora salia vacia en todas las lineas.
     final ts = event['time'] ?? event['timestamp'] ?? event['created_at'];
-    final timeLabel = ts != null ? _relativeTime(DateTime.tryParse(ts.toString())) : '';
+    final timeLabel =
+        ts != null ? _relativeTime(DateTime.tryParse(ts.toString())) : '';
 
     String color;
     switch (type) {
@@ -672,14 +767,16 @@ class AdminController extends GetxController {
   List<RedemptionCodeModel> get recentValidRedemptionCodes {
     final cutoff = DateTime.now().subtract(const Duration(days: 90));
     return redemptionCodes
-        .where((v) => v.createdAt.isAfter(cutoff) && !v.isRedeemed && !v.isExpired)
+        .where(
+            (v) => v.createdAt.isAfter(cutoff) && !v.isRedeemed && !v.isExpired)
         .toList();
   }
 
   List<RedemptionCodeModel> get lastMonthValidRedemptionCodes {
     final cutoff = DateTime.now().subtract(const Duration(days: 30));
     return redemptionCodes
-        .where((v) => v.createdAt.isAfter(cutoff) && !v.isRedeemed && !v.isExpired)
+        .where(
+            (v) => v.createdAt.isAfter(cutoff) && !v.isRedeemed && !v.isExpired)
         .toList();
   }
 
@@ -689,10 +786,12 @@ class AdminController extends GetxController {
   List<RedemptionCodeModel> get expiredUnredeemedRedemptionCodes =>
       redemptionCodes.where((v) => v.isExpired && !v.isRedeemed).toList();
 
-  List<RedemptionCodeModel> get favoriteRedemptionCodes =>
-      redemptionCodes.where((v) => favoriteRedemptionCodeIds.contains(v.id)).toList();
+  List<RedemptionCodeModel> get favoriteRedemptionCodes => redemptionCodes
+      .where((v) => favoriteRedemptionCodeIds.contains(v.id))
+      .toList();
 
-  bool isFavorite(String redemptionCodeId) => favoriteRedemptionCodeIds.contains(redemptionCodeId);
+  bool isFavorite(String redemptionCodeId) =>
+      favoriteRedemptionCodeIds.contains(redemptionCodeId);
 
   void toggleFavorite(String redemptionCodeId) {
     if (favoriteRedemptionCodeIds.contains(redemptionCodeId)) {
@@ -718,7 +817,8 @@ class AdminController extends GetxController {
   }
 
   String productNameFor(RedemptionCodeModel redemptionCode) {
-    if (redemptionCode.productName != null && redemptionCode.productName!.isNotEmpty) {
+    if (redemptionCode.productName != null &&
+        redemptionCode.productName!.isNotEmpty) {
       return redemptionCode.productName!;
     }
     return DummyHelper.productNameById(redemptionCode.productId);
@@ -769,7 +869,8 @@ class AdminController extends GetxController {
     if (g['monthly_goal_target'] != null) {
       return (g['monthly_goal_target'] as num).toInt();
     }
-    if (currentStore.monthlyGoalTarget > 0) return currentStore.monthlyGoalTarget;
+    if (currentStore.monthlyGoalTarget > 0)
+      return currentStore.monthlyGoalTarget;
     return 500000;
   }
 
@@ -865,11 +966,13 @@ class AdminController extends GetxController {
         // Recarga la tienda para reflejar la nueva imagen
         await _loadFromBackend();
         CustomSnackBar.showCustomSnackBar(
-            title: 'Portada actualizada', message: 'El banner se subió correctamente.');
+            title: 'Portada actualizada',
+            message: 'El banner se subió correctamente.');
         return true;
       }
     } on ApiException catch (e) {
-      CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
+      CustomSnackBar.showCustomErrorSnackBar(
+          title: 'Error', message: e.message);
     } catch (_) {
       CustomSnackBar.showCustomErrorSnackBar(
           title: 'Error', message: 'No se pudo subir el banner.');
@@ -885,11 +988,13 @@ class AdminController extends GetxController {
       if (url != null) {
         await _loadFromBackend();
         CustomSnackBar.showCustomSnackBar(
-            title: 'Logo actualizado', message: 'El logo se subió correctamente.');
+            title: 'Logo actualizado',
+            message: 'El logo se subió correctamente.');
         return true;
       }
     } on ApiException catch (e) {
-      CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
+      CustomSnackBar.showCustomErrorSnackBar(
+          title: 'Error', message: e.message);
     } catch (_) {
       CustomSnackBar.showCustomErrorSnackBar(
           title: 'Error', message: 'No se pudo subir el logo.');
@@ -949,17 +1054,31 @@ class AdminController extends GetxController {
       inventoryProducts.refresh();
     }
     try {
-      await _repo.adminUpdateProduct(
-          product.id, {'is_published': newState});
+      // El backend lo llama `is_active`. Mandando `is_published` el serializer
+      // lo descartaba sin avisar: la pantalla marcaba el premio como pausado y
+      // en el servidor seguia activo.
+      await _repo.adminUpdateProduct(product.id, {'is_active': newState});
     } on ApiException catch (e) {
       // Revert on failure
-      if (idx != -1) { products[idx].isPublished = !newState; products.refresh(); }
-      if (invIdx != -1) { inventoryProducts[invIdx].isPublished = !newState; inventoryProducts.refresh(); }
+      if (idx != -1) {
+        products[idx].isPublished = !newState;
+        products.refresh();
+      }
+      if (invIdx != -1) {
+        inventoryProducts[invIdx].isPublished = !newState;
+        inventoryProducts.refresh();
+      }
       CustomSnackBar.showCustomErrorSnackBar(
-        title: 'Error', message: e.message);
+          title: 'Error', message: e.message);
     } catch (_) {
-      if (idx != -1) { products[idx].isPublished = !newState; products.refresh(); }
-      if (invIdx != -1) { inventoryProducts[invIdx].isPublished = !newState; inventoryProducts.refresh(); }
+      if (idx != -1) {
+        products[idx].isPublished = !newState;
+        products.refresh();
+      }
+      if (invIdx != -1) {
+        inventoryProducts[invIdx].isPublished = !newState;
+        inventoryProducts.refresh();
+      }
     }
   }
 
@@ -1120,7 +1239,8 @@ class AdminController extends GetxController {
       );
       final rawList = result['results'] ?? result['data'] ?? const [];
       storeOrders.assignAll(rawList is List
-          ? rawList.whereType<Map>()
+          ? rawList
+              .whereType<Map>()
               .map((e) => Map<String, dynamic>.from(e))
               .toList()
           : const []);
@@ -1129,7 +1249,8 @@ class AdminController extends GetxController {
         storeOrdersMeta.value = Map<String, dynamic>.from(rawMeta);
         storeOrdersPage.value = page;
       }
-    } catch (_) {} finally {
+    } catch (_) {
+    } finally {
       isLoadingOrders.value = false;
     }
   }
@@ -1153,10 +1274,10 @@ class AdminController extends GetxController {
       }
     } on ApiException catch (e) {
       CustomSnackBar.showCustomErrorSnackBar(
-        title: 'Error', message: e.message);
+          title: 'Error', message: e.message);
     } catch (_) {
       CustomSnackBar.showCustomErrorSnackBar(
-        title: 'Error', message: 'No se pudo regenerar el PIN.');
+          title: 'Error', message: 'No se pudo regenerar el PIN.');
     } finally {
       isRegeneratingPin.value = false;
     }
@@ -1164,12 +1285,13 @@ class AdminController extends GetxController {
 
   void clearRegeneratedPin() => regeneratedPin.value = '';
 
-
-  Future<Map<String, dynamic>?> reportRedemptionCodeIncident(String redemptionCodeId,
-      {required String reason, String notes = ''}) async {
+  Future<Map<String, dynamic>?> reportRedemptionCodeIncident(
+      String redemptionCodeId,
+      {required String reason,
+      String notes = ''}) async {
     try {
-      final result = await _repo.reportRedemptionCodeIncident(
-          redemptionCodeId, reason: reason, notes: notes);
+      final result = await _repo.reportRedemptionCodeIncident(redemptionCodeId,
+          reason: reason, notes: notes);
       final ticketId = result['ticket_id'];
       CustomSnackBar.showCustomSnackBar(
         title: 'Incidencia reportada',
@@ -1179,10 +1301,11 @@ class AdminController extends GetxController {
       );
       return result.isNotEmpty ? result : null;
     } on ApiException catch (e) {
-      CustomSnackBar.showCustomErrorSnackBar(title: 'Error', message: e.message);
+      CustomSnackBar.showCustomErrorSnackBar(
+          title: 'Error', message: e.message);
     } catch (_) {
       CustomSnackBar.showCustomErrorSnackBar(
-        title: 'Error', message: 'No se pudo reportar la incidencia.');
+          title: 'Error', message: 'No se pudo reportar la incidencia.');
     }
     return null;
   }

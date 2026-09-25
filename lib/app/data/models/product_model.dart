@@ -5,6 +5,7 @@ class ProductModel {
   String name;
   String description;
   String category;
+  int? categoryId;     // el backend escribe por id, no por nombre
   String sku;
   int quantity;
   double originalPrice;
@@ -17,8 +18,11 @@ class ProductModel {
   String storeId;
   String? storeName;
   DateTime? expiryDate;
-  bool isPublished;    // false → "Pausado"
-  bool isRedeemable;   // toggle "¿Canjeable?"
+  bool isPublished;    // false → "Pausado" (el backend lo llama `is_active`)
+  /// Cómo admite puntos este producto: FULL | PARTIAL | NONE.
+  /// El modelo leía un `is_redeemable` que el backend no manda, así que el
+  /// formulario mostraba "canjeable" siempre y guardar no cambiaba nada.
+  String redemptionMode;
   double monetaryPrice; // precio vía Stripe (€), 0 si no aplica
   String type;         // "beneficio" | "descuento" | "carta"
   int salesCount;      // ventas totales (anotado por el backend)
@@ -42,7 +46,8 @@ class ProductModel {
     this.storeName,
     this.expiryDate,
     this.isPublished = true,
-    this.isRedeemable = true,
+    this.redemptionMode = 'PARTIAL',
+    this.categoryId,
     this.monetaryPrice = 0,
     this.type = 'descuento',
     this.salesCount = 0,
@@ -58,6 +63,9 @@ class ProductModel {
   }
 
   double get price => discountPrice;
+
+  /// Si admite puntos de alguna forma.
+  bool get isRedeemable => redemptionMode != 'NONE';
 
   /// Estado derivado para mostrar en tablas de la UI.
   String get statusLabel {
@@ -79,7 +87,10 @@ class ProductModel {
       image: (json['image_url'] ?? json['image'] ?? '').toString(),
       name: (json['name'] ?? '').toString(),
       description: (json['description'] ?? '').toString(),
-      category: (json['category'] ?? json['category_name'] ?? '').toString(),
+      category: _nombreAnidado(json['category']) ??
+          (json['category_name'] ?? '').toString(),
+      categoryId: _idAnidado(json['category']) ??
+          (json['category_id'] is int ? json['category_id'] as int : null),
       sku: (json['sku'] ?? '').toString(),
       stock: json['stock'] is int
           ? json['stock'] as int
@@ -99,11 +110,15 @@ class ProductModel {
           : int.tryParse(
                   '${json['points_required'] ?? json['points_value']}') ??
               0,
-      storeId: (json['store_id'] ?? json['store'] ?? '').toString(),
+      // `store` llega anidado ({id, name, ...}); pasarlo por `toString()`
+      // dejaba el id como "{id: 1, name: ...}".
+      storeId: (json['store_id'] ?? _idAnidado(json['store']) ?? json['store'] ?? '')
+          .toString(),
       storeName: json['store_name']?.toString(),
       expiryDate: _parseDate(json['expiry_date'] ?? json['expires_at']),
-      isPublished: json['is_published'] as bool? ?? true,
-      isRedeemable: json['is_redeemable'] as bool? ?? true,
+      isPublished: (json['is_active'] ?? json['is_published']) as bool? ?? true,
+      redemptionMode:
+          (json['redemption_mode'] ?? 'PARTIAL').toString().toUpperCase(),
       // El backend llama a esto `price`. Leyendo `monetary_price` -que no
       // existe en su contrato- el campo salia siempre a 0,00 en el
       // formulario de edicion aunque el producto tuviera precio.
@@ -116,6 +131,20 @@ class ProductModel {
     );
   }
 
+  /// El serializer de administración devuelve `category` y `store` como
+  /// objetos. Estos dos sacan el nombre y el id sin reventar si llega plano.
+  static String? _nombreAnidado(dynamic v) {
+    if (v is Map) {
+      return (v['display_name'] ?? v['name'] ?? '').toString();
+    }
+    return v == null ? null : v.toString();
+  }
+
+  static int? _idAnidado(dynamic v) {
+    if (v is Map) return v['id'] is int ? v['id'] as int : int.tryParse('${v['id']}');
+    return null;
+  }
+
   static DateTime? _parseDate(dynamic v) {
     if (v == null) return null;
     return DateTime.tryParse(v.toString());
@@ -126,6 +155,7 @@ class ProductModel {
         'name': name,
         'description': description,
         'image_url': image,
+        // `price` es el campo que acepta el backend al crear y editar.
         'price': originalPrice,
         'discount': discountPercent,
         'final_price': discountPrice,
@@ -134,10 +164,9 @@ class ProductModel {
         'review_count': reviewCount,
         'store_id': storeId,
         'store_name': storeName,
-        'is_published': isPublished,
-        'is_redeemable': isRedeemable,
-        // `price` es el campo que acepta el backend al crear y editar.
-        'price': monetaryPrice,
+        'is_active': isPublished,
+        'redemption_mode': redemptionMode,
+        if (categoryId != null) 'category_id': categoryId,
         'type': type,
         if (expiryDate != null) 'expiry_date': expiryDate!.toIso8601String(),
       };
