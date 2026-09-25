@@ -6,6 +6,7 @@ class ProductModel {
   String description;
   String category;
   int? categoryId;     // el backend escribe por id, no por nombre
+  String brand;        // quien lo fabrica o lo firma
   String sku;
   int quantity;
   double originalPrice;
@@ -33,6 +34,7 @@ class ProductModel {
     required this.description,
     required this.category,
     required this.sku,
+    this.brand = '',
     required this.quantity,
     required this.originalPrice,
     required this.discountPrice,
@@ -80,6 +82,7 @@ class ProductModel {
           (json['category_name'] ?? '').toString(),
       categoryId: _idAnidado(json['category']) ??
           (json['category_id'] is int ? json['category_id'] as int : null),
+      brand: (json['brand'] ?? '').toString(),
       sku: (json['sku'] ?? '').toString(),
       stock: json['stock'] is int
           ? json['stock'] as int
@@ -150,6 +153,7 @@ class ProductModel {
         'is_active': isPublished,
         'redemption_mode': redemptionMode,
         if (categoryId != null) 'category_id': categoryId,
+        'brand': brand,
         'type': type,
       };
 

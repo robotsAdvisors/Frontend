@@ -467,6 +467,7 @@ class AdminController extends GetxController {
         'points_required': product.pointsRequired,
         'redemption_mode': product.redemptionMode,
         'category_id': product.categoryId ?? idDeCategoria(product.category),
+        if (product.brand.isNotEmpty) 'brand': product.brand,
       }..removeWhere((_, v) => v == null);
 
       final created = await _repo.adminCreateProduct(payload);

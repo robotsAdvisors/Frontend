@@ -37,7 +37,6 @@ class _AddProductViewState extends State<AddProductView> {
 
   String? _selectedCategory;
   bool _isActive = true;
-  bool _isFeatured = false;
   bool _isSaving = false;
   int _stock = 100;
   XFile? _selectedImage;
@@ -77,11 +76,11 @@ class _AddProductViewState extends State<AddProductView> {
   double get _marketStrength => (_discountPercent / 100).clamp(0.0, 1.0);
 
   String get _marketLabel {
-    if (_discountPercent < 20) return 'Low Value';
-    if (_discountPercent < 40) return 'Fair Deal';
-    if (_discountPercent < 60) return 'Good Deal';
-    if (_discountPercent < 80) return 'Great Deal';
-    return 'Amazing Deal';
+    if (_discountPercent < 20) return 'Poco valor';
+    if (_discountPercent < 40) return 'Aceptable';
+    if (_discountPercent < 60) return 'Buena oferta';
+    if (_discountPercent < 80) return 'Muy buena oferta';
+    return 'Oferta excelente';
   }
 
   Color get _marketColor {
@@ -121,6 +120,10 @@ class _AddProductViewState extends State<AddProductView> {
         // solo lectura y se descartaba sin avisar).
         if (_ctrl.idDeCategoria(_selectedCategory ?? '') != null)
           'category_id': _ctrl.idDeCategoria(_selectedCategory ?? ''),
+        // La marca y el interruptor de publicado se rellenaban y no se
+        // mandaban: cambiarlos aqui no hacia nada.
+        'brand': _brandCtrl.text.trim(),
+        'is_active': _isActive,
         // Solo se conserva la imagen actual si NO se eligió una nueva (que se
         // sube aparte con el product_id más abajo).
         if (_selectedImage == null && _imageUrlCtrl.text.trim().isNotEmpty)
@@ -142,6 +145,8 @@ class _AddProductViewState extends State<AddProductView> {
         discountPercent: discount,
         stock: _stock,
         storeId: _ctrl.storeId.value.isNotEmpty ? _ctrl.storeId.value : 'store_1',
+        brand: _brandCtrl.text.trim(),
+        isPublished: _isActive,
       );
       final created = await _ctrl.addProduct(product);
       productId = created?.id;
@@ -194,17 +199,17 @@ class _AddProductViewState extends State<AddProductView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                _editingProduct != null ? 'Edit Reward Product' : 'Add New Reward Product',
+                _editingProduct != null ? 'Editar premio' : 'Nuevo premio',
                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Gris.c900),
               ),
               RichText(
                 text: TextSpan(
                   style: const TextStyle(fontSize: 11),
                   children: [
-                    const TextSpan(text: 'Inventory', style: TextStyle(color: Gris.c500)),
+                    const TextSpan(text: 'Catálogo', style: TextStyle(color: Gris.c500)),
                     const TextSpan(text: ' / ', style: TextStyle(color: Gris.c500)),
                     TextSpan(
-                      text: _editingProduct != null ? 'Edit Product' : 'New Product',
+                      text: _editingProduct != null ? 'Editar premio' : 'Nuevo premio',
                       style: const TextStyle(color: _purple, fontWeight: FontWeight.w600),
                     ),
                   ],
@@ -219,7 +224,7 @@ class _AddProductViewState extends State<AddProductView> {
               side: const BorderSide(color: Color(0xFFDDDDDD)),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             ),
-            child: const Text('Cancel', style: TextStyle(color: Gris.c500, fontSize: 13)),
+            child: const Text('Cancelar', style: TextStyle(color: Gris.c500, fontSize: 13)),
           ),
           const SizedBox(width: 8),
           ElevatedButton(
@@ -232,7 +237,7 @@ class _AddProductViewState extends State<AddProductView> {
             child: _isSaving
                 ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                 : Text(
-                    _editingProduct != null ? 'Update Product' : 'Save Product',
+                    _editingProduct != null ? 'Guardar cambios' : 'Guardar premio',
                     style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
                   ),
           ),
@@ -279,15 +284,15 @@ class _AddProductViewState extends State<AddProductView> {
   Widget _basicInfoCard() {
     return _card(
       icon: Icons.info_outline,
-      title: 'Basic Information',
+      title: 'Datos básicos',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _label('Product Name'),
+          _label('Nombre del premio'),
           const SizedBox(height: 6),
           _field(
             controller: _nameCtrl,
-            hint: 'e.g. Premium Coffee Redemption Code',
+            hint: 'Ej. Café premium de regalo',
           ),
           const SizedBox(height: 16),
           Row(
@@ -296,7 +301,7 @@ class _AddProductViewState extends State<AddProductView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _label('Category'),
+                    _label('Categoría'),
                     const SizedBox(height: 6),
                     Obx(() {
                       final cats = _ctrl.categories
@@ -305,10 +310,10 @@ class _AddProductViewState extends State<AddProductView> {
                           .toList();
                       return DropdownButtonFormField<String>(
                         value: _selectedCategory,
-                        hint: const Text('Select category', style: TextStyle(fontSize: 13, color: Gris.c500)),
+                        hint: const Text('Elige una categoría', style: TextStyle(fontSize: 13, color: Gris.c500)),
                         decoration: _inputDecoration(),
                         items: cats.isEmpty
-                            ? [const DropdownMenuItem(value: 'Other', child: Text('Other'))]
+                            ? [const DropdownMenuItem(value: 'Otra', child: Text('Otra'))]
                             : cats.map((c) => DropdownMenuItem(value: c, child: Text(c, style: const TextStyle(fontSize: 13)))).toList(),
                         onChanged: (v) => setState(() => _selectedCategory = v),
                       );
@@ -321,20 +326,20 @@ class _AddProductViewState extends State<AddProductView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _label('Brand / Partner'),
+                    _label('Marca'),
                     const SizedBox(height: 6),
-                    _field(controller: _brandCtrl, hint: 'Partner Name'),
+                    _field(controller: _brandCtrl, hint: 'Quién lo fabrica o lo firma'),
                   ],
                 ),
               ),
             ],
           ),
           const SizedBox(height: 16),
-          _label('Description'),
+          _label('Descripción'),
           const SizedBox(height: 6),
           _field(
             controller: _descCtrl,
-            hint: 'Describe the reward and how to redeem it...',
+            hint: 'Cuenta en qué consiste el premio y cómo se canjea...',
             maxLines: 4,
           ),
         ],
@@ -345,7 +350,7 @@ class _AddProductViewState extends State<AddProductView> {
   Widget _rewardDetailsCard() {
     return _card(
       icon: Icons.card_giftcard_outlined,
-      title: 'Reward Details',
+      title: 'Detalles del premio',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -355,7 +360,7 @@ class _AddProductViewState extends State<AddProductView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _label('Point Value'),
+                    _label('Coste en puntos'),
                     const SizedBox(height: 6),
                     TextField(
                       controller: _pointValueCtrl,
@@ -377,7 +382,7 @@ class _AddProductViewState extends State<AddProductView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _label('Original Price (\$)'),
+                    _label('Precio original (€)'),
                     const SizedBox(height: 6),
                     _field(
                       controller: _originalPriceCtrl,
@@ -393,7 +398,7 @@ class _AddProductViewState extends State<AddProductView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _label('Discount Value (%)'),
+                    _label('Descuento (%)'),
                     const SizedBox(height: 6),
                     GestureDetector(
                       onTap: () => _showDiscountPicker(),
@@ -406,7 +411,7 @@ class _AddProductViewState extends State<AddProductView> {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          '${_discountPercent.toStringAsFixed(0)}% Worth',
+                          '${_discountPercent.toStringAsFixed(0)}% de descuento',
                           style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
                         ),
                       ),
@@ -424,7 +429,7 @@ class _AddProductViewState extends State<AddProductView> {
                   children: [
                     Row(
                       children: [
-                        const Text('MARKET VALUE STRENGTH',
+                        const Text('ATRACTIVO DE LA OFERTA',
                             style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Gris.c500, letterSpacing: 0.8)),
                         const Spacer(),
                         Text(_marketLabel,
@@ -452,7 +457,7 @@ class _AddProductViewState extends State<AddProductView> {
   Widget _inventorySettingsCard() {
     return _card(
       icon: Icons.inventory_2_outlined,
-      title: 'Inventory & Settings',
+      title: 'Existencias y ajustes',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -463,7 +468,7 @@ class _AddProductViewState extends State<AddProductView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _label('Stock Level'),
+                    _label('Unidades disponibles'),
                     const SizedBox(height: 6),
                     Container(
                       height: 48,
@@ -492,7 +497,7 @@ class _AddProductViewState extends State<AddProductView> {
             ],
           ),
           const SizedBox(height: 16),
-          _label('Store Branches'),
+          _label('Establecimientos'),
           const SizedBox(height: 6),
           Wrap(
               spacing: 8,
@@ -512,7 +517,7 @@ class _AddProductViewState extends State<AddProductView> {
                       children: [
                         Icon(Icons.add, size: 14, color: _purple),
                         SizedBox(width: 4),
-                        Text('Add Branch', style: TextStyle(fontSize: 12, color: _purple, fontWeight: FontWeight.w500)),
+                        Text('Añadir', style: TextStyle(fontSize: 12, color: _purple, fontWeight: FontWeight.w500)),
                       ],
                     ),
                   ),
@@ -562,7 +567,6 @@ class _AddProductViewState extends State<AddProductView> {
         const SizedBox(height: 16),
         _visibilityCard(),
         const SizedBox(height: 16),
-        _suggestionsCard(),
       ],
     );
   }
@@ -570,7 +574,7 @@ class _AddProductViewState extends State<AddProductView> {
   Widget _mediaCard() {
     return _card(
       icon: Icons.image_outlined,
-      title: 'Media',
+      title: 'Imagen',
       child: Column(
         children: [
           // Image preview — priority: local picked > remote URL
@@ -680,9 +684,9 @@ class _AddProductViewState extends State<AddProductView> {
       children: [
         Icon(Icons.cloud_upload_outlined, size: 32, color: Gris.c400),
         const SizedBox(height: 8),
-        Text('Drop image here or click',
+        Text('Arrastra una imagen o haz clic',
             style: TextStyle(fontSize: 12, color: Gris.c500)),
-        Text('PNG, JPG (Max 5MB)',
+        Text('PNG o JPG, máx. 5 MB',
             style: TextStyle(fontSize: 10, color: Gris.c400)),
       ],
     );
@@ -691,21 +695,14 @@ class _AddProductViewState extends State<AddProductView> {
   Widget _visibilityCard() {
     return _card(
       icon: Icons.visibility_outlined,
-      title: 'Visibility',
+      title: 'Visibilidad',
       child: Column(
         children: [
           _toggleRow(
-            label: 'Active Status',
-            subtitle: 'Product visible to users',
+            label: 'Publicado',
+            subtitle: 'Se ve en la app',
             value: _isActive,
             onChanged: (v) => setState(() => _isActive = v),
-          ),
-          const Divider(height: 24),
-          _toggleRow(
-            label: 'Featured Product',
-            subtitle: 'Highlight on homepage',
-            value: _isFeatured,
-            onChanged: (v) => setState(() => _isFeatured = v),
           ),
         ],
       ),
@@ -738,39 +735,6 @@ class _AddProductViewState extends State<AddProductView> {
       ],
     );
   }
-
-  Widget _suggestionsCard() {
-    final pts = int.tryParse(_pointValueCtrl.text) ?? 500;
-    final suggested = (pts * 0.9).toInt();
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Violeta.c50,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: _purpleLight),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: const [
-              Icon(Icons.auto_awesome, size: 16, color: _purple),
-              SizedBox(width: 6),
-              Text('Smart Suggestions',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: _purple)),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Based on similar rewards, a point value of $suggested pts might increase redemption rates by 12%.',
-            style: const TextStyle(fontSize: 12, color: Gris.c600),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // ─── HELPERS ─────────────────────────────────────────────────────────────────
 
   Widget _card({required IconData icon, required String title, required Widget child}) {
     return Container(
@@ -846,7 +810,7 @@ class _AddProductViewState extends State<AddProductView> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Discount Value (%)'),
+        title: const Text('Descuento (%)'),
         content: TextField(
           controller: ctrl,
           keyboardType: TextInputType.number,
@@ -854,7 +818,7 @@ class _AddProductViewState extends State<AddProductView> {
           decoration: _inputDecoration(hint: '0-100'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancelar')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: _purple, foregroundColor: Colors.white,),
             onPressed: () {
@@ -862,7 +826,7 @@ class _AddProductViewState extends State<AddProductView> {
               setState(() => _discountCtrl.text = v.clamp(0, 100).toStringAsFixed(0));
               Navigator.of(ctx).pop();
             },
-            child: const Text('Apply'),
+            child: const Text('Aplicar'),
           ),
         ],
       ),
@@ -888,14 +852,14 @@ class _AddProductViewState extends State<AddProductView> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Image URL'),
+        title: const Text('URL de la imagen'),
         content: TextField(
           controller: ctrl,
           autofocus: true,
           decoration: _inputDecoration(hint: 'https://example.com/image.jpg'),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancelar')),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: _purple, foregroundColor: Colors.white,),
             onPressed: () {
@@ -906,7 +870,7 @@ class _AddProductViewState extends State<AddProductView> {
               });
               Navigator.of(ctx).pop();
             },
-            child: const Text('Apply'),
+            child: const Text('Aplicar'),
           ),
         ],
       ),

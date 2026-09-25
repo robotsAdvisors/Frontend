@@ -165,6 +165,13 @@ void main() {
       expect(p.statusLabel, 'Pausado');
     });
 
+    test('la marca se lee y se devuelve', () {
+      final p = ProductModel.fromJson({'id': 1, 'name': 'x', 'brand': 'Logitech'});
+      expect(p.brand, 'Logitech');
+      expect(p.toJson()['brand'], 'Logitech');
+      expect(ProductModel.fromJson({'id': 1, 'name': 'x'}).brand, '');
+    });
+
     test('toJson usa los nombres que el backend acepta', () {
       final j = ProductModel.fromJson({
         'id': 1,

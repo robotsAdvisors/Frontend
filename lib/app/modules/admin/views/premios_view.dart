@@ -46,6 +46,7 @@ class _PremiosViewState extends State<PremiosView> {
 
   // Panel form controllers
   final _nameCtrl = TextEditingController();
+  final _marcaCtrl = TextEditingController();
   final _descCtrl = TextEditingController();
   final _stockCtrl = TextEditingController(text: '0');
   final _ptsCtrl = TextEditingController(text: '0');
@@ -84,6 +85,7 @@ class _PremiosViewState extends State<PremiosView> {
   @override
   void dispose() {
     _nameCtrl.dispose();
+    _marcaCtrl.dispose();
     _descCtrl.dispose();
     _stockCtrl.dispose();
     _ptsCtrl.dispose();
@@ -101,6 +103,7 @@ class _PremiosViewState extends State<PremiosView> {
     _ptsCtrl.text = '0';
     _priceCtrl.text = '0.00';
     _imageUrlCtrl.clear();
+    _marcaCtrl.clear();
     _panelCategory = null;
     _modoPuntos = 'PARTIAL';
     _selectedImage = null;
@@ -117,6 +120,7 @@ class _PremiosViewState extends State<PremiosView> {
     // `monetaryPrice` sale ahora de `price`, el campo de verdad.
     _priceCtrl.text = p.monetaryPrice.toStringAsFixed(2);
     _imageUrlCtrl.text = p.image;
+    _marcaCtrl.text = p.brand;
     _panelCategory = p.category.isNotEmpty ? p.category : null;
     _modoPuntos = p.redemptionMode;
     _selectedImage = null;
@@ -179,6 +183,7 @@ class _PremiosViewState extends State<PremiosView> {
           if (price > 0) 'price': price,
           if (imageUrl.isNotEmpty) 'image_url': imageUrl,
           'redemption_mode': _modoPuntos,
+          'brand': _marcaCtrl.text.trim(),
           if (_ctrl.idDeCategoria(_panelCategory ?? '') != null)
             'category_id': _ctrl.idDeCategoria(_panelCategory ?? ''),
         };
@@ -198,6 +203,7 @@ class _PremiosViewState extends State<PremiosView> {
           pointsRequired: pts,
           redemptionMode: _modoPuntos,
           categoryId: _ctrl.idDeCategoria(_panelCategory ?? ''),
+          brand: _marcaCtrl.text.trim(),
           monetaryPrice: price,
         );
         await _ctrl.addProduct(product);
@@ -564,13 +570,30 @@ class _PremiosViewState extends State<PremiosView> {
             child: Padding(
               // Sin esto el nombre arrancaba pegado a la miniatura.
               padding: const EdgeInsets.only(left: 4, right: 16),
-              child: Text(p.name,
-                  style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Gris.c900),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(p.name,
+                      style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Gris.c900),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis),
+                  // La marca, debajo: no cabe una columna propia y aqui es
+                  // donde se busca.
+                  if (p.brand.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(p.brand,
+                          style: const TextStyle(
+                              fontSize: 12, color: Gris.c500),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis),
+                    ),
+                ],
+              ),
             ),
           ),
           // Category
@@ -844,6 +867,11 @@ class _PremiosViewState extends State<PremiosView> {
                     const SizedBox(height: 16),
                     // Image upload area
                     _imageUploadArea(),
+                    const SizedBox(height: 16),
+                    _panelLabel('Marca'),
+                    const SizedBox(height: 6),
+                    _panelTextField(_marcaCtrl,
+                        hint: 'Quién lo fabrica o lo firma'),
                     const SizedBox(height: 16),
                     Row(
                       children: [
