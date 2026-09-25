@@ -154,6 +154,39 @@ class MarketplaceRepository {
     }
   }
 
+  /// GET /marketplace/admin/products/ — el catálogo TAL COMO LO GESTIONA su
+  /// tienda, pausados incluidos.
+  ///
+  /// El panel leía el catálogo público, que solo sirve productos activos: al
+  /// pausar un premio desaparecía de la pantalla del propio tendero, que se
+  /// quedaba sin forma de volver a activarlo. El filtro "Pausados" no podía
+  /// enseñar nada nunca.
+  ///
+  /// No se reutiliza [fetchProductsPage] porque esa la usa tambien la vista de
+  /// cliente, que no debe ver lo inactivo ni tiene permiso de administración.
+  Future<Paginated<ProductModel>> fetchProductosDeGestion({
+    String? storeId,
+    String? search,
+    int? page,
+    int? pageSize,
+    String? ordering,
+  }) async {
+    return _fetchPage(
+      url: ApiConfig.adminProducts,
+      page: page,
+      pageSize: pageSize,
+      query: {
+        if (storeId != null && storeId.isNotEmpty) 'store_id': storeId,
+        if (search != null && search.isNotEmpty) 'search': search,
+        // Se manda siempre. El catalogo publico ignoraba `ordering` y ordenaba
+        // por id pasara lo que pasara, asi que el selector "Nombre A-Z" del
+        // panel era decorativo; este endpoint si lo respeta.
+        if (ordering != null && ordering.isNotEmpty) 'ordering': ordering,
+      },
+      fromJson: ProductModel.fromJson,
+    );
+  }
+
   /// Versión paginada de [fetchStores] que devuelve modelos tipados.
   Future<Paginated<StoreModel>> fetchStoresPage({
     String? search,

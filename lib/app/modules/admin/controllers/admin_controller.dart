@@ -382,12 +382,13 @@ class AdminController extends GetxController {
             'No hemos podido identificar tu tienda. Vuelve a intentarlo.';
         return;
       }
-      final result = await _repo.fetchProductsPage(
+      // El catalogo de gestion, no el publico: aqui tienen que verse tambien
+      // los pausados, o el tendero no puede reactivarlos.
+      final result = await _repo.fetchProductosDeGestion(
         storeId: storeId.value,
         page: page,
         pageSize: 10,
         search: search.isNotEmpty ? search : null,
-        categoryName: category,
         ordering: ordering,
       );
       inventoryProducts.assignAll(result.data);

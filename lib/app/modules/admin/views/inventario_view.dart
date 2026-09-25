@@ -168,7 +168,7 @@ class _InventarioViewState extends State<InventarioView> {
       return Row(children: [
         Expanded(child: _statCard(
           icon: Icons.inventory_2_outlined, color: _purple, iconBg: _purpleLight,
-          label: 'Productos', value: '$total',
+          label: 'Publicados', value: '$total',
         )),
         const SizedBox(width: 12),
         Expanded(child: _statCard(
@@ -178,7 +178,7 @@ class _InventarioViewState extends State<InventarioView> {
         const SizedBox(width: 12),
         Expanded(child: _statCard(
           icon: Icons.schedule_outlined, color: _amber, iconBg: Estado.avisoSuave,
-          label: 'Pendientes', value: '$pending',
+          label: 'Pausados', value: '$pending',
         )),
         const SizedBox(width: 12),
         Expanded(child: _statCard(
