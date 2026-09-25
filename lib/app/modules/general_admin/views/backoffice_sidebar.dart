@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../../config/theme/app_tokens.dart';
+import '../../../components/barra_lateral.dart';
 import '../../../data/services/auth_service.dart';
 import '../../../routes/app_pages.dart';
 import '../controllers/general_admin_controller.dart';
@@ -28,9 +29,6 @@ class BackofficeSidebar extends StatelessWidget {
   /// tickets | clientes | configuracion_puntos.
   final String current;
 
-  /// 236 dejaba 'Puntos de clientes' cortado. Un menu que corta el nombre
-  /// de la pantalla a la que lleva no sirve de menu.
-  static const double ancho = 256;
 
   /// El menu, por bloques.
   ///
@@ -73,85 +71,41 @@ class BackofficeSidebar extends StatelessWidget {
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
 
-    return Container(
-      width: ancho,
-      decoration: BoxDecoration(
-        color: tema.cardColor,
-        border: Border(right: BorderSide(color: tema.dividerColor)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const _Marca(),
-          Divider(height: 1, color: tema.dividerColor),
-          const _FichaUsuario(),
-          Divider(height: 1, color: tema.dividerColor),
-          Expanded(
-            child: ListView(
-              padding: EdgeInsets.symmetric(vertical: Hueco.sm),
-              children: [
-                for (final bloque in _bloques) ...[
-                  _Rotulo(bloque.titulo),
-                  for (final item in bloque.items)
-                    _ItemMenu(item: item, activo: item.key == current),
-                  SizedBox(height: Hueco.sm),
-                ],
+    return ArmazonBarra(
+      children: [
+        MarcaBarra(
+          icono: Icons.local_parking_rounded,
+          titulo: Text('LetDem',
+              style: tema.textTheme.titleLarge?.copyWith(height: 1.1)),
+          subtitulo: Text('Backoffice', style: tema.textTheme.bodySmall),
+        ),
+        Divider(height: 1, color: tema.dividerColor),
+        const _FichaUsuario(),
+        Divider(height: 1, color: tema.dividerColor),
+        Expanded(
+          child: ListView(
+            padding: EdgeInsets.symmetric(vertical: Hueco.sm),
+            children: [
+              for (final bloque in _bloques) ...[
+                RotuloBloque(bloque.titulo),
+                for (final item in bloque.items)
+                  ItemBarra(
+                    icono: item.icon,
+                    etiqueta: item.label,
+                    activo: item.key == current,
+                    onTap: () => Get.toNamed(item.route),
+                  ),
+                SizedBox(height: Hueco.sm),
               ],
-            ),
+            ],
           ),
-          Divider(height: 1, color: tema.dividerColor),
-          const _Salir(),
-        ],
-      ),
-    );
-  }
-}
-
-// ── La marca ─────────────────────────────────────────────────────────────────
-
-class _Marca extends StatelessWidget {
-  const _Marca();
-
-  @override
-  Widget build(BuildContext context) {
-    final tema = Theme.of(context);
-
-    return Padding(
-      padding: EdgeInsets.all(Hueco.md),
-      child: Row(
-        children: [
-          Container(
-            width: 32.w,
-            height: 32.w,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              // El unico violeta lleno de toda la barra. Si el logotipo, el
-              // item activo y los avisos fueran igual de violentos de color, no
-              // destacaria ninguno.
-              gradient: const LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Violeta.c500, Violeta.c700],
-              ),
-              borderRadius: BorderRadius.circular(Curva.xs),
-            ),
-            child: Icon(Icons.local_parking_rounded,
-                size: 19.sp, color: Colors.white),
-          ),
-          SizedBox(width: Hueco.xs),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('LetDem',
-                    style: tema.textTheme.titleLarge?.copyWith(height: 1.1)),
-                Text('Backoffice', style: tema.textTheme.bodySmall),
-              ],
-            ),
-          ),
-        ],
-      ),
+        ),
+        Divider(height: 1, color: tema.dividerColor),
+        SalirBarra(onTap: () async {
+          await AuthService.signOut();
+          Get.offAllNamed(Routes.LOGIN);
+        }),
+      ],
     );
   }
 }
@@ -191,18 +145,14 @@ class _FichaUsuario extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      nombre,
-                      style: tema.textTheme.labelLarge
-                          ?.copyWith(fontSize: 13.sp, height: 1.2),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    Text(
-                      'Superadministrador',
-                      style:
-                          tema.textTheme.bodySmall?.copyWith(fontSize: 11.sp),
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                    Text(nombre,
+                        style: tema.textTheme.labelLarge
+                            ?.copyWith(fontSize: 13.sp, height: 1.2),
+                        overflow: TextOverflow.ellipsis),
+                    Text('Superadministrador',
+                        style:
+                            tema.textTheme.bodySmall?.copyWith(fontSize: 11.sp),
+                        overflow: TextOverflow.ellipsis),
                   ],
                 ),
               ),
@@ -222,174 +172,6 @@ class _FichaUsuario extends StatelessWidget {
               ? 'SA'
               : c.currentUserInitials.value,
         ));
-  }
-}
-
-// ── El rotulo de cada bloque ─────────────────────────────────────────────────
-
-class _Rotulo extends StatelessWidget {
-  const _Rotulo(this.texto);
-
-  final String texto;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.fromLTRB(Hueco.md, Hueco.xs, Hueco.md, Hueco.xxs),
-      child: Text(
-        texto.toUpperCase(),
-        style: Theme.of(context).textTheme.labelSmall,
-      ),
-    );
-  }
-}
-
-// ── Un enlace del menu ───────────────────────────────────────────────────────
-
-/// Con estado al pasar el raton y una barrita a la izquierda cuando esta
-/// activo.
-///
-/// La barrita hace mas de lo que parece: el fondo violeta suave por si solo se
-/// pierde en una pantalla que ya tenga violeta, y una marca pegada al borde
-/// esta siempre en el mismo sitio.
-class _ItemMenu extends StatefulWidget {
-  const _ItemMenu({required this.item, required this.activo});
-
-  final _Nav item;
-  final bool activo;
-
-  @override
-  State<_ItemMenu> createState() => _ItemMenuState();
-}
-
-class _ItemMenuState extends State<_ItemMenu> {
-  bool _encima = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final tema = Theme.of(context);
-    final activo = widget.activo;
-    final acento = tema.colorScheme.primary;
-
-    final colorTexto = activo
-        ? acento
-        : (_encima
-            ? tema.textTheme.titleLarge?.color
-            : tema.textTheme.bodyMedium?.color);
-
-    return MouseRegion(
-      cursor: activo ? SystemMouseCursors.basic : SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _encima = true),
-      onExit: (_) => setState(() => _encima = false),
-      child: GestureDetector(
-        onTap: activo ? null : () => Get.toNamed(widget.item.route),
-        child: AnimatedContainer(
-          duration: Duracion.rapida,
-          margin: EdgeInsets.symmetric(horizontal: Hueco.xs, vertical: 1.h),
-          padding: EdgeInsets.symmetric(horizontal: Hueco.xs, vertical: 9.h),
-          decoration: BoxDecoration(
-            color: activo
-                ? tema.colorScheme.primaryContainer
-                : (_encima
-                    ? tema.colorScheme.surfaceContainerLow
-                    : Colors.transparent),
-            borderRadius: BorderRadius.circular(Curva.xs),
-          ),
-          child: Row(
-            children: [
-              // La barrita del activo. Ocupa sitio siempre, activo o no, para
-              // que el texto no salte al cambiar de pantalla.
-              AnimatedContainer(
-                duration: Duracion.rapida,
-                width: 3.w,
-                height: 16.h,
-                decoration: BoxDecoration(
-                  color: activo ? acento : Colors.transparent,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              SizedBox(width: Hueco.xs),
-              Icon(
-                widget.item.icon,
-                size: 18.sp,
-                color: activo ? acento : tema.iconTheme.color,
-              ),
-              SizedBox(width: Hueco.xs),
-              Expanded(
-                child: Text(
-                  widget.item.label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: tema.textTheme.bodyMedium?.copyWith(
-                    fontSize: 13.sp,
-                    fontWeight: activo ? FontWeight.w700 : FontWeight.w500,
-                    color: colorTexto,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-// ── Salir ────────────────────────────────────────────────────────────────────
-
-class _Salir extends StatefulWidget {
-  const _Salir();
-
-  @override
-  State<_Salir> createState() => _SalirState();
-}
-
-class _SalirState extends State<_Salir> {
-  bool _encima = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final tema = Theme.of(context);
-    final claro = tema.brightness == Brightness.light;
-    final rojo = claro ? Estado.error : Estado.errorOscuro;
-
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _encima = true),
-      onExit: (_) => setState(() => _encima = false),
-      child: GestureDetector(
-        onTap: () async {
-          await AuthService.signOut();
-          Get.offAllNamed(Routes.LOGIN);
-        },
-        child: AnimatedContainer(
-          duration: Duracion.rapida,
-          margin: EdgeInsets.all(Hueco.xs),
-          padding: EdgeInsets.symmetric(horizontal: Hueco.sm, vertical: 10.h),
-          decoration: BoxDecoration(
-            color: _encima
-                ? (claro ? Estado.errorSuave : Estado.errorSuaveOscuro)
-                : Colors.transparent,
-            borderRadius: BorderRadius.circular(Curva.xs),
-          ),
-          child: Row(
-            children: [
-              Icon(Icons.logout_rounded,
-                  size: 17.sp, color: _encima ? rojo : tema.iconTheme.color),
-              SizedBox(width: Hueco.xs),
-              Text(
-                'Cerrar sesión',
-                style: tema.textTheme.bodyMedium?.copyWith(
-                  fontSize: 13.sp,
-                  fontWeight: FontWeight.w600,
-                  color: _encima ? rojo : tema.textTheme.bodyMedium?.color,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }
 

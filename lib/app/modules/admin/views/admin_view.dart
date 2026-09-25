@@ -7,6 +7,7 @@ import '../../../routes/app_pages.dart';
 import '../controllers/admin_controller.dart';
 import '../../../../config/theme/app_tokens.dart';
 import '../../../components/panel_ui.dart';
+import 'store_sidebar.dart';
 
 class AdminView extends StatefulWidget {
   const AdminView({Key? key}) : super(key: key);
@@ -41,7 +42,11 @@ class _AdminViewState extends State<AdminView> {
       backgroundColor: _bg,
       body: Row(
         children: [
-          _sidebar(context),
+          StoreSidebar(
+            actual: 'inicio',
+            onNuevoCanje: () => _showValidateRedemptionCodeDialog(context),
+            onCerrarSesion: () => _confirmLogout(context),
+          ),
           Expanded(child: _mainArea(context)),
         ],
       ),
@@ -49,169 +54,6 @@ class _AdminViewState extends State<AdminView> {
   }
 
   // ─── SIDEBAR ─────────────────────────────────────────────────────────────────
-
-  Widget _sidebar(BuildContext context) {
-    return Container(
-      width: 220,
-      color: Colors.white,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 24, 16, 20),
-            child: Row(
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: _purple,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(Icons.store, color: Colors.white, size: 22),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // storeId.value observed so Obx rebuilds when store loads
-                      Obx(() {
-                        _ctrl.storeId.value;
-                        return Text(
-                          _ctrl.currentStore.name,
-                          style: const TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
-                              color: Gris.c900),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        );
-                      }),
-                      Obx(() {
-                        _ctrl.storeId.value;
-                        final sub = _ctrl.currentStore.subtitle;
-                        return Text(
-                          sub.isNotEmpty ? sub : 'Gestión de Tienda',
-                          style: const TextStyle(
-                              fontSize: 10, color: Gris.c500),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        );
-                      }),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const Divider(height: 1),
-          const SizedBox(height: 8),
-          _navItem(icon: Icons.home_outlined, label: 'Inicio', selected: true),
-          _navItem(
-            icon: Icons.star_outline,
-            label: 'Reseñas',
-            onTap: () => Get.toNamed(Routes.REVIEWS),
-          ),
-          _navItem(
-            icon: Icons.swap_horiz_rounded,
-            label: 'Canjes',
-            onTap: () => Get.toNamed(Routes.REDEMPTION_CODE_HISTORY),
-          ),
-          _navItem(
-            icon: Icons.card_giftcard_outlined,
-            label: 'Premios',
-            onTap: () => Get.toNamed(Routes.PREMIOS),
-          ),
-          _navItem(
-            icon: Icons.grid_view_rounded,
-            label: 'Material',
-            onTap: () => Get.toNamed(Routes.INVENTARIO),
-          ),
-          _navItem(
-            icon: Icons.bar_chart_outlined,
-            label: 'Estadísticas',
-            onTap: () => Get.toNamed(Routes.ANALYTICS),
-          ),
-          const Spacer(),
-          const Divider(height: 1),
-          _navItem(
-            icon: Icons.lock_outline,
-            label: 'PIN',
-            onTap: () => Get.toNamed(Routes.ADMIN_SETTINGS),
-          ),
-          _navItem(
-            icon: Icons.shield_outlined,
-            label: 'Seguridad',
-            onTap: () => Get.toNamed(Routes.ADMIN_SETTINGS),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-            child: SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: () => _showValidateRedemptionCodeDialog(context),
-                icon: const Icon(Icons.add, size: 16, color: Colors.white),
-                label: const Text('Nuevo Canje',
-                    style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white)),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Gris.c900,
-                  padding: const EdgeInsets.symmetric(vertical: 13),
-                ),
-              ),
-            ),
-          ),
-          ListTile(
-            dense: true,
-            leading:
-                const Icon(Icons.logout, size: 18, color: Gris.c500),
-            title: const Text('Cerrar Sesión',
-                style: TextStyle(fontSize: 13, color: Gris.c500)),
-            onTap: () => _confirmLogout(context),
-          ),
-          const SizedBox(height: 8),
-        ],
-      ),
-    );
-  }
-
-  Widget _navItem({
-    required IconData icon,
-    required String label,
-    bool selected = false,
-    VoidCallback? onTap,
-  }) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-        padding:
-            const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: selected ? _purpleLight : Colors.transparent,
-          borderRadius: BorderRadius.circular(10),
-        ),
-        child: Row(
-          children: [
-            Icon(icon,
-                size: 18,
-                color: selected ? _purple : Gris.c500),
-            const SizedBox(width: 10),
-            Text(label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight:
-                      selected ? FontWeight.w600 : FontWeight.normal,
-                  color: selected ? _purple : Gris.c700,
-                )),
-          ],
-        ),
-      ),
-    );
-  }
 
   // ─── MAIN AREA ───────────────────────────────────────────────────────────────
 
