@@ -271,7 +271,11 @@ class _Cuerpo extends StatelessWidget {
                 DataColumn(label: Text('Informador')),
                 DataColumn(label: Text('Solicitante')),
                 DataColumn(label: Text('Publicada')),
-                DataColumn(label: Text('Referencia')),
+                // La referencia de Stripe vive en el detalle. Aqui la tabla ya
+                // va justa de ancho y la columna se salia por el borde; ademas
+                // es un dato que se consulta cuando ya estas mirando un caso,
+                // no algo que se barra de un vistazo. El buscador sigue
+                // encontrandola.
               ],
               rows: [
                 for (final p in c.publicaciones)
@@ -283,7 +287,7 @@ class _Cuerpo extends StatelessWidget {
                     cells: [
                       DataCell(_Modalidad(modalidad: p.modalidad)),
                       DataCell(ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 170),
+                        constraints: const BoxConstraints(maxWidth: 150),
                         child: Text(
                           p.direccion.isEmpty ? '—' : p.direccion,
                           overflow: TextOverflow.ellipsis,
@@ -296,11 +300,6 @@ class _Cuerpo extends StatelessWidget {
                       DataCell(Text(
                         _fecha(p.creada),
                         style: tema.textTheme.bodyMedium
-                            ?.copyWith(fontFeatures: Letra.numerosDeTabla),
-                      )),
-                      DataCell(Text(
-                        p.referenciaPago.isEmpty ? '—' : p.referenciaPago,
-                        style: tema.textTheme.bodySmall
                             ?.copyWith(fontFeatures: Letra.numerosDeTabla),
                       )),
                     ],
@@ -333,21 +332,16 @@ class _Modalidad extends StatelessWidget {
       _ => (Icons.help_outline, modalidad.isEmpty ? '—' : modalidad),
     };
 
-    // La sigla basta en la tabla y el nombre entero va en el globo: con las
-    // ocho columnas, "PA-02 · Dejo mi sitio" en cada fila empujaba la fecha y
-    // la referencia fuera de la tarjeta.
-    final sigla = texto.split(' · ').first;
-
-    return Tooltip(
-      message: texto,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icono, size: 17, color: tema.colorScheme.primary),
-          SizedBox(width: Hueco.xs),
-          Text(sigla, style: tema.textTheme.bodyMedium),
-        ],
-      ),
+    // Con la referencia fuera de la tabla vuelve a caber el nombre entero.
+    // "PA-01" a secas no le dice nada a quien no se haya leido la
+    // especificacion.
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icono, size: 17, color: tema.colorScheme.primary),
+        SizedBox(width: Hueco.xs),
+        Text(texto, style: tema.textTheme.bodyMedium),
+      ],
     );
   }
 }
@@ -375,11 +369,7 @@ class _EstadoFuncional extends StatelessWidget {
         // validada Y caducada, y tapar una cosa con la otra pierde la mitad.
         if (p.caducada) ...[
           SizedBox(width: Hueco.xxs),
-          const EtiquetaEstado(
-            texto: 'Caducada',
-            tono: TonoEstado.neutro,
-            icono: Icons.schedule,
-          ),
+          const EtiquetaEstado(texto: 'Caducada', tono: TonoEstado.neutro),
         ],
       ],
     );
