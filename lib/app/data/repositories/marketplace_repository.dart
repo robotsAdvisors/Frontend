@@ -268,6 +268,7 @@ class MarketplaceRepository {
   /// Usa la ruta scopeada a tienda (`stores/redemption-codes/`), no la genérica
   /// del usuario, que devolvería los canjes donde la tienda es cliente.
   Future<Paginated<RedemptionCodeModel>> fetchRedemptionCodesPage({
+    String? storeId,
     String? status,
     String? redeemType,
     int? page,
@@ -280,6 +281,9 @@ class MarketplaceRepository {
       page: page,
       pageSize: pageSize,
       query: {
+        // Los canjes de ESTA tienda. Sin esto el servidor devuelve los de
+        // todas las del dueño, y el panel de una enseñaba los clientes de otra.
+        if (storeId != null && storeId.isNotEmpty) 'store': storeId,
         if (status != null && status.isNotEmpty) 'status': status,
         if (redeemType != null && redeemType.isNotEmpty) 'redeem_type': redeemType,
         if (date != null && date.isNotEmpty) 'date': date,

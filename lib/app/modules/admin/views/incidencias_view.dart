@@ -84,7 +84,8 @@ class _IncidenciasViewState extends State<IncidenciasView> {
     setState(() => _cargandoIncidencias = true);
     try {
       final pagina = await MarketplaceRepository.instance
-          .fetchRedemptionCodesPage(status: 'INCIDENT', pageSize: 20);
+          .fetchRedemptionCodesPage(
+              storeId: _ctrl.storeId.value, status: 'INCIDENT', pageSize: 20);
       if (!mounted) return;
       setState(() {
         _incidencias

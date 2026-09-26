@@ -212,7 +212,9 @@ class AdminController extends GetxController {
       final results = await Future.wait<dynamic>([
         _repo.fetchProducts(storeId: storeId.value),
         _repo.fetchRedemptionCodesPage(
-            page: 1, pageSize: _redemptionCodesPageSize),
+            storeId: storeId.value,
+            page: 1,
+            pageSize: _redemptionCodesPageSize),
         _repo.fetchCategories().catchError((_) => <CategoryModel>[]),
         _repo
             .fetchAnalyticsRedemptionCodesDaily(storeId.value)
@@ -316,6 +318,7 @@ class AdminController extends GetxController {
     isLoadingDateFilter.value = true;
     try {
       final page = await _repo.fetchRedemptionCodesPage(
+        storeId: storeId.value,
         page: 1,
         pageSize: 200,
         date: date,
@@ -335,13 +338,14 @@ class AdminController extends GetxController {
     try {
       final next = redemptionCodesMeta.value.page + 1;
       final page = await _repo.fetchRedemptionCodesPage(
+        storeId: storeId.value,
         page: next,
         pageSize: _redemptionCodesPageSize,
       );
       redemptionCodesMeta.value = page.meta;
-      redemptionCodes.addAll(
-        page.data.where((v) => v.storeId.isEmpty || v.storeId == storeId.value),
-      );
+      // Ya vienen acotados de servidor. Descartarlos aqui a mano dejaba
+      // paginas mas cortas de lo que decia el contador.
+      redemptionCodes.addAll(page.data);
     } catch (_) {
       // El usuario puede reintentar.
     } finally {
