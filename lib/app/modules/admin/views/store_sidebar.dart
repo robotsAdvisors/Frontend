@@ -24,7 +24,7 @@ class StoreSidebar extends StatelessWidget {
   });
 
   /// Clave del apartado activo: inicio | resenas | canjes | premios |
-  /// material | estadisticas | pin | seguridad.
+  /// material | estadisticas | cobros | pin | seguridad.
   final String actual;
 
   /// Que hacer al pulsar "Validar canje". Sin esto se va al mostrador, que es
@@ -51,6 +51,8 @@ class StoreSidebar extends StatelessWidget {
     ('Negocio', [
       ('estadisticas', Icons.bar_chart_outlined, 'Estadísticas',
           Routes.ANALYTICS),
+      ('cobros', Icons.account_balance_outlined, 'Cuenta de cobros',
+          Routes.CUENTA_COBROS),
       ('pin', Icons.lock_outline, 'PIN de mostrador', Routes.ADMIN_SETTINGS),
       ('seguridad', Icons.shield_outlined, 'Seguridad', Routes.ADMIN_SETTINGS),
     ]),

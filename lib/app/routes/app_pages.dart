@@ -36,6 +36,7 @@ import '../modules/admin/views/admin_view.dart';
 import '../modules/admin/views/reviews_view.dart';
 import '../modules/admin/views/redemption_code_history_view.dart';
 import '../modules/admin/views/admin_settings_view.dart';
+import '../modules/admin/views/cuenta_cobros_view.dart';
 import '../modules/admin/views/inventario_view.dart';
 import '../modules/admin/views/premios_view.dart';
 import '../modules/general_admin/bindings/general_admin_binding.dart';
@@ -92,6 +93,8 @@ class AppPages {
     GetPage(name: _Paths.ADD_PRODUCT, page: () => const AddProductView(), binding: AdminBinding(),
       transition: Transition.rightToLeft, transitionDuration: const Duration(milliseconds: 250)),
     GetPage(name: _Paths.ANALYTICS, page: () => const AnalyticsView(), binding: AdminBinding(),
+      transition: Transition.rightToLeft, transitionDuration: const Duration(milliseconds: 250)),
+    GetPage(name: _Paths.CUENTA_COBROS, page: () => const CuentaCobrosView(), binding: AdminBinding(),
       transition: Transition.rightToLeft, transitionDuration: const Duration(milliseconds: 250)),
     GetPage(name: _Paths.ADMIN_SETTINGS, page: () => const AdminSettingsView(), binding: AdminBinding(),
       transition: Transition.rightToLeft, transitionDuration: const Duration(milliseconds: 250)),
